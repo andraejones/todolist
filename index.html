@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My ADD To‑Do List</title>
+    <meta
+      name="description"
+      content="My A.D.D. To‑Do List is your tool for enhanced productivity, promoting the philosophy of conquering one task at a time."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <style>
+      /* Reset and Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+          "Segoe UI Symbol";
+        font-size: 16px;
+        line-height: 1.6;
+        background-color: #f4f7f6;
+        color: #333;
+        padding: 20px;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3 {
+        color: #2c3e50;
+        margin-bottom: 0.75em;
+        line-height: 1.3;
+      }
+      h1 {
+        font-size: 2.2em;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1em;
+      }
+      h2 {
+        font-size: 1.6em;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 0.3em;
+        margin-top: 1.5em;
+      }
+      h3 {
+        font-size: 1.3em;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        margin-top: 1em;
+      }
+
+      /* Auto-hide headers if the list below is empty */
+      h2:has(+ ol:empty) {
+        display: none;
+      }
+      ol:empty {
+        display: none;
+      }
+
+      p {
+        margin-bottom: 1em;
+      }
+
+      /* Buttons */
+      button,
+      .modalChoice {
+        padding: 10px 15px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        font-size: 0.95em;
+        cursor: pointer;
+        margin: 5px;
+        transition: background-color 0.2s ease, color 0.2s ease,
+          border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+        -webkit-appearance: none;
+        appearance: none;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      button:hover,
+      .modalChoice:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      button:active,
+      .modalChoice:active {
+        transform: translateY(0px);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+      button:disabled,
+      button[disabled] {
+        background-color: #cccccc !important;
+        color: #666 !important;
+        border-color: #bbb !important;
+        cursor: not-allowed;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+
+      /* Primary Action Buttons */
+      #taskForm button[type="submit"],
+      .subtask-form button[type="submit"],
+      #sortButton,
+      #resortButton,
+      .sort-subtasks-btn,
+      .resort-subtasks-btn,
+      #profileSubmitButton,
+      #createProfileForm button[type="submit"],
+      #editProfileForm button[type="submit"],
+      #pomodoroStartPause {
+        background-color: #3498db;
+        color: #fff;
+        border-color: #2980b9;
+      }
+      #taskForm button[type="submit"]:hover:not(:disabled),
+      .subtask-form button[type="submit"]:hover:not(:disabled),
+      #sortButton:hover:not(:disabled),
+      #resortButton:hover:not(:disabled),
+      .sort-subtasks-btn:hover:not(:disabled),
+      .resort-subtasks-btn:hover:not(:disabled),
+      #profileSubmitButton:hover:not(:disabled),
+      #createProfileForm button[type="submit"]:hover:not(:disabled),
+      #editProfileForm button[type="submit"]:hover:not(:disabled),
+      #pomodoroStartPause:hover:not(:disabled) {
+        background-color: #2980b9;
+      }
+
+      /* Secondary/Utility Buttons */
+      #darkModeToggle,
+      #showProfilesButton,
+      #addProfileButton,
+      #editProfileButton,
+      #removeProfileButton,
+      #exportButton,
+      #importButton,
+      #resetButton,
+      #profileCancel,
+      #editProfileCancel,
+      #closeChoiceModal,
+      .toggle-subtasks-btn,
+      #pomodoroReset,
+      #pomodoroSkip {
+        background-color: #e9ecef;
+        color: #343a40;
+        border-color: #ced4da;
+      }
+      #darkModeToggle:hover:not(:disabled),
+      #showProfilesButton:hover:not(:disabled),
+      #addProfileButton:hover:not(:disabled),
+      #editProfileButton:hover:not(:disabled),
+      #removeProfileButton:hover:not(:disabled),
+      #exportButton:hover:not(:disabled),
+      #importButton:hover:not(:disabled),
+      #resetButton:hover:not(:disabled),
+      #profileCancel:hover:not(:disabled),
+      #editProfileCancel:hover:not(:disabled),
+      #closeChoiceModal:hover:not(:disabled),
+      .toggle-subtasks-btn:hover:not(:disabled),
+      #pomodoroReset:hover:not(:disabled),
+      #pomodoroSkip:hover:not(:disabled) {
+        background-color: #d3d9df;
+      }
+
+      /* Destructive */
+      #deleteAllButton {
+        background-color: #e74c3c;
+        color: #fff;
+        border-color: #c0392b;
+        margin-top: 10px;
+      }
+      #deleteAllButton:hover:not(:disabled) {
+        background-color: #c0392b;
+      }
+
+      /* Inputs & Forms */
+      form {
+        margin-bottom: 20px;
+      }
+      #taskForm,
+      #profileControl {
+        margin-top: 20px;
+      }
+      #profileControl {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      #profileControl form {
+        padding: 0;
+        box-shadow: none;
+        border: none;
+        background-color: transparent;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #495057;
+      }
+      input[type="text"],
+      input[type="date"],
+      select,
+      input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 1em;
+        background: #fff;
+        color: #495057;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      input[type="text"]:focus,
+      input[type="date"]:focus,
+      select:focus,
+      input[type="number"]:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+      }
+
+      #taskForm,
+      .subtask-form {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        flex-wrap: wrap;
+      }
+      .subtask-form {
+        padding: 15px;
+        margin: 10px 0;
+        background: #f8f9fa;
+      }
+      #taskForm .form-group,
+      .subtask-form .form-group {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        min-width: 200px;
+      }
+      .subtask-form .form-group {
+        min-width: 150px;
+      }
+
+      #taskForm label,
+      .subtask-form label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      #taskForm input[type="text"],
+      .subtask-form input[type="text"],
+      #taskForm input[type="date"],
+      .subtask-form input[type="date"] {
+        margin-bottom: 0;
+      }
+      #taskForm button,
+      .subtask-form button {
+        margin: 0 0 10px 0;
+        flex-shrink: 0;
+        align-self: flex-end;
+      }
+
+      #selectProfileForm,
+      #createProfileForm,
+      #editProfileForm {
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+      #selectProfileForm:last-child,
+      #createProfileForm:last-child,
+      #editProfileForm:last-child {
+        margin-bottom: 0;
+      }
+      #selectProfileForm label,
+      #createProfileForm label,
+      #editProfileForm label {
+        margin-bottom: 0;
+        margin-right: 5px;
+        flex-shrink: 0;
+      }
+      #selectProfileForm input[type="text"],
+      #createProfileForm input[type="text"],
+      #editProfileForm input[type="text"],
+      #selectProfileForm select {
+        flex-grow: 1;
+        margin-bottom: 0;
+        min-width: 150px;
+      }
+      #selectProfileForm button,
+      #createProfileForm button,
+      #editProfileForm button {
+        margin: 0;
+        flex-shrink: 0;
+      }
+
+      /* Lists */
+      ol {
+        list-style-type: decimal;
+        list-style-position: outside;
+        padding-left: 25px;
+        margin-bottom: 20px;
+      }
+      li {
+        background: #fff;
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        border: 1px solid #e0e0e0;
+        transition: background-color 0.2s;
+        word-break: break-word;
+      }
+      li:hover {
+        background: #f9f9f9;
+      }
+
+      /* Deadline status colors */
+      .deadline-approaching {
+        background-color: #fff3cd !important;
+        border-color: #ffeaa7 !important;
+      }
+      .deadline-overdue {
+        background-color: #f5c6cb !important;
+        border-color: #f1aeb5 !important;
+        color: #721c24 !important;
+      }
+      .deadline-approaching:hover {
+        background-color: #ffecb3 !important;
+      }
+      .deadline-overdue:hover {
+        background-color: #f1b0b7 !important;
+      }
+
+      .task-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .task-text-container {
+        flex: 1;
+        min-width: 200px;
+      }
+      .task-text {
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+      .task-deadline {
+        font-size: 0.85em;
+        color: #6c757d;
+        margin: 0;
+      }
+      .deadline-approaching .task-deadline {
+        color: #856404;
+        font-weight: 500;
+      }
+      .deadline-overdue .task-deadline {
+        color: #721c24;
+        font-weight: 600;
+      }
+      .task-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      
+      /* Icon Buttons */
+      li button {
+        background: #f8f9fa;
+        color: #3d7096;
+        border: 1px solid #dee2e6;
+        padding: 5px 10px;
+        font-size: 1.1em;
+        min-width: 40px;
+        text-align: center;
+        margin: 0;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+      li button:hover:not(:disabled) {
+        background: #e2e6ea;
+        border-color: #dae0e5;
+      }
+
+      /* Subtasks */
+      .subtasks-container {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+      }
+      .subtasks-container h4 {
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        color: #495057;
+      }
+      .subtasks-container ol {
+        margin-bottom: 10px;
+      }
+      .subtasks-container li {
+        background: #f1f3f5;
+        border-color: #ced4da;
+        font-size: 0.95em;
+      }
+      .subtasks-container li:hover {
+        background: #e9ecef;
+      }
+      .has-subtasks {
+        border-left: 4px solid #3498db;
+      }
+      .subtasks-empty {
+        color: #6c757d;
+        font-style: italic;
+        padding: 10px;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.6);
+        padding-top: 50px;
+      }
+      .modal-content {
+        background: #fff;
+        margin: 5% auto;
+        padding: 25px;
+        border: none;
+        border-radius: 8px;
+        width: 95%;
+        max-width: 600px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .modal-content h2 {
+        font-size: 1.5em;
+        color: #333;
+        margin-top: 0;
+        border-bottom: none;
+      }
+      .modal-content h3 {
+        font-size: 1.1em;
+        color: #555;
+        margin-bottom: 25px;
+      }
+      
+      /* Side-by-side choice container */
+      .choice-container {
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .modalChoice {
+        margin-top: 10px;
+        padding: 12px 15px;
+        font-size: 1.05em;
+        color: #fff;
+        background: #3498db;
+        border-color: #2980b9;
+        flex: 1;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .modalChoice:hover:not(:disabled) {
+        background: #2980b9;
+      }
+      #exitModal {
+        margin-top: 5px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Specific Elements */
+      #lastSaved {
+        font-size: 0.9em;
+        color: #6c757d;
+        margin: 5px 0 15px;
+        text-align: left;
+      }
+      #lastSaved:empty {
+        margin: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      #activeProfile {
+        font-weight: bold;
+        color: #28a745;
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        background: #e6f7ec;
+        border-left: 4px solid #28a745;
+        border-radius: 4px;
+      }
+      #activeProfile:empty {
+        margin-bottom: 0;
+        padding: 0;
+        height: 0;
+        border: none;
+        overflow: hidden;
+      }
+      #profileSeparator {
+        margin: 0 5px;
+        color: #adb5bd;
+      }
+      .buildNumber {
+        font-size: 0.8em;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      #buyCoffee,
+      #reportBug,
+      #InstallMobile,
+      #privacyPolicy,
+      #instructionsPage {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 0.9em;
+        margin: 0 5px;
+      }
+      #buyCoffee:hover,
+      #reportBug:hover,
+      #InstallMobile:hover,
+      #privacyPolicy:hover,
+      #instructionsPage:hover {
+        text-decoration: underline;
+      }
+
+      /* Pomodoro */
+      #pomodoro {
+        margin-top: 10px;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      #pomodoroHeader {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      #pomodoroMode {
+        font-weight: 600;
+        font-size: 1.1em;
+      }
+      
+      /* Larger Timer */
+      #pomodoroTime {
+        font-size: 4em;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 1px;
+        color: #3498db;
+        line-height: 1;
+        margin: 10px 0;
+      }
+
+      #pomodoroControls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+      #pomodoroSettings {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        align-items: end;
+        border-top: 1px solid #e0e0e0;
+        padding-top: 15px;
+        margin-top: 5px;
+      }
+      .pomodoro-setting {
+        display: flex;
+        flex-direction: column;
+      }
+      .pomodoro-progress {
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .pomodoro-progress > div {
+        height: 100%;
+        width: 0;
+        background: #28a745;
+        transition: width 0.25s linear;
+      }
+
+      /* Dark Mode */
+      .dark-mode {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+      }
+      .dark-mode h1,
+      .dark-mode h2,
+      .dark-mode h3,
+      .dark-mode h4 {
+        color: #c5cae9;
+      }
+      .dark-mode h2 {
+        border-bottom-color: #444;
+      }
+      .dark-mode button,
+      .dark-mode select,
+      .dark-mode input[type="text"],
+      .dark-mode input[type="date"],
+      .dark-mode input[type="number"] {
+        background: #33373a;
+        color: #e0e0e0;
+        border-color: #55595c;
+      }
+      .dark-mode input[type="text"],
+      .dark-mode input[type="date"],
+      .dark-mode input[type="number"] {
+        background: #2a2a2a;
+      }
+      .dark-mode input[type="text"]:focus,
+      .dark-mode input[type="date"]:focus,
+      .dark-mode select:focus,
+      .dark-mode input[type="number"]:focus {
+        border-color: #5fa8d3;
+        box-shadow: 0 0 0 0.2rem rgba(95, 168, 211, 0.25);
+      }
+      
+      .dark-mode #pomodoroTime {
+        color: #6cb2eb;
+      }
+
+      .dark-mode #taskForm button[type="submit"],
+      .dark-mode .subtask-form button[type="submit"],
+      .dark-mode #sortButton,
+      .dark-mode #resortButton,
+      .dark-mode .sort-subtasks-btn,
+      .dark-mode .resort-subtasks-btn,
+      .dark-mode #profileSubmitButton,
+      .dark-mode #createProfileForm button[type="submit"],
+      .dark-mode #editProfileForm button[type="submit"],
+      .dark-mode #pomodoroStartPause {
+        background: #007bff;
+        color: #fff;
+        border-color: #0056b3;
+      }
+      .dark-mode #taskForm button[type="submit"]:hover:not(:disabled),
+      .dark-mode .subtask-form button[type="submit"]:hover:not(:disabled),
+      .dark-mode #sortButton:hover:not(:disabled),
+      .dark-mode #resortButton:hover:not(:disabled),
+      .dark-mode .sort-subtasks-btn:hover:not(:disabled),
+      .dark-mode .resort-subtasks-btn:hover:not(:disabled),
+      .dark-mode #profileSubmitButton:hover:not(:disabled),
+      .dark-mode #createProfileForm button[type="submit"]:hover:not(:disabled),
+      .dark-mode #editProfileForm button[type="submit"]:hover:not(:disabled),
+      .dark-mode #pomodoroStartPause:hover:not(:disabled) {
+        background: #0056b3;
+      }
+      .dark-mode #darkModeToggle,
+      .dark-mode #showProfilesButton,
+      .dark-mode #addProfileButton,
+      .dark-mode #editProfileButton,
+      .dark-mode #removeProfileButton,
+      .dark-mode #exportButton,
+      .dark-mode #importButton,
+      .dark-mode #resetButton,
+      .dark-mode #profileCancel,
+      .dark-mode #editProfileCancel,
+      .dark-mode #closeChoiceModal,
+      .dark-mode .toggle-subtasks-btn,
+      .dark-mode #pomodoroReset,
+      .dark-mode #pomodoroSkip {
+        background: #495057;
+        color: #f8f9fa;
+        border-color: #343a40;
+      }
+      .dark-mode #darkModeToggle:hover:not(:disabled),
+      .dark-mode #showProfilesButton:hover:not(:disabled),
+      .dark-mode #addProfileButton:hover:not(:disabled),
+      .dark-mode #editProfileButton:hover:not(:disabled),
+      .dark-mode #removeProfileButton:hover:not(:disabled),
+      .dark-mode #exportButton:hover:not(:disabled),
+      .dark-mode #importButton:hover:not(:disabled),
+      .dark-mode #resetButton:hover:not(:disabled),
+      .dark-mode #profileCancel:hover:not(:disabled),
+      .dark-mode #editProfileCancel:hover:not(:disabled),
+      .dark-mode #closeChoiceModal:hover:not(:disabled),
+      .dark-mode .toggle-subtasks-btn:hover:not(:disabled),
+      .dark-mode #pomodoroReset:hover:not(:disabled),
+      .dark-mode #pomodoroSkip:hover:not(:disabled) {
+        background: #3a3f44;
+      }
+      .dark-mode #deleteAllButton {
+        background: #c0392b;
+        color: #fff;
+        border-color: #a52a20;
+      }
+      .dark-mode #deleteAllButton:hover:not(:disabled) {
+        background: #a52a20;
+      }
+      .dark-mode #taskForm,
+      .dark-mode #profileControl,
+      .dark-mode #pomodoro {
+        background: #25282b;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      .dark-mode .subtask-form {
+        background: #2c2f33;
+      }
+      .dark-mode #selectProfileForm,
+      .dark-mode #createProfileForm,
+      .dark-mode #editProfileForm {
+        border-color: #44484c;
+      }
+      .dark-mode label {
+        color: #adb5bd;
+      }
+      .dark-mode li {
+        background: #2c2f33;
+        border-color: #44484c;
+      }
+      .dark-mode li:hover {
+        background: #35393d;
+      }
+      .dark-mode li button {
+        background: #3a3f44;
+        color: #adb5bd;
+        border-color: #495057;
+      }
+      .dark-mode li button:hover:not(:disabled) {
+        background: #495057;
+      }
+      .dark-mode .deadline-approaching {
+        background: #3d3419 !important;
+        border-color: #594d26 !important;
+        color: #fff3cd !important;
+      }
+      .dark-mode .deadline-overdue {
+        background: #4d1f23 !important;
+        border-color: #721c24 !important;
+        color: #f5c6cb !important;
+      }
+      .dark-mode .deadline-approaching:hover {
+        background: #4a3f1f !important;
+      }
+      .dark-mode .deadline-overdue:hover {
+        background: #5a2529 !important;
+      }
+      .dark-mode .deadline-approaching .task-deadline {
+        color: #fff3cd !important;
+      }
+      .dark-mode .deadline-overdue .task-deadline {
+        color: #f5c6cb !important;
+      }
+      .dark-mode .subtasks-container {
+        background: #25282b;
+        border-color: #44484c;
+      }
+      .dark-mode .subtasks-container h4 {
+        color: #adb5bd;
+      }
+      .dark-mode .subtasks-container li {
+        background: #35393d;
+        border-color: #495057;
+      }
+      .dark-mode .subtasks-container li:hover {
+        background: #3a3f44;
+      }
+      .dark-mode .has-subtasks {
+        border-left-color: #007bff;
+      }
+      .dark-mode .modal-content {
+        background: #2c2f33;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+      .dark-mode .modal-content h2 {
+        color: #e0e0e0;
+      }
+      .dark-mode .modal-content h3 {
+        color: #b0b0b0;
+      }
+      .dark-mode .modalChoice {
+        background: #007bff;
+        border-color: #0056b3;
+        color: #fff;
+      }
+      .dark-mode .modalChoice:hover:not(:disabled) {
+        background: #0056b3;
+      }
+      .dark-mode #activeProfile {
+        color: #69f0ae;
+        background: #1e3c2f;
+        border-left-color: #69f0ae;
+      }
+      .dark-mode #lastSaved {
+        color: #909090;
+      }
+      .dark-mode #buyCoffee,
+      .dark-mode #reportBug,
+      .dark-mode #InstallMobile,
+      .dark-mode #privacyPolicy,
+      .dark-mode #instructionsPage {
+        color: #6cb2eb;
+      }
+    </style>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="file:///C:/Users/ajones/Downloads/images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="file:///C:/Users/ajones/Downloads/images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="file:///C:/Users/ajones/Downloads/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="file:///C:/Users/ajones/Downloads/images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="file:///C:/Users/ajones/Downloads/images/android-chrome-512x512.png" />
+    <link rel="shortcut icon" href="file:///C:/Users/ajones/Downloads/images/favicon.ico" />
+  </head>
+
+  <body class="dark-mode">
+    <h1>Capture &amp; Prioritize.</h1>
+    <h2>The secret to productivity is conquering one task at a time.</h2>
+
+    <button id="darkModeToggle" aria-pressed="true" aria-label="Toggle dark mode">
+      Disable Dark Mode
+    </button>
+    <button id="showProfilesButton" aria-expanded="false">Manage Profile</button>
+    <span id="profileSeparator" style="display: none"> |</span>
+    <button id="addProfileButton" style="display: none">Add Profile</button>
+    <button id="editProfileButton" style="display: none">Edit Profile Name</button>
+    <button id="removeProfileButton" style="display: none">Remove Profile</button>
+
+    <div id="profileControl" style="display: none">
+      <form id="selectProfileForm" style="display: none">
+        <label id="profileLabel" for="profiles">Manage Profile:</label>
+        <select id="profiles" aria-label="Profiles">
+          <option value="default">default</option></select
+        >
+        <button id="profileSubmitButton" type="submit">Activate</button>
+      </form>
+
+      <form id="createProfileForm" style="display: none">
+        <label for="profileName">Create a profile:</label>
+        <input type="text" id="profileName" />
+        <button type="submit">Save</button>
+        <button id="profileCancel">Cancel</button>
+      </form>
+
+      <form id="editProfileForm" style="display: none">
+        <label for="editProfileName">Rename profile:</label>
+        <input type="text" id="editProfileName" />
+        <button type="submit">Save</button>
+        <button id="editProfileCancel">Cancel</button>
+      </form>
+    </div>
+
+    <h3 id="activeProfile" aria-live="polite">Active Profile: default</h3>
+    <p id="lastSaved" aria-live="polite"></p>
+
+    <h2>Pomodoro</h2>
+    <div id="pomodoro" role="group" aria-labelledby="pomodoroMode">
+      <div id="pomodoroHeader">
+        <div id="pomodoroMode">Mode: <span id="pomodoroModeLabel">Short Break</span></div>
+        <div id="pomodoroTime" aria-live="polite">05:00</div>
+      </div>
+      <div class="pomodoro-progress" aria-hidden="true">
+        <div id="pomodoroProgress" style="width: 0%"></div>
+      </div>
+      <div id="pomodoroControls">
+        <button id="pomodoroStartPause" aria-pressed="false">Start</button>
+        <button id="pomodoroReset">Reset</button>
+        <button id="pomodoroSkip" title="Skip to next session">Skip</button>
+        <label style="display: flex; align-items: center; gap: 6px; margin-left: 8px">
+          <input id="pomodoroAuto" type="checkbox" /> Auto-advance
+        </label>
+      </div>
+      <div id="pomodoroSettings">
+        <div class="pomodoro-setting">
+          <label for="pomodoroFocus">Focus (min)</label>
+          <input id="pomodoroFocus" type="number" min="1" value="25" />
+        </div>
+        <div class="pomodoro-setting">
+          <label for="pomodoroShort">Short Break (min)</label>
+          <input id="pomodoroShort" type="number" min="1" value="5" />
+        </div>
+        <div class="pomodoro-setting">
+          <label for="pomodoroLong">Long Break (min)</label>
+          <input id="pomodoroLong" type="number" min="1" value="15" />
+        </div>
+        <div class="pomodoro-setting">
+          <label for="pomodoroCycles">Cycles until long break</label>
+          <input id="pomodoroCycles" type="number" min="1" value="4" />
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px">
+      <button id="exportButton">Save as CSV</button>
+      <button id="importButton">Load from CSV</button>
+      <input type="file" id="importFile" accept=".csv" />
+      <button id="resetButton">Reset</button>
+    </div>
+
+    <form id="taskForm" aria-label="Add task">
+      <div class="form-group">
+        <label for="taskInput">Enter task:</label>
+        <input type="text" id="taskInput" placeholder="Enter task..." />
+      </div>
+      <div class="form-group">
+        <label for="deadlineInput">Deadline (optional):</label>
+        <input type="date" id="deadlineInput" />
+      </div>
+      <button type="submit">Add task</button>
+    </form>
+
+    <div
+      id="choiceModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalQuestion"
+      style="display: none"
+    >
+      <div class="modal-content">
+        <h2 id="modalQuestion">What should you do first?</h2>
+        <h3 id="modalCalculation">Approximately 1 choices remaining.</h3>
+        
+        <div class="choice-container">
+            <button id="choice1" class="modalChoice" disabled>"Test"</button>
+            <button id="choice2" class="modalChoice" disabled>"Effectiveness Plans"</button>
+        </div>
+        
+        <div id="exitModal">
+          <button id="closeChoiceModal">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Task Bucket</h2>
+    <ol id="unsortedTasks"></ol>
+    <button id="sortButton" disabled>Prioritize Tasks</button>
+    <button id="resortButton">Re‑Prioritize Tasks</button>
+
+    <h2>Prioritized Tasks</h2>
+    <ol id="sortedTasks"></ol>
+
+    <h2 id="deletedTasksTitle" style="display: none"></h2>
+    <ol id="deletedTasks"></ol>
+    <button id="deleteAllButton" style="display: none">Delete All</button>
+
+    <script>
+      const DEFAULT_PROFILE_NAME = "default";
+      // Known keys for robust profile renaming/deleting
+      const STORAGE_PREFIXES = [
+        "taskState", 
+        "pomodoroState", 
+        "lastSavedTime", 
+        "lastExportTime",
+        // Legacy keys to ensure cleanup of old versions
+        "tasks", 
+        "sortedTasks", 
+        "deletedTasks"
+      ];
+      
+      let selectedProfile =
+        localStorage.getItem("selectedProfile") || DEFAULT_PROFILE_NAME;
+
+      let currentModalResolve = null;
+      // Safety net for sorting interruption
+      let activeSortingTask = null;
+      let activeSortingSource = null;
+
+      // Debounce util
+      let saveTimeout;
+      function debounce(fn, delay = 500) {
+        return function (...args) {
+          clearTimeout(saveTimeout);
+          saveTimeout = setTimeout(() => fn.apply(this, args), delay);
+        };
+      }
+
+      function getProfileKey(key) {
+        return key + "_" + selectedProfile;
+      }
+
+      // --- Autosave helpers ---
+      let autosaveTimerId;
+      function stampLastSaved() {
+        const now = new Date();
+        const ts =
+          String(now.getHours()).padStart(2, "0") +
+          ":" +
+          String(now.getMinutes()).padStart(2, "0") +
+          " on " +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(now.getDate()).padStart(2, "0") +
+          "-" +
+          String(now.getFullYear() % 100).padStart(2, "0");
+        try {
+          document.getElementById("lastSaved").textContent =
+            "Last saved at " + ts;
+          saveToLocalStorage(getProfileKey("lastSavedTime"), ts);
+        } catch (e) {}
+      }
+      function scheduleAutoSave(delayMs = 5 * 60 * 1000) {
+        clearTimeout(autosaveTimerId);
+        autosaveTimerId = setTimeout(() => {
+          saveTaskState();
+          stampLastSaved();
+        }, delayMs);
+      }
+
+      function generateId() {
+        return (
+          Date.now().toString(36) + Math.random().toString(36).slice(2)
+        );
+      }
+
+      // Migration: old arrays -> new structured state
+      function migrateOldData() {
+        try {
+          const oldTasks = localStorage.getItem(getProfileKey("tasks"));
+          const oldSortedTasks = localStorage.getItem(
+            getProfileKey("sortedTasks")
+          );
+          const oldDeletedTasks = localStorage.getItem(
+            getProfileKey("deletedTasks")
+          );
+          if (oldTasks || oldSortedTasks || oldDeletedTasks) {
+            const taskState = { unsorted: [], sorted: [], deleted: [] };
+            const wrap = (arr = []) =>
+              arr.map((text) => ({
+                id: generateId(),
+                text,
+                deadline: null,
+                subtasks: { unsorted: [], sorted: [], deleted: [] },
+              }));
+            if (oldTasks) {
+              taskState.unsorted = wrap(JSON.parse(oldTasks));
+              localStorage.removeItem(getProfileKey("tasks"));
+            }
+            if (oldSortedTasks) {
+              taskState.sorted = wrap(JSON.parse(oldSortedTasks));
+              localStorage.removeItem(getProfileKey("sortedTasks"));
+            }
+            if (oldDeletedTasks) {
+              taskState.deleted = wrap(JSON.parse(oldDeletedTasks));
+              localStorage.removeItem(getProfileKey("deletedTasks"));
+            }
+            saveToLocalStorage(
+              getProfileKey("taskState"),
+              JSON.stringify(taskState)
+            );
+          }
+        } catch (e) {
+          console.error("Error migrating old data:", e);
+        }
+      }
+
+      function getTaskState() {
+        try {
+          migrateOldData();
+          const saved = localStorage.getItem(getProfileKey("taskState"));
+          if (saved) {
+            const state = JSON.parse(saved);
+            const migrateArray = (arr) =>
+              (arr || []).map((task) => {
+                if (typeof task === "string")
+                  return {
+                    id: generateId(),
+                    text: task,
+                    deadline: null,
+                    subtasks: { unsorted: [], sorted: [], deleted: [] },
+                  };
+                if (!("deadline" in task)) task.deadline = null;
+                if (!task.subtasks)
+                  task.subtasks = { unsorted: [], sorted: [], deleted: [] };
+                return task;
+              });
+            return {
+              unsorted: migrateArray(state.unsorted),
+              sorted: migrateArray(state.sorted),
+              deleted: migrateArray(state.deleted),
+            };
+          }
+        } catch (e) {
+          console.error("Error loading task state:", e);
+        }
+        return { unsorted: [], sorted: [], deleted: [] };
+      }
+
+      function saveTaskState() {
+        try {
+          const state = { unsorted: tasks, sorted: sortedTasks, deleted: deletedTasks };
+          saveToLocalStorage(getProfileKey("taskState"), JSON.stringify(state));
+        } catch (e) {
+          console.error("Error saving task state:", e);
+        }
+      }
+      const debouncedSaveTaskState = debounce(() => {
+        saveTaskState();
+        scheduleAutoSave();
+      }, 500);
+
+      function getProfiles() {
+        try {
+          return localStorage.getItem("profiles")
+            ? JSON.parse(localStorage.getItem("profiles"))
+            : [DEFAULT_PROFILE_NAME];
+        } catch (e) {
+          console.error("Error loading profiles:", e);
+          return [DEFAULT_PROFILE_NAME];
+        }
+      }
+      function saveToLocalStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {
+          console.error("Error saving to localStorage:", e);
+          alert(
+            "Unable to save data. Your browser may be in private mode or storage is full."
+          );
+        }
+      }
+
+      // --- Deadline utilities ---
+      const MS_PER_DAY = 24 * 60 * 60 * 1000;
+      function endOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
+      }
+      function formatDate(dateString) {
+        if (!dateString) return null;
+        const date = new Date(dateString);
+        return date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+      }
+      function getDeadlineStatus(deadline) {
+        if (!deadline) return "none";
+        const now = new Date();
+        const deadlineDate = endOfDay(new Date(deadline));
+        if (deadlineDate < now) return "overdue";
+        const diffDays = Math.ceil((deadlineDate - now) / MS_PER_DAY);
+        if (diffDays <= 3) return "approaching";
+        return "normal";
+      }
+      function getDeadlineText(deadline) {
+        if (!deadline) return "";
+        const status = getDeadlineStatus(deadline);
+        const formatted = formatDate(deadline);
+        switch (status) {
+          case "overdue":
+            return `OVERDUE: ${formatted}`;
+          case "approaching":
+            return `Due: ${formatted}`;
+          default:
+            return `Due: ${formatted}`;
+        }
+      }
+      function getTaskOverallDeadlineStatus(task) {
+        let worstStatus = getDeadlineStatus(task.deadline);
+        const allSubtasks = [
+          ...task.subtasks.unsorted,
+          ...task.subtasks.sorted,
+          ...task.subtasks.deleted,
+        ];
+        for (let subtask of allSubtasks) {
+          const st = getDeadlineStatus(subtask.deadline);
+          if (st === "overdue") return "overdue";
+          else if (st === "approaching" && worstStatus !== "overdue")
+            worstStatus = "approaching";
+          else if (st === "normal" && worstStatus === "none") worstStatus = "normal";
+        }
+        return worstStatus;
+      }
+      function applyDeadlineStyles(el, deadline, isParentTask = false, task = null) {
+        let effectiveStatus = isParentTask && task
+          ? getTaskOverallDeadlineStatus(task)
+          : getDeadlineStatus(deadline);
+        el.classList.remove("deadline-approaching", "deadline-overdue");
+        if (effectiveStatus === "approaching") el.classList.add("deadline-approaching");
+        if (effectiveStatus === "overdue") el.classList.add("deadline-overdue");
+      }
+      function refreshParentTaskDeadlineStyles(parentTask) {
+        const parentEl = document.querySelector(`[data-task-id="${parentTask.id}"]`);
+        if (parentEl) applyDeadlineStyles(parentEl, parentTask.deadline, true, parentTask);
+      }
+
+      // --- State ---
+      const profiles = getProfiles();
+      const taskState = getTaskState();
+      let tasks = taskState.unsorted;
+      let sortedTasks = taskState.sorted;
+      let deletedTasks = taskState.deleted;
+
+      // --- DOM refs ---
+      const taskForm = document.getElementById("taskForm");
+      const taskInput = document.getElementById("taskInput");
+      const deadlineInput = document.getElementById("deadlineInput");
+      const sortButton = document.getElementById("sortButton");
+      const resortButton = document.getElementById("resortButton");
+      const exportButton = document.getElementById("exportButton");
+      const importButton = document.getElementById("importButton");
+      const importFile = document.getElementById("importFile");
+      const resetButton = document.getElementById("resetButton");
+      const unsortedTasksList = document.getElementById("unsortedTasks");
+      const sortedTasksList = document.getElementById("sortedTasks");
+      const deletedTasksList = document.getElementById("deletedTasks");
+      const deleteAllButton = document.getElementById("deleteAllButton");
+      const profilesDropdown = document.getElementById("profiles");
+      const showProfilesButton = document.getElementById("showProfilesButton");
+      const addProfileButton = document.getElementById("addProfileButton");
+      const editProfileButton = document.getElementById("editProfileButton");
+      const removeProfileButton = document.getElementById("removeProfileButton");
+      const selectProfileForm = document.getElementById("selectProfileForm");
+      const createProfileForm = document.getElementById("createProfileForm");
+      const editProfileForm = document.getElementById("editProfileForm");
+      const profileNameInput = document.getElementById("profileName");
+      const profileSeparatorBar = document.getElementById("profileSeparator");
+
+      function updateActiveProfileDisplay() {
+        const activeProfileEl = document.getElementById("activeProfile");
+        activeProfileEl.textContent = selectedProfile
+          ? `Active Profile: ${selectedProfile}`
+          : "";
+      }
+
+      taskForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const taskText = taskInput.value.trim();
+        const deadline = deadlineInput.value || null;
+        if (taskText) {
+          const newTask = {
+            id: generateId(),
+            text: taskText,
+            deadline,
+            subtasks: { unsorted: [], sorted: [], deleted: [] },
+          };
+          tasks.push(newTask);
+          addTaskToList(newTask, unsortedTasksList, tasks);
+          taskInput.value = "";
+          deadlineInput.value = "";
+          taskInput.focus();
+          sortButton.disabled = false;
+          resortButton.disabled = true;
+          showProfiles(false);
+          debouncedSaveTaskState();
+          updateResetButton();
+        }
+      });
+      
+      createProfileForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const inp = document.getElementById("profileName");
+        if (inp.value.trim()) {
+          addProfile(inp.value);
+          inp.value = "";
+          showCreateProfileForm(false);
+          selectProfileForm.style.display = "flex";
+        }
+      });
+
+      function addTaskToList(task, listElement, array, parentTask = null) {
+        const listItem = document.createElement("li");
+        listItem.dataset.taskId = task.id;
+        applyDeadlineStyles(listItem, task.deadline, !parentTask, task);
+
+        const hasSubtasks =
+          task.subtasks.unsorted.length +
+            task.subtasks.sorted.length +
+            task.subtasks.deleted.length >
+          0;
+        if (hasSubtasks) listItem.classList.add("has-subtasks");
+
+        const taskContent = document.createElement("div");
+        taskContent.className = "task-content";
+        const textWrap = document.createElement("div");
+        textWrap.className = "task-text-container";
+        const textDiv = document.createElement("div");
+        textDiv.className = "task-text";
+        textDiv.textContent = task.text;
+        textWrap.appendChild(textDiv);
+        if (task.deadline) {
+          const d = document.createElement("div");
+          d.className = "task-deadline";
+          d.textContent = getDeadlineText(task.deadline);
+          textWrap.appendChild(d);
+        }
+        taskContent.appendChild(textWrap);
+
+        const buttons = document.createElement("div");
+        buttons.className = "task-buttons";
+
+        const isDeletedSubtaskList = parentTask && array === parentTask.subtasks.deleted;
+
+        if (listElement === deletedTasksList || isDeletedSubtaskList) {
+          const delBtn = document.createElement("button");
+          delBtn.innerHTML = "&#128465;";
+          delBtn.title = "Permanently Delete";
+          delBtn.addEventListener("click", () =>
+            deleteTask(task, listItem, array, parentTask)
+          );
+          buttons.appendChild(delBtn);
+          
+          const undoBtn = document.createElement("button");
+          undoBtn.innerHTML = "&#8617;";
+          undoBtn.title = "Restore Task";
+          undoBtn.addEventListener("click", () =>
+            undoTask(task, listItem, array, parentTask)
+          );
+          buttons.appendChild(undoBtn);
+        } else {
+          if (!parentTask) {
+            const subtasksBtn = document.createElement("button");
+            subtasksBtn.innerHTML = "&#9776;";
+            subtasksBtn.title = "Manage Subtasks";
+            subtasksBtn.className = "toggle-subtasks-btn";
+            subtasksBtn.setAttribute("aria-expanded", "false");
+            subtasksBtn.addEventListener("click", () =>
+              toggleSubtasks(listItem, task, subtasksBtn)
+            );
+            buttons.appendChild(subtasksBtn);
+          }
+          const editBtn = document.createElement("button");
+          editBtn.innerHTML = "&#9998;";
+          editBtn.title = "Edit Task";
+          editBtn.addEventListener("click", () =>
+            editTask(task, listItem, array, parentTask)
+          );
+          buttons.appendChild(editBtn);
+          
+          const delBtn = document.createElement("button");
+          delBtn.innerHTML = "&#128465;";
+          delBtn.title = "Delete Task";
+          delBtn.addEventListener("click", () =>
+            deleteTask(task, listItem, array, parentTask)
+          );
+          buttons.appendChild(delBtn);
+          
+          if (
+            listElement === sortedTasksList ||
+            (parentTask && array === parentTask.subtasks.sorted)
+          ) {
+            const reBtn = document.createElement("button");
+            reBtn.innerHTML = "&#8635;";
+            reBtn.title = "Re-sort this task to bucket";
+            reBtn.addEventListener("click", () =>
+              undoTask(task, listItem, array, parentTask)
+            );
+            buttons.appendChild(reBtn);
+          }
+        }
+
+        taskContent.appendChild(buttons);
+        listItem.appendChild(taskContent);
+        listElement.appendChild(listItem);
+        debouncedSaveTaskState();
+      }
+
+      function toggleSubtasks(listItem, task, toggleBtn) {
+        let container = listItem.querySelector(".subtasks-container");
+        if (container) {
+          const hidden = container.style.display === "none";
+          container.style.display = hidden ? "block" : "none";
+          if (toggleBtn) toggleBtn.setAttribute("aria-expanded", hidden ? "true" : "false");
+          if (toggleBtn) toggleBtn.title = hidden ? "Hide Subtasks" : "Show Subtasks";
+          return;
+        }
+
+        container = document.createElement("div");
+        container.className = "subtasks-container";
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+        if (toggleBtn) toggleBtn.title = "Hide Subtasks";
+
+        const subForm = document.createElement("form");
+        subForm.className = "subtask-form";
+        subForm.setAttribute("aria-label", "Add subtask");
+        const textGroup = document.createElement("div");
+        textGroup.className = "form-group";
+        const textLabel = document.createElement("label");
+        textLabel.textContent = "Enter subtask:";
+        textLabel.setAttribute("for", "subtask-input-" + task.id);
+        const textInput = document.createElement("input");
+        textInput.type = "text";
+        textInput.id = "subtask-input-" + task.id;
+        textInput.placeholder = "Enter subtask...";
+        textGroup.appendChild(textLabel);
+        textGroup.appendChild(textInput);
+        const dateGroup = document.createElement("div");
+        dateGroup.className = "form-group";
+        const dateLabel = document.createElement("label");
+        dateLabel.textContent = "Deadline (optional):";
+        dateLabel.setAttribute("for", "subtask-deadline-" + task.id);
+        const dateInput = document.createElement("input");
+        dateInput.type = "date";
+        dateInput.id = "subtask-deadline-" + task.id;
+        dateGroup.appendChild(dateLabel);
+        dateGroup.appendChild(dateInput);
+        const addBtn = document.createElement("button");
+        addBtn.type = "submit";
+        addBtn.textContent = "Add Subtask";
+        subForm.appendChild(textGroup);
+        subForm.appendChild(dateGroup);
+        subForm.appendChild(addBtn);
+
+        const unsTitle = document.createElement("h4");
+        unsTitle.textContent = "Subtask Bucket";
+        const unsList = document.createElement("ol");
+        task.subtasks.unsorted.forEach((st) =>
+          addTaskToList(st, unsList, task.subtasks.unsorted, task)
+        );
+        const sortBtn = document.createElement("button");
+        sortBtn.textContent = "Prioritize Subtasks";
+        sortBtn.className = "sort-subtasks-btn";
+        sortBtn.disabled = task.subtasks.unsorted.length === 0;
+        sortBtn.addEventListener("click", () =>
+          sortSubtasks(task, unsList, sortList, sortBtn, resortBtn)
+        );
+        const resortBtn = document.createElement("button");
+        resortBtn.textContent = "Re-Prioritize Subtasks";
+        resortBtn.className = "resort-subtasks-btn";
+        resortBtn.disabled = task.subtasks.sorted.length === 0;
+        resortBtn.addEventListener("click", () =>
+          resortSubtasks(task, unsList, sortList, sortBtn, resortBtn)
+        );
+        const sortTitle = document.createElement("h4");
+        sortTitle.textContent = "Prioritized Subtasks";
+        const sortList = document.createElement("ol");
+        task.subtasks.sorted.forEach((st) =>
+          addTaskToList(st, sortList, task.subtasks.sorted, task)
+        );
+        const delTitle = document.createElement("h4");
+        delTitle.textContent = "Recently Deleted Subtasks";
+        delTitle.style.display = task.subtasks.deleted.length > 0 ? "block" : "none";
+        const delList = document.createElement("ol");
+        task.subtasks.deleted.forEach((st) =>
+          addTaskToList(st, delList, task.subtasks.deleted, task)
+        );
+
+        subForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const txt = textInput.value.trim();
+          const dl = dateInput.value || null;
+          if (txt) {
+            const newSt = {
+              id: generateId(),
+              text: txt,
+              deadline: dl,
+              subtasks: { unsorted: [], sorted: [], deleted: [] },
+            };
+            task.subtasks.unsorted.push(newSt);
+            addTaskToList(newSt, unsList, task.subtasks.unsorted, task);
+            textInput.value = "";
+            dateInput.value = "";
+            textInput.focus();
+            sortBtn.disabled = false;
+            resortBtn.disabled = true;
+            debouncedSaveTaskState();
+            updateResetButton();
+            if (!listItem.classList.contains("has-subtasks"))
+              listItem.classList.add("has-subtasks");
+            refreshParentTaskDeadlineStyles(task);
+          }
+        });
+
+        container.appendChild(subForm);
+        container.appendChild(unsTitle);
+        container.appendChild(unsList);
+        container.appendChild(sortBtn);
+        container.appendChild(resortBtn);
+        container.appendChild(sortTitle);
+        container.appendChild(sortList);
+        container.appendChild(delTitle);
+        container.appendChild(delList);
+        listItem.appendChild(container);
+      }
+
+      function undoTask(task, taskElement, array, parentTask = null) {
+        const idx = array.findIndex((t) => t.id === task.id);
+        if (idx > -1) array.splice(idx, 1);
+        taskElement.remove();
+        if (parentTask) {
+          parentTask.subtasks.unsorted.push(task);
+          const cont = document.querySelector(
+            `[data-task-id="${parentTask.id}"] .subtasks-container`
+          );
+          if (cont) {
+            const unsList = cont.querySelector("ol");
+            addTaskToList(task, unsList, parentTask.subtasks.unsorted, parentTask);
+            const sortBtn = cont.querySelector(".sort-subtasks-btn");
+            const resortBtn = cont.querySelector(".resort-subtasks-btn");
+            if (sortBtn) sortBtn.disabled = false;
+            if (resortBtn) resortBtn.disabled = true;
+          }
+          refreshParentTaskDeadlineStyles(parentTask);
+        } else {
+          tasks.push(task);
+          addTaskToList(task, unsortedTasksList, tasks);
+          sortButton.disabled = false;
+          resortButton.disabled = true;
+        }
+        debouncedSaveTaskState();
+        updateDeletedTasksTitle(parentTask);
+        updateResetButton();
+        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
+      }
+
+      function editTask(task, taskElement, array, parentTask = null) {
+        const overlay = document.createElement("div");
+        overlay.style.cssText =
+          "position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center;";
+        const box = document.createElement("div");
+        box.style.cssText =
+          "background:#fff; padding:20px; border-radius:8px; max-width:500px; width:90%";
+        const title = document.createElement("h3");
+        title.textContent = "Edit Task";
+        box.appendChild(title);
+        const wrap1 = document.createElement("div");
+        wrap1.style.marginBottom = "15px";
+        const l1 = document.createElement("label");
+        l1.textContent = "Task:";
+        l1.setAttribute("for", "editText");
+        const t1 = document.createElement("input");
+        t1.type = "text";
+        t1.id = "editText";
+        t1.value = task.text;
+        t1.style.cssText = "width:100%; padding:8px; margin-top:5px";
+        wrap1.appendChild(l1);
+        wrap1.appendChild(t1);
+        const wrap2 = document.createElement("div");
+        wrap2.style.marginBottom = "15px";
+        const l2 = document.createElement("label");
+        l2.textContent = "Deadline:";
+        l2.setAttribute("for", "editDeadline");
+        const t2 = document.createElement("input");
+        t2.type = "date";
+        t2.id = "editDeadline";
+        t2.value = task.deadline || "";
+        t2.style.cssText = "width:100%; padding:8px; margin-top:5px";
+        wrap2.appendChild(l2);
+        wrap2.appendChild(t2);
+        const actions = document.createElement("div");
+        actions.style.textAlign = "right";
+        const cancel = document.createElement("button");
+        cancel.id = "editCancel";
+        cancel.textContent = "Cancel";
+        cancel.style.cssText = "margin-right:10px; padding:8px 15px";
+        const save = document.createElement("button");
+        save.id = "editSave";
+        save.textContent = "Save";
+        save.style.cssText =
+          "padding:8px 15px; background:#3498db; color:#fff; border:none; border-radius:4px";
+        actions.appendChild(cancel);
+        actions.appendChild(save);
+        box.appendChild(wrap1);
+        box.appendChild(wrap2);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        t1.focus();
+        t1.select();
+
+        function close() {
+          document.body.removeChild(overlay);
+        }
+        cancel.addEventListener("click", close);
+        save.addEventListener("click", function () {
+          const newText = t1.value.trim();
+          const newDeadline = t2.value || null;
+          if (!newText) {
+            alert("Task cannot be empty.");
+            return;
+          }
+          const changed = newText !== task.text || newDeadline !== task.deadline;
+          if (changed) {
+            task.text = newText;
+            task.deadline = newDeadline;
+            const textEl = taskElement.querySelector(".task-text");
+            if (textEl) textEl.textContent = newText;
+            let dEl = taskElement.querySelector(".task-deadline");
+            if (task.deadline) {
+              if (!dEl) {
+                dEl = document.createElement("div");
+                dEl.className = "task-deadline";
+                taskElement.querySelector(".task-text-container").appendChild(dEl);
+              }
+              dEl.textContent = getDeadlineText(task.deadline);
+            } else if (dEl) dEl.remove();
+            applyDeadlineStyles(taskElement, task.deadline, !parentTask, task);
+            if (parentTask) refreshParentTaskDeadlineStyles(parentTask);
+            debouncedSaveTaskState();
+          }
+          close();
+        });
+        overlay.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+        overlay.tabIndex = -1;
+        overlay.focus();
+      }
+
+      function deleteTask(task, taskElement, array, parentTask = null) {
+        const hard = array === deletedTasks || (parentTask && array === parentTask.subtasks.deleted);
+        const confirmText = hard
+          ? `Are you sure you want to PERMANENTLY delete this task: "${task.text}"?`
+          : `Are you sure you want to delete this task: "${task.text}"?`;
+        if (!confirm(confirmText)) return;
+        const idx = array.findIndex((t) => t.id === task.id);
+        if (idx > -1) array.splice(idx, 1);
+        taskElement.remove();
+        if (!parentTask) {
+          if (array === sortedTasks) {
+            exportButton.disabled = sortedTasks.length === 0;
+            resortButton.disabled = sortedTasks.length === 0;
+          }
+        }
+        debouncedSaveTaskState();
+        updateResetButton();
+        if (hard) {
+          updateDeletedTasksTitle(parentTask);
+          if (parentTask) refreshParentTaskDeadlineStyles(parentTask);
+          return;
+        }
+        if (parentTask) {
+          if (parentTask.subtasks.deleted.length === 10)
+            parentTask.subtasks.deleted.shift();
+          parentTask.subtasks.deleted.push(task);
+          const cont = document.querySelector(
+            `[data-task-id="${parentTask.id}"] .subtasks-container`
+          );
+          if (cont) {
+            const delTitle = cont.querySelector("h4:last-of-type");
+            if (delTitle) delTitle.style.display = "block";
+            const delList = cont.querySelector("ol:last-of-type");
+            if (delList) {
+              if (delList.children.length >= 10)
+                delList.removeChild(delList.firstChild);
+              addTaskToList(task, delList, parentTask.subtasks.deleted, parentTask);
+            }
+          }
+          refreshParentTaskDeadlineStyles(parentTask);
+        } else {
+          if (deletedTasks.length === 10) {
+            deletedTasks.shift();
+            if (deletedTasksList.firstChild)
+              deletedTasksList.removeChild(deletedTasksList.firstChild);
+          }
+          deletedTasks.push(task);
+          addTaskToList(task, deletedTasksList, deletedTasks);
+        }
+        debouncedSaveTaskState();
+        updateDeletedTasksTitle(parentTask);
+        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
+      }
+
+      function approxRemainingChoices(unsortedCount, sortedCount) {
+        let total = 0;
+        for (let i = 0; i < unsortedCount; i++)
+          total += Math.ceil(Math.log2(sortedCount + i + 1));
+        return total;
+      }
+
+      async function askUser(question, choice1, choice2, context) {
+        return new Promise((resolve) => {
+          currentModalResolve = resolve;
+          const modal = document.getElementById("choiceModal");
+          const q = document.getElementById("modalQuestion");
+          const calc = document.getElementById("modalCalculation");
+          const c1 = document.getElementById("choice1");
+          const c2 = document.getElementById("choice2");
+          c1.disabled = false;
+          c2.disabled = false;
+          modal.style.display = "block";
+          q.textContent = question;
+          if (context && typeof context.approx === "number")
+            calc.textContent = "Approximately " + context.approx + " choices remaining.";
+          else calc.textContent = "";
+          c1.textContent = choice1;
+          c2.textContent = choice2;
+          
+          c1.onclick = () => {
+            c1.disabled = true;
+            c2.disabled = true;
+            resolve(1);
+          };
+          c2.onclick = () => {
+            c1.disabled = true;
+            c2.disabled = true;
+            resolve(2);
+          };
+        });
+      }
+
+      async function sortTasks() {
+        const context = { isSubtask: false };
+        while (tasks.length > 0) {
+          let task = tasks.shift();
+          
+          // Safety Net: Mark in progress
+          activeSortingTask = task;
+          activeSortingSource = tasks;
+
+          let li = document.querySelector(`[data-task-id="${task.id}"]`);
+          if (li) li.remove();
+          let start = 0,
+            end = sortedTasks.length;
+          while (start < end) {
+            const mid = Math.floor((start + end) / 2);
+            const currentRange = end - start;
+            const currentRemaining = Math.ceil(Math.log2(currentRange + 1));
+            const futureAfterThis = approxRemainingChoices(
+              tasks.length,
+              sortedTasks.length + 1
+            );
+            const approx = currentRemaining + futureAfterThis;
+            const resp = await askUser(
+              "What should you do first?",
+              `"${task.text}"`,
+              `"${sortedTasks[mid].text}"`,
+              { ...context, approx }
+            );
+            if (resp === 1) end = mid;
+            else start = mid + 1;
+          }
+          sortedTasks.splice(start, 0, task);
+          
+          // Safety Net: Clear
+          activeSortingTask = null;
+          activeSortingSource = null;
+
+          debouncedSaveTaskState();
+        }
+        document.getElementById("choiceModal").style.display = "none";
+        sortedTasksList.innerHTML = "";
+        for (let t of sortedTasks) addTaskToList(t, sortedTasksList, sortedTasks);
+        sortButton.disabled = true;
+        resortButton.disabled = false;
+        exportButton.disabled = false;
+        saveTaskState();
+        stampLastSaved();
+      }
+
+      async function sortSubtasks(
+        parentTask,
+        unsortedList,
+        sortedList,
+        sortBtn,
+        resortBtn
+      ) {
+        const context = { isSubtask: true, parent: parentTask };
+        while (parentTask.subtasks.unsorted.length > 0) {
+          let st = parentTask.subtasks.unsorted.shift();
+          
+          // Safety Net
+          activeSortingTask = st;
+          activeSortingSource = parentTask.subtasks.unsorted;
+
+          let li = unsortedList.querySelector(`[data-task-id="${st.id}"]`);
+          if (li) li.remove();
+          let start = 0,
+            end = parentTask.subtasks.sorted.length;
+          while (start < end) {
+            const mid = Math.floor((start + end) / 2);
+            const currentRange = end - start;
+            const currentRemaining = Math.ceil(Math.log2(currentRange + 1));
+            const futureAfterThis = approxRemainingChoices(
+              parentTask.subtasks.unsorted.length,
+              parentTask.subtasks.sorted.length + 1
+            );
+            const approx = currentRemaining + futureAfterThis;
+            const resp = await askUser(
+              "What subtask should you do first?",
+              `"${st.text}"`,
+              `"${parentTask.subtasks.sorted[mid].text}"`,
+              { ...context, approx }
+            );
+            if (resp === 1) end = mid;
+            else start = mid + 1;
+          }
+          parentTask.subtasks.sorted.splice(start, 0, st);
+          
+          // Safety Net Clear
+          activeSortingTask = null;
+          activeSortingSource = null;
+
+          debouncedSaveTaskState();
+        }
+        document.getElementById("choiceModal").style.display = "none";
+        sortedList.innerHTML = "";
+        for (let s of parentTask.subtasks.sorted)
+          addTaskToList(s, sortedList, parentTask.subtasks.sorted, parentTask);
+        sortBtn.disabled = true;
+        resortBtn.disabled = false;
+        refreshParentTaskDeadlineStyles(parentTask);
+        saveTaskState();
+        stampLastSaved();
+      }
+
+      function resetTasks() {
+        if (!confirm("Are you sure you want to reset all tasks?")) return;
+        tasks.length = 0;
+        sortedTasks.length = 0;
+        deletedTasks.length = 0;
+        unsortedTasksList.innerHTML = "";
+        sortedTasksList.innerHTML = "";
+        deletedTasksList.innerHTML = "";
+        sortButton.disabled = true;
+        resortButton.disabled = true;
+        exportButton.disabled = true;
+        try {
+          localStorage.removeItem(getProfileKey("taskState"));
+        } catch (e) {
+          console.error("Error removing task state:", e);
+        }
+        updateDeletedTasksTitle();
+        updateResetButton();
+        window.location.reload();
+      }
+
+      function exportToCSV() {
+        const now = new Date();
+        const ts =
+          now.getFullYear() +
+          "-" +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(now.getDate()).padStart(2, "0") +
+          "_" +
+          String(now.getHours()).padStart(2, "0") +
+          "-" +
+          String(now.getMinutes()).padStart(2, "0") +
+          "-" +
+          String(now.getSeconds()).padStart(2, "0");
+        const filename = `${selectedProfile} Prioritized Tasks ${ts}.csv`;
+        const csv = [];
+        csv.push('"Task","Type","Status","Deadline"');
+        function pushTasks(arr, status, indent = "") {
+          arr.forEach((t) => {
+            const txt = t.text.replace(/"/g, '""');
+            const dl = t.deadline || "";
+            csv.push(`"${indent}${txt}","${indent ? "Subtask" : "Task"}","${status}","${dl}"`);
+            if (t.subtasks) {
+              pushTasks(t.subtasks.unsorted, "Unsorted", "  ");
+              pushTasks(t.subtasks.sorted, "Prioritized", "  ");
+              if (includeDeletedInExport())
+                pushTasks(t.subtasks.deleted, "Deleted", "  ");
+            }
+          });
+        }
+        pushTasks(tasks, "Unsorted");
+        pushTasks(sortedTasks, "Prioritized");
+        if (includeDeletedInExport()) pushTasks(deletedTasks, "Deleted");
+        const blob = new Blob([csv.join("\n")], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        const exportTime =
+          `${String(now.getHours()).padStart(2, "0")}:${String(
+            now.getMinutes()
+          ).padStart(2, "0")} on ${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+            now.getDate()
+          ).padStart(2, "0")}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+        document.getElementById("lastSaved").textContent =
+          "Last saved at " + exportTime;
+        saveToLocalStorage(getProfileKey("lastExportTime"), exportTime);
+        saveToLocalStorage(getProfileKey("lastSavedTime"), exportTime);
+      }
+      function includeDeletedInExport() {
+        return false;
+      }
+
+      importButton.addEventListener("click", () => {
+          if (tasks.length > 0 || sortedTasks.length > 0) {
+              if (!confirm("This will overwrite your current tasks. Are you sure you want to load from CSV?")) {
+                  return;
+              }
+          }
+          importFile.click()
+      });
+      importFile.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const content = e.target.result.replace(/^\uFEFF/, "");
+            const rows = parseCSVAdvanced(content);
+            if (rows.length <= 1) {
+              alert("No valid tasks found in the CSV file.");
+              return;
+            }
+            let startIdx = 0;
+            if (
+              rows[0].length >= 2 &&
+              (rows[0][0].toLowerCase().includes("task") ||
+                rows[0][1].toLowerCase().includes("type"))
+            )
+              startIdx = 1;
+            const imported = { unsorted: [], sorted: [], deleted: [] };
+            let currentParent = null;
+            for (let i = startIdx; i < rows.length; i++) {
+              const row = rows[i];
+              if (row.length < 3) continue;
+              const text = row[0].replace(/^"|"$/g, "").replace(/""/g, '"');
+              const type = row[1].replace(/^"|"$/g, "");
+              const status = row[2].replace(/^"|"$/g, "");
+              const deadline = row.length > 3 ? row[3].replace(/^"|"$/g, "") || null : null;
+              if (text.startsWith("  ")) {
+                if (currentParent) {
+                  const sub = {
+                    id: generateId(),
+                    text: text.substring(2),
+                    deadline,
+                    subtasks: { unsorted: [], sorted: [], deleted: [] },
+                  };
+                  if (status.toLowerCase() === "prioritized")
+                    currentParent.subtasks.sorted.push(sub);
+                  else if (status.toLowerCase() === "deleted")
+                    currentParent.subtasks.deleted.push(sub);
+                  else currentParent.subtasks.unsorted.push(sub);
+                }
+              } else {
+                const t = {
+                  id: generateId(),
+                  text,
+                  deadline,
+                  subtasks: { unsorted: [], sorted: [], deleted: [] },
+                };
+                if (status.toLowerCase() === "prioritized") imported.sorted.push(t);
+                else if (status.toLowerCase() === "deleted") imported.deleted.push(t);
+                else imported.unsorted.push(t);
+                currentParent = t;
+              }
+            }
+            if (
+              imported.unsorted.length +
+                imported.sorted.length +
+                imported.deleted.length ===
+              0
+            ) {
+              alert("No valid tasks found in the CSV file.");
+              return;
+            }
+            tasks.length = 0;
+            sortedTasks.length = 0;
+            deletedTasks.length = 0;
+            unsortedTasksList.innerHTML = "";
+            sortedTasksList.innerHTML = "";
+            deletedTasksList.innerHTML = "";
+            imported.unsorted.forEach((t) => {
+              tasks.push(t);
+              addTaskToList(t, unsortedTasksList, tasks);
+            });
+            imported.sorted.forEach((t) => {
+              sortedTasks.push(t);
+              addTaskToList(t, sortedTasksList, sortedTasks);
+            });
+            imported.deleted.forEach((t) => {
+              deletedTasks.push(t);
+              addTaskToList(t, deletedTasksList, deletedTasks);
+            });
+            sortButton.disabled = tasks.length === 0;
+            resortButton.disabled = sortedTasks.length === 0;
+            exportButton.disabled = sortedTasks.length === 0;
+            saveTaskState();
+            updateResetButton();
+            updateDeletedTasksTitle();
+            deleteAllButton.style.display =
+              deletedTasks.length >= 2 ? "block" : "none";
+            alert("Tasks imported successfully!");
+          } catch (err) {
+            console.error("Error importing CSV:", err);
+            alert("Error reading the CSV file. Please check the file format.");
+          }
+        };
+        reader.onerror = function () {
+          alert("Error reading the file.");
+        };
+        reader.readAsText(file);
+        this.value = "";
+      });
+
+      function parseCSVAdvanced(content) {
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+        for (let i = 0; i < content.length; i++) {
+          const ch = content[i];
+          const next = content[i + 1];
+          if (ch === '"') {
+            if (inQuotes && next === '"') {
+              field += '"';
+              i++;
+            } else inQuotes = !inQuotes;
+          } else if (ch === "," && !inQuotes) {
+            row.push(field);
+            field = "";
+          } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+            row.push(field);
+            if (row.some((f) => f.trim())) rows.push(row);
+            row = [];
+            field = "";
+            if (ch === "\r" && next === "\n") i++;
+          } else {
+            field += ch;
+          }
+        }
+        if (field || row.length > 0) {
+          row.push(field);
+          if (row.some((f) => f.trim())) rows.push(row);
+        }
+        return rows;
+      }
+
+      sortButton.addEventListener("click", sortTasks);
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      resortButton.addEventListener("click", function () {
+        if (!confirm("Are you sure you want to re-prioritize all tasks?")) return;
+        while (sortedTasks.length > 0) tasks.push(sortedTasks.shift());
+        shuffleArray(tasks);
+        unsortedTasksList.innerHTML = "";
+        tasks.forEach((t) => addTaskToList(t, unsortedTasksList, tasks));
+        sortedTasksList.innerHTML = "";
+        sortButton.disabled = tasks.length === 0;
+        resortButton.disabled = true;
+        exportButton.disabled = true;
+        debouncedSaveTaskState();
+      });
+
+      function resortSubtasks(
+        parentTask,
+        unsortedList,
+        sortedList,
+        sortBtn,
+        resortBtn
+      ) {
+        if (!confirm("Are you sure you want to re-prioritize all subtasks?"))
+          return;
+        while (parentTask.subtasks.sorted.length > 0)
+          parentTask.subtasks.unsorted.push(parentTask.subtasks.sorted.shift());
+        shuffleArray(parentTask.subtasks.unsorted);
+        unsortedList.innerHTML = "";
+        parentTask.subtasks.unsorted.forEach((st) =>
+          addTaskToList(st, unsortedList, parentTask.subtasks.unsorted, parentTask)
+        );
+        sortedList.innerHTML = "";
+        sortBtn.disabled = parentTask.subtasks.unsorted.length === 0;
+        resortBtn.disabled = true;
+        debouncedSaveTaskState();
+        refreshParentTaskDeadlineStyles(parentTask);
+      }
+
+      exportButton.addEventListener("click", exportToCSV);
+      resetButton.addEventListener("click", resetTasks);
+      deleteAllButton.addEventListener("click", function () {
+        if (
+          !confirm(
+            "Are you sure you want to PERMANENTLY delete ALL tasks in the Recently Deleted list?"
+          )
+        )
+          return;
+        deletedTasks.length = 0;
+        deletedTasksList.innerHTML = "";
+        debouncedSaveTaskState();
+        updateDeletedTasksTitle();
+        deleteAllButton.style.display = "none";
+        updateResetButton();
+      });
+
+      // --- Pomodoro ---
+      const pomodoroEls = {
+        time: document.getElementById("pomodoroTime"),
+        modeLabel: document.getElementById("pomodoroModeLabel"),
+        startPause: document.getElementById("pomodoroStartPause"),
+        reset: document.getElementById("pomodoroReset"),
+        skip: document.getElementById("pomodoroSkip"),
+        auto: document.getElementById("pomodoroAuto"),
+        focus: document.getElementById("pomodoroFocus"),
+        short: document.getElementById("pomodoroShort"),
+        long: document.getElementById("pomodoroLong"),
+        cycles: document.getElementById("pomodoroCycles"),
+        progress: document.getElementById("pomodoroProgress"),
+      };
+
+      let pomodoro = null;
+      let pomodoroTimerId = null;
+      let audioCtx = null;
+
+      function pomodoroDefaultState() {
+        return {
+          mode: "focus",
+          remainingMs: 25 * 60 * 1000,
+          running: false,
+          endAt: null,
+          focusMin: 25,
+          shortMin: 5,
+          longMin: 15,
+          cyclesUntilLong: 4,
+          completedFocus: 0,
+          autoAdvance: false,
+        };
+      }
+      function pomodoroKey() {
+        return getProfileKey("pomodoroState");
+      }
+      function pomodoroSave() {
+        try {
+          saveToLocalStorage(pomodoroKey(), JSON.stringify(pomodoro));
+        } catch (e) {}
+      }
+      function pomodoroLoad(resetRunning = false) {
+        if (pomodoroTimerId) clearInterval(pomodoroTimerId);
+        
+        try {
+          const raw = localStorage.getItem(pomodoroKey());
+          pomodoro = raw ? JSON.parse(raw) : pomodoroDefaultState();
+        } catch (e) {
+          pomodoro = pomodoroDefaultState();
+        }
+        if (resetRunning) {
+          pomodoro.running = false;
+          pomodoro.endAt = null;
+        } else {
+          if (pomodoro.running && pomodoro.endAt) {
+            const remain = pomodoro.endAt - Date.now();
+            pomodoro.remainingMs = Math.max(0, remain);
+          }
+        }
+        pomodoroRender();
+      }
+      function fmt(ms) {
+        const s = Math.max(0, Math.round(ms / 1000));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+      function modeMs(mode) {
+        return (
+          (mode === "focus"
+            ? pomodoro.focusMin
+            : mode === "short"
+            ? pomodoro.shortMin
+            : pomodoro.longMin) * 60 * 1000
+        );
+      }
+      function updateProgress() {
+        const total = modeMs(pomodoro.mode);
+        const done = total - pomodoro.remainingMs;
+        const pct = Math.max(0, Math.min(1, done / total));
+        pomodoroEls.progress.style.width = (pct * 100).toFixed(2) + "%";
+      }
+      function pomodoroRender() {
+        pomodoroEls.modeLabel.textContent =
+          pomodoro.mode === "focus"
+            ? "Focus"
+            : pomodoro.mode === "short"
+            ? "Short Break"
+            : "Long Break";
+        pomodoroEls.time.textContent = fmt(pomodoro.remainingMs);
+        pomodoroEls.startPause.textContent = pomodoro.running ? "Pause" : "Start";
+        pomodoroEls.startPause.setAttribute(
+          "aria-pressed",
+          pomodoro.running ? "true" : "false"
+        );
+        pomodoroEls.auto.checked = !!pomodoro.autoAdvance;
+        pomodoroEls.focus.value = pomodoro.focusMin;
+        pomodoroEls.short.value = pomodoro.shortMin;
+        pomodoroEls.long.value = pomodoro.longMin;
+        pomodoroEls.cycles.value = pomodoro.cyclesUntilLong;
+        const disableSettings = pomodoro.running;
+        [
+          pomodoroEls.focus,
+          pomodoroEls.short,
+          pomodoroEls.long,
+          pomodoroEls.cycles,
+        ].forEach((i) => (i.disabled = disableSettings));
+        updateProgress();
+      }
+      function pomodoroStart() {
+        // Initialize AudioContext on first interaction
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        if (pomodoro.running) return;
+        pomodoro.running = true;
+        if (!pomodoro.endAt) pomodoro.endAt = Date.now() + pomodoro.remainingMs;
+        pomodoroTick();
+        pomodoroTimerId = setInterval(pomodoroTick, 250);
+        pomodoroRender();
+        pomodoroSave();
+      }
+      function pomodoroPause() {
+        if (!pomodoro.running) return;
+        pomodoro.running = false;
+        pomodoro.remainingMs = Math.max(0, pomodoro.endAt - Date.now());
+        pomodoro.endAt = null;
+        clearInterval(pomodoroTimerId);
+        pomodoroTimerId = null;
+        pomodoroRender();
+        pomodoroSave();
+      }
+      function pomodoroReset() {
+        const ms = modeMs(pomodoro.mode);
+        pomodoro.remainingMs = ms;
+        pomodoro.endAt = pomodoro.running ? Date.now() + ms : null;
+        pomodoroRender();
+        pomodoroSave();
+      }
+      function pomodoroBeep() {
+        try {
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          const now = audioCtx.currentTime;
+          osc.start(now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+          osc.stop(now + 0.55);
+        } catch (e) {}
+      }
+      function pomodoroNextMode() {
+        if (pomodoro.mode === "focus") {
+          pomodoro.completedFocus++;
+          pomodoro.mode =
+            pomodoro.completedFocus % pomodoro.cyclesUntilLong === 0 ? "long" : "short";
+        } else {
+          pomodoro.mode = "focus";
+        }
+        pomodoro.remainingMs = modeMs(pomodoro.mode);
+        pomodoro.endAt = pomodoro.running ? Date.now() + pomodoro.remainingMs : null;
+        pomodoroRender();
+        pomodoroSave();
+      }
+      function pomodoroSkip() {
+        // Init Audio context on skip if not already done (user interaction)
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        pomodoroBeep();
+        pomodoroNextMode();
+      }
+      function pomodoroTick() {
+        if (!pomodoro.running) return;
+        const now = Date.now();
+        const remain = pomodoro.endAt - now;
+        if (remain <= 0) {
+          pomodoro.remainingMs = 0;
+          pomodoroRender();
+          pomodoroBeep();
+          if (pomodoro.autoAdvance) {
+            pomodoroNextMode();
+            pomodoroStart();
+          } else {
+            pomodoroPause();
+          }
+        } else {
+          pomodoro.remainingMs = remain;
+          pomodoroRender();
+        }
+      }
+
+      pomodoroEls.startPause.addEventListener("click", () => {
+        pomodoro.running ? pomodoroPause() : pomodoroStart();
+      });
+      pomodoroEls.reset.addEventListener("click", pomodoroReset);
+      pomodoroEls.skip.addEventListener("click", pomodoroSkip);
+      pomodoroEls.auto.addEventListener("change", () => {
+        pomodoro.autoAdvance = pomodoroEls.auto.checked;
+        pomodoroSave();
+      });
+      [
+        pomodoroEls.focus,
+        pomodoroEls.short,
+        pomodoroEls.long,
+        pomodoroEls.cycles,
+      ].forEach((inp) =>
+        inp.addEventListener("change", () => {
+          const val = Math.max(1, Math.floor(Number(inp.value) || 0));
+          inp.value = val;
+          const id = inp.id;
+          if (id === "pomodoroFocus") pomodoro.focusMin = val;
+          if (id === "pomodoroShort") pomodoro.shortMin = val;
+          if (id === "pomodoroLong") pomodoro.longMin = val;
+          if (id === "pomodoroCycles") pomodoro.cyclesUntilLong = val;
+          pomodoroReset();
+          pomodoroSave();
+        })
+      );
+
+      // --- Init & profile switching ---
+      window.addEventListener("DOMContentLoaded", function () {
+        loadProfiles();
+        loadSelectedProfile();
+        updateActiveProfileDisplay();
+        updateDeletedTasksTitle();
+        // Dark mode
+        try {
+          const dm = localStorage.getItem("darkMode");
+          const body = document.body;
+          const toggle = document.getElementById("darkModeToggle");
+          if (dm === "enabled") {
+            body.classList.add("dark-mode");
+            toggle.textContent = "Disable Dark Mode";
+            toggle.setAttribute("aria-pressed", "true");
+          } else {
+            body.classList.remove("dark-mode");
+            toggle.textContent = "Enable Dark Mode";
+            toggle.setAttribute("aria-pressed", "false");
+          }
+        } catch (e) {
+          console.error("Error loading dark mode preference:", e);
+        }
+        pomodoroLoad(false);
+        if (pomodoro.running) {
+          if (!pomodoroTimerId) pomodoroTimerId = setInterval(pomodoroTick, 250);
+          pomodoroTick();
+        }
+      });
+
+      addProfileButton.addEventListener("click", function () {
+        showProfiles(true);
+        showCreateProfileForm(true);
+        showEditProfileForm(false);
+        selectProfileForm.style.display = "none";
+      });
+      editProfileButton.addEventListener("click", function () {
+        showProfiles(true);
+        showEditProfileForm(true);
+        showCreateProfileForm(false);
+        selectProfileForm.style.display = "none";
+      });
+      removeProfileButton.addEventListener("click", function () {
+        selectProfileForm.style.display = "flex";
+        removeSelectedProfile();
+      });
+
+      function loadProfiles() {
+        profilesDropdown.innerHTML = "";
+        profiles.sort();
+        profiles.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.text = p;
+          opt.value = p;
+          profilesDropdown.add(opt);
+        });
+        profilesDropdown.value = selectedProfile;
+      }
+      function showProfiles(enable) {
+        const panel = document.getElementById("profileControl");
+        panel.style.display = enable ? "block" : "none";
+        showProfilesButton.innerText = enable
+          ? "Close Profile Options"
+          : "Manage Profile";
+        showProfilesButton.setAttribute("aria-expanded", enable ? "true" : "false");
+        addProfileButton.style.display = enable ? "" : "none";
+        editProfileButton.style.display = enable ? "" : "none";
+        removeProfileButton.style.display = enable ? "" : "none";
+        profileSeparatorBar.style.display = enable ? "" : "none";
+        selectProfileForm.style.display = enable ? "flex" : "none";
+      }
+      showProfilesButton.addEventListener("click", function () {
+        const panel = document.getElementById("profileControl");
+        showProfiles(panel.style.display === "none");
+        updateActiveProfileDisplay();
+      });
+
+      function loadSelectedProfile() {
+        const s = getTaskState();
+        tasks = s.unsorted;
+        sortedTasks = s.sorted;
+        deletedTasks = s.deleted;
+        unsortedTasksList.innerHTML = "";
+        tasks.forEach((t) => addTaskToList(t, unsortedTasksList, tasks));
+        sortedTasksList.innerHTML = "";
+        sortedTasks.forEach((t) => addTaskToList(t, sortedTasksList, sortedTasks));
+        deletedTasksList.innerHTML = "";
+        deletedTasks.forEach((t) => addTaskToList(t, deletedTasksList, deletedTasks));
+        sortButton.disabled = tasks.length === 0;
+        resortButton.disabled = sortedTasks.length === 0;
+        exportButton.disabled = sortedTasks.length === 0;
+        updateDeletedTasksTitle();
+        updateResetButton();
+        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
+        profilesDropdown.value = selectedProfile;
+        updateActiveProfileDisplay();
+        try {
+          const last =
+            localStorage.getItem(getProfileKey("lastSavedTime")) ||
+            localStorage.getItem(getProfileKey("lastExportTime"));
+          document.getElementById("lastSaved").textContent = last
+            ? "Last saved at " + last
+            : "";
+        } catch (e) {
+          console.error("Error loading last saved time:", e);
+        }
+      }
+
+      selectProfileForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        setSelectedProfile(profilesDropdown.value);
+      });
+      function setSelectedProfile(name) {
+        selectedProfile = name;
+        try {
+          saveToLocalStorage("selectedProfile", selectedProfile);
+        } catch (e) {
+          console.error("Error saving selected profile:", e);
+        }
+        loadSelectedProfile();
+        pomodoroLoad(false);
+      }
+
+      function addProfile(name) {
+        name = name.trim();
+        if (!name) {
+          alert("Profile name cannot be empty.");
+          return;
+        }
+        if (profiles.includes(name)) {
+          alert(`Profile "${name}" already exists.`);
+          return;
+        }
+        profiles.push(name);
+        saveToLocalStorage("profiles", JSON.stringify(profiles));
+        const opt = document.createElement("option");
+        opt.text = name;
+        opt.value = name;
+        profilesDropdown.add(opt);
+        profilesDropdown.value = name;
+      }
+      
+      function editSelectedProfile(newName) {
+        newName = newName.trim();
+        if (!newName) {
+          alert("New profile name cannot be empty.");
+          return;
+        }
+        const oldName = profilesDropdown.value;
+        if (newName === oldName) return;
+        if (profiles.includes(newName)) {
+          alert(`Profile name "${newName}" already exists. Choose a different name.`);
+          return;
+        }
+        const idx = profiles.indexOf(oldName);
+        if (idx > -1) {
+          try {
+            // FIX: Use explicit prefixes instead of wildcards to avoid collision
+            STORAGE_PREFIXES.forEach(prefix => {
+                const oldKey = prefix + "_" + oldName;
+                const newKey = prefix + "_" + newName;
+                const val = localStorage.getItem(oldKey);
+                if (val !== null) {
+                    localStorage.setItem(newKey, val);
+                    localStorage.removeItem(oldKey);
+                }
+            });
+
+            profiles[idx] = newName;
+            saveToLocalStorage("profiles", JSON.stringify(profiles));
+            profilesDropdown.options[idx].text = newName;
+            profilesDropdown.options[idx].value = newName;
+            setSelectedProfile(newName);
+            alert(`Profile renamed successfully to "${newName}".`);
+          } catch (e) {
+            console.error("Error renaming profile:", e);
+            alert("Error renaming profile. Please try again.");
+          }
+        }
+      }
+
+      editProfileForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const inp = document.getElementById("editProfileName");
+        if (inp.value.trim()) {
+          editSelectedProfile(inp.value);
+          inp.value = "";
+          showEditProfileForm(false);
+          selectProfileForm.style.display = "flex";
+        }
+      });
+
+      function removeSelectedProfile() {
+        const name = profilesDropdown.value;
+        if (name === DEFAULT_PROFILE_NAME) {
+          alert("The default profile cannot be removed.");
+          return;
+        }
+        if (profiles.length <= 1) {
+          alert(
+            "Cannot remove the last profile. Create another profile first or use the default."
+          );
+          return;
+        }
+        if (
+          !confirm(
+            `Are you sure you want to remove the profile "${name}"? All associated tasks will be lost.`
+          )
+        )
+          return;
+        if (
+          !confirm(
+            `You are about to permanently delete the profile "${name}". This is your last chance to cancel. Are you sure?`
+          )
+        )
+          return;
+        const newSel =
+          name === selectedProfile
+            ? profiles.includes(DEFAULT_PROFILE_NAME)
+              ? DEFAULT_PROFILE_NAME
+              : profiles.find((p) => p !== name)
+            : selectedProfile;
+        deleteProfileData(name);
+        setSelectedProfile(newSel);
+        loadProfiles();
+        window.location.reload();
+      }
+      
+      function deleteProfileData(name) {
+        const idx = profiles.indexOf(name);
+        if (idx > -1) {
+          profiles.splice(idx, 1);
+          saveToLocalStorage("profiles", JSON.stringify(profiles));
+          // FIX: Use explicit prefixes
+          STORAGE_PREFIXES.forEach(prefix => {
+              const key = prefix + "_" + name;
+              localStorage.removeItem(key);
+          });
+        }
+      }
+
+      function showCreateProfileForm(enable) {
+        createProfileForm.style.display = enable ? "flex" : "none";
+        if (enable) profileNameInput.focus();
+      }
+      function showEditProfileForm(enable) {
+        editProfileForm.style.display = enable ? "flex" : "none";
+        if (enable) {
+          const inp = document.getElementById("editProfileName");
+          inp.value = profilesDropdown.value;
+          inp.focus();
+        }
+      }
+
+      function updateDeletedTasksTitle(parentTask = null) {
+        if (!parentTask) {
+          const el = document.getElementById("deletedTasksTitle");
+          if (deletedTasks.length > 0) {
+            el.innerText = "Recently Deleted";
+            el.style.display = "";
+          } else {
+            el.innerText = "";
+            el.style.display = "none";
+          }
+        } else {
+          const cont = document.querySelector(
+            `[data-task-id="${parentTask.id}"] .subtasks-container`
+          );
+          if (cont) {
+            const delTitle = cont.querySelector("h4:last-of-type");
+            if (delTitle)
+              delTitle.style.display =
+                parentTask.subtasks.deleted.length > 0 ? "block" : "none";
+          }
+        }
+      }
+
+      function updateResetButton() {
+        const hasAny =
+          tasks.length > 0 || sortedTasks.length > 0 || deletedTasks.length > 0;
+        resetButton.disabled = !hasAny;
+      }
+
+      document.getElementById("profileCancel").addEventListener("click", function (e) {
+        e.preventDefault();
+        showCreateProfileForm(false);
+        showEditProfileForm(false);
+        selectProfileForm.style.display = "flex";
+      });
+      document
+        .getElementById("editProfileCancel")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          showEditProfileForm(false);
+          selectProfileForm.style.display = "flex";
+        });
+
+      const closeChoiceModalButton = document.getElementById("closeChoiceModal");
+      const choiceModalDiv = document.getElementById("choiceModal");
+      
+      closeChoiceModalButton.addEventListener("click", function () {
+        if (confirm("Are you sure you want to stop prioritizing?")) {
+          // RESTORATION LOGIC: Put the task back if it was in limbo
+          if (activeSortingTask && activeSortingSource) {
+            activeSortingSource.unshift(activeSortingTask);
+            console.log("Safe exit: Task restored to bucket.");
+          }
+          
+          saveTaskState();
+          choiceModalDiv.style.display = "none";
+          currentModalResolve = null;
+          window.location.reload();
+        }
+      });
+
+      const darkModeToggle = document.getElementById("darkModeToggle");
+      darkModeToggle.addEventListener("click", function () {
+        const body = document.body;
+        const enabled = body.classList.toggle("dark-mode");
+        darkModeToggle.textContent = enabled ? "Disable Dark Mode" : "Enable Dark Mode";
+        darkModeToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+        try {
+          saveToLocalStorage("darkMode", enabled ? "enabled" : "disabled");
+        } catch (e) {
+          console.error("Error saving dark mode preference:", e);
+        }
+      });
+    </script>
+  </body>
+</html>
