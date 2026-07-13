@@ -855,20 +855,15 @@
       }
     </style>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="file:///C:/Users/ajones/Downloads/images/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="file:///C:/Users/ajones/Downloads/images/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="file:///C:/Users/ajones/Downloads/images/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="file:///C:/Users/ajones/Downloads/images/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="file:///C:/Users/ajones/Downloads/images/android-chrome-512x512.png" />
-    <link rel="shortcut icon" href="file:///C:/Users/ajones/Downloads/images/favicon.ico" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
   </head>
 
-  <body class="dark-mode">
+  <body>
     <h1>Capture &amp; Prioritize.</h1>
     <h2>The secret to productivity is conquering one task at a time.</h2>
 
-    <button id="darkModeToggle" aria-pressed="true" aria-label="Toggle dark mode">
-      Disable Dark Mode
+    <button id="darkModeToggle" aria-pressed="false" aria-label="Toggle dark mode">
+      Enable Dark Mode
     </button>
     <button id="showProfilesButton" aria-expanded="false">Manage Profile</button>
     <span id="profileSeparator" style="display: none"> |</span>
@@ -906,8 +901,8 @@
     <h2>Pomodoro</h2>
     <div id="pomodoro" role="group" aria-labelledby="pomodoroMode">
       <div id="pomodoroHeader">
-        <div id="pomodoroMode">Mode: <span id="pomodoroModeLabel">Short Break</span></div>
-        <div id="pomodoroTime" aria-live="polite">05:00</div>
+        <div id="pomodoroMode">Mode: <span id="pomodoroModeLabel">Focus</span></div>
+        <div id="pomodoroTime" aria-live="polite">25:00</div>
       </div>
       <div class="pomodoro-progress" aria-hidden="true">
         <div id="pomodoroProgress" style="width: 0%"></div>
@@ -943,7 +938,7 @@
     <div style="margin-top: 10px">
       <button id="exportButton">Save as CSV</button>
       <button id="importButton">Load from CSV</button>
-      <input type="file" id="importFile" accept=".csv" />
+      <input type="file" id="importFile" accept=".csv" style="display: none" />
       <button id="resetButton">Reset</button>
     </div>
 
@@ -1175,9 +1170,17 @@
       function endOfDay(d) {
         return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
       }
+      function parseLocalDate(dateString) {
+        // "YYYY-MM-DD" parsed via new Date() is treated as UTC midnight,
+        // which shifts the day in timezones behind UTC. Parse as local.
+        const parts = String(dateString).split("-").map(Number);
+        if (parts.length === 3 && parts.every((n) => !isNaN(n)))
+          return new Date(parts[0], parts[1] - 1, parts[2]);
+        return new Date(dateString);
+      }
       function formatDate(dateString) {
         if (!dateString) return null;
-        const date = new Date(dateString);
+        const date = parseLocalDate(dateString);
         return date.toLocaleDateString("en-US", {
           year: "numeric",
           month: "short",
@@ -1187,7 +1190,7 @@
       function getDeadlineStatus(deadline) {
         if (!deadline) return "none";
         const now = new Date();
-        const deadlineDate = endOfDay(new Date(deadline));
+        const deadlineDate = endOfDay(parseLocalDate(deadline));
         if (deadlineDate < now) return "overdue";
         const diffDays = Math.ceil((deadlineDate - now) / MS_PER_DAY);
         if (diffDays <= 3) return "approaching";
@@ -1211,7 +1214,6 @@
         const allSubtasks = [
           ...task.subtasks.unsorted,
           ...task.subtasks.sorted,
-          ...task.subtasks.deleted,
         ];
         for (let subtask of allSubtasks) {
           const st = getDeadlineStatus(subtask.deadline);
@@ -1237,6 +1239,8 @@
 
       // --- State ---
       const profiles = getProfiles();
+      if (!profiles.includes(selectedProfile))
+        selectedProfile = DEFAULT_PROFILE_NAME;
       const taskState = getTaskState();
       let tasks = taskState.unsorted;
       let sortedTasks = taskState.sorted;
@@ -1547,6 +1551,7 @@
           addTaskToList(task, unsortedTasksList, tasks);
           sortButton.disabled = false;
           resortButton.disabled = true;
+          exportButton.disabled = sortedTasks.length === 0;
         }
         debouncedSaveTaskState();
         updateDeletedTasksTitle(parentTask);
@@ -1645,7 +1650,6 @@
           if (e.key === "Escape") close();
         });
         overlay.tabIndex = -1;
-        overlay.focus();
       }
 
       function deleteTask(task, taskElement, array, parentTask = null) {
@@ -1658,6 +1662,7 @@
         if (idx > -1) array.splice(idx, 1);
         taskElement.remove();
         if (!parentTask) {
+          if (array === tasks) sortButton.disabled = tasks.length === 0;
           if (array === sortedTasks) {
             exportButton.disabled = sortedTasks.length === 0;
             resortButton.disabled = sortedTasks.length === 0;
@@ -1668,10 +1673,12 @@
         if (hard) {
           updateDeletedTasksTitle(parentTask);
           if (parentTask) refreshParentTaskDeadlineStyles(parentTask);
+          deleteAllButton.style.display =
+            deletedTasks.length >= 2 ? "block" : "none";
           return;
         }
         if (parentTask) {
-          if (parentTask.subtasks.deleted.length === 10)
+          while (parentTask.subtasks.deleted.length >= 10)
             parentTask.subtasks.deleted.shift();
           parentTask.subtasks.deleted.push(task);
           const cont = document.querySelector(
@@ -1682,14 +1689,20 @@
             if (delTitle) delTitle.style.display = "block";
             const delList = cont.querySelector("ol:last-of-type");
             if (delList) {
-              if (delList.children.length >= 10)
+              while (delList.children.length >= 10)
                 delList.removeChild(delList.firstChild);
               addTaskToList(task, delList, parentTask.subtasks.deleted, parentTask);
             }
+            const sortBtn = cont.querySelector(".sort-subtasks-btn");
+            const resortBtn = cont.querySelector(".resort-subtasks-btn");
+            if (sortBtn)
+              sortBtn.disabled = parentTask.subtasks.unsorted.length === 0;
+            if (resortBtn)
+              resortBtn.disabled = parentTask.subtasks.sorted.length === 0;
           }
           refreshParentTaskDeadlineStyles(parentTask);
         } else {
-          if (deletedTasks.length === 10) {
+          while (deletedTasks.length >= 10) {
             deletedTasks.shift();
             if (deletedTasksList.firstChild)
               deletedTasksList.removeChild(deletedTasksList.firstChild);
@@ -1957,10 +1970,10 @@
             for (let i = startIdx; i < rows.length; i++) {
               const row = rows[i];
               if (row.length < 3) continue;
-              const text = row[0].replace(/^"|"$/g, "").replace(/""/g, '"');
-              const type = row[1].replace(/^"|"$/g, "");
-              const status = row[2].replace(/^"|"$/g, "");
-              const deadline = row.length > 3 ? row[3].replace(/^"|"$/g, "") || null : null;
+              // parseCSVAdvanced already strips quoting and unescapes ""
+              const text = row[0];
+              const status = row[2].trim();
+              const deadline = row.length > 3 ? row[3].trim() || null : null;
               if (text.startsWith("  ")) {
                 if (currentParent) {
                   const sub = {
@@ -2171,24 +2184,33 @@
         } catch (e) {}
       }
       function pomodoroLoad(resetRunning = false) {
-        if (pomodoroTimerId) clearInterval(pomodoroTimerId);
-        
+        if (pomodoroTimerId) {
+          clearInterval(pomodoroTimerId);
+          pomodoroTimerId = null;
+        }
         try {
           const raw = localStorage.getItem(pomodoroKey());
-          pomodoro = raw ? JSON.parse(raw) : pomodoroDefaultState();
+          pomodoro = raw
+            ? Object.assign(pomodoroDefaultState(), JSON.parse(raw) || {})
+            : pomodoroDefaultState();
         } catch (e) {
           pomodoro = pomodoroDefaultState();
         }
         if (resetRunning) {
           pomodoro.running = false;
           pomodoro.endAt = null;
-        } else {
-          if (pomodoro.running && pomodoro.endAt) {
-            const remain = pomodoro.endAt - Date.now();
-            pomodoro.remainingMs = Math.max(0, remain);
-          }
+        } else if (pomodoro.running && pomodoro.endAt) {
+          const remain = pomodoro.endAt - Date.now();
+          pomodoro.remainingMs = Math.max(0, remain);
+        } else if (pomodoro.running) {
+          // running without an end time is inconsistent state
+          pomodoro.running = false;
         }
         pomodoroRender();
+        if (pomodoro.running) {
+          pomodoroTimerId = setInterval(pomodoroTick, 250);
+          pomodoroTick();
+        }
       }
       function fmt(ms) {
         const s = Math.max(0, Math.round(ms / 1000));
@@ -2380,10 +2402,6 @@
           console.error("Error loading dark mode preference:", e);
         }
         pomodoroLoad(false);
-        if (pomodoro.running) {
-          if (!pomodoroTimerId) pomodoroTimerId = setInterval(pomodoroTick, 250);
-          pomodoroTick();
-        }
       });
 
       addProfileButton.addEventListener("click", function () {
