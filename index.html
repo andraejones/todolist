@@ -118,7 +118,8 @@
       #profileSubmitButton,
       #createProfileForm button[type="submit"],
       #editProfileForm button[type="submit"],
-      #pomodoroStartPause {
+      #pomodoroStartPause,
+      .btn-primary {
         background-color: #3498db;
         color: #fff;
         border-color: #2980b9;
@@ -132,7 +133,8 @@
       #profileSubmitButton:hover:not(:disabled),
       #createProfileForm button[type="submit"]:hover:not(:disabled),
       #editProfileForm button[type="submit"]:hover:not(:disabled),
-      #pomodoroStartPause:hover:not(:disabled) {
+      #pomodoroStartPause:hover:not(:disabled),
+      .btn-primary:hover:not(:disabled) {
         background-color: #2980b9;
       }
 
@@ -150,7 +152,8 @@
       #closeChoiceModal,
       .toggle-subtasks-btn,
       #pomodoroReset,
-      #pomodoroSkip {
+      #pomodoroSkip,
+      .btn-secondary {
         background-color: #e9ecef;
         color: #343a40;
         border-color: #ced4da;
@@ -168,18 +171,23 @@
       #closeChoiceModal:hover:not(:disabled),
       .toggle-subtasks-btn:hover:not(:disabled),
       #pomodoroReset:hover:not(:disabled),
-      #pomodoroSkip:hover:not(:disabled) {
+      #pomodoroSkip:hover:not(:disabled),
+      .btn-secondary:hover:not(:disabled) {
         background-color: #d3d9df;
       }
 
       /* Destructive */
-      #deleteAllButton {
+      #deleteAllButton,
+      .btn-danger {
         background-color: #e74c3c;
         color: #fff;
         border-color: #c0392b;
+      }
+      #deleteAllButton {
         margin-top: 10px;
       }
-      #deleteAllButton:hover:not(:disabled) {
+      #deleteAllButton:hover:not(:disabled),
+      .btn-danger:hover:not(:disabled) {
         background-color: #c0392b;
       }
 
@@ -232,6 +240,10 @@
         outline: none;
         box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
       }
+      .input-error {
+        border-color: #e74c3c !important;
+        box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.2) !important;
+      }
 
       #taskForm,
       .subtask-form {
@@ -280,7 +292,7 @@
       }
       #taskForm button,
       .subtask-form button {
-        margin: 0 0 10px 0;
+        margin: 0;
         flex-shrink: 0;
         align-self: flex-end;
       }
@@ -394,19 +406,29 @@
         gap: 5px;
         flex-shrink: 0;
       }
-      
+
       /* Icon Buttons */
       li button {
         background: #f8f9fa;
         color: #3d7096;
         border: 1px solid #dee2e6;
-        padding: 5px 10px;
-        font-size: 1.1em;
-        min-width: 40px;
+        padding: 6px 10px;
+        font-size: 1em;
+        min-width: 38px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
         margin: 0;
         flex-shrink: 0;
         line-height: 1;
+      }
+      li button svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+        pointer-events: none;
       }
       li button:hover:not(:disabled) {
         background: #e2e6ea;
@@ -446,7 +468,7 @@
         padding: 10px;
       }
 
-      /* Modal */
+      /* Modals */
       .modal {
         display: none;
         position: fixed;
@@ -454,7 +476,12 @@
         inset: 0;
         overflow: auto;
         background-color: rgba(0, 0, 0, 0.6);
-        padding-top: 50px;
+        padding: 20px;
+      }
+      .modal-centered {
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .modal-content {
         background: #fff;
@@ -481,7 +508,33 @@
         color: #555;
         margin-bottom: 25px;
       }
-      
+      .dialog-box {
+        background: #fff;
+        color: #333;
+        padding: 22px;
+        border-radius: 8px;
+        max-width: 480px;
+        width: 95%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+      .dialog-box h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+      .dialog-message {
+        margin-bottom: 18px;
+        line-height: 1.5;
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .dialog-actions button {
+        margin: 0;
+      }
+
       /* Side-by-side choice container */
       .choice-container {
         display: flex;
@@ -500,7 +553,7 @@
         background: #3498db;
         border-color: #2980b9;
         flex: 1;
-        height: 100px;
+        min-height: 100px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -515,6 +568,41 @@
         width: 100%;
         display: flex;
         justify-content: center;
+      }
+
+      /* Toast notifications */
+      #toastContainer {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 340px;
+        pointer-events: none;
+      }
+      .toast {
+        background: #2c3e50;
+        color: #fff;
+        padding: 11px 16px;
+        border-radius: 6px;
+        font-size: 0.92em;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        pointer-events: auto;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.toast-error {
+        background: #c0392b;
+      }
+      .toast.toast-success {
+        background: #218838;
       }
 
       /* Specific Elements */
@@ -549,30 +637,6 @@
         margin: 0 5px;
         color: #adb5bd;
       }
-      .buildNumber {
-        font-size: 0.8em;
-        color: #6c757d;
-        text-align: center;
-        margin-top: 30px;
-        margin-bottom: 20px;
-      }
-      #buyCoffee,
-      #reportBug,
-      #InstallMobile,
-      #privacyPolicy,
-      #instructionsPage {
-        color: #007bff;
-        text-decoration: none;
-        font-size: 0.9em;
-        margin: 0 5px;
-      }
-      #buyCoffee:hover,
-      #reportBug:hover,
-      #InstallMobile:hover,
-      #privacyPolicy:hover,
-      #instructionsPage:hover {
-        text-decoration: underline;
-      }
 
       /* Pomodoro */
       #pomodoro {
@@ -597,8 +661,6 @@
         font-weight: 600;
         font-size: 1.1em;
       }
-      
-      /* Larger Timer */
       #pomodoroTime {
         font-size: 4em;
         font-weight: 700;
@@ -608,7 +670,6 @@
         line-height: 1;
         margin: 10px 0;
       }
-
       #pomodoroControls {
         display: flex;
         flex-wrap: wrap;
@@ -643,6 +704,7 @@
 
       /* Dark Mode */
       .dark-mode {
+        color-scheme: dark;
         background-color: #1e1e1e;
         color: #e0e0e0;
       }
@@ -669,6 +731,13 @@
       .dark-mode input[type="number"] {
         background: #2a2a2a;
       }
+      .dark-mode input[type="date"] {
+        color-scheme: dark;
+      }
+      .dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(0.85);
+        cursor: pointer;
+      }
       .dark-mode input[type="text"]:focus,
       .dark-mode input[type="date"]:focus,
       .dark-mode select:focus,
@@ -676,7 +745,7 @@
         border-color: #5fa8d3;
         box-shadow: 0 0 0 0.2rem rgba(95, 168, 211, 0.25);
       }
-      
+
       .dark-mode #pomodoroTime {
         color: #6cb2eb;
       }
@@ -690,7 +759,8 @@
       .dark-mode #profileSubmitButton,
       .dark-mode #createProfileForm button[type="submit"],
       .dark-mode #editProfileForm button[type="submit"],
-      .dark-mode #pomodoroStartPause {
+      .dark-mode #pomodoroStartPause,
+      .dark-mode .btn-primary {
         background: #007bff;
         color: #fff;
         border-color: #0056b3;
@@ -704,7 +774,8 @@
       .dark-mode #profileSubmitButton:hover:not(:disabled),
       .dark-mode #createProfileForm button[type="submit"]:hover:not(:disabled),
       .dark-mode #editProfileForm button[type="submit"]:hover:not(:disabled),
-      .dark-mode #pomodoroStartPause:hover:not(:disabled) {
+      .dark-mode #pomodoroStartPause:hover:not(:disabled),
+      .dark-mode .btn-primary:hover:not(:disabled) {
         background: #0056b3;
       }
       .dark-mode #darkModeToggle,
@@ -720,7 +791,8 @@
       .dark-mode #closeChoiceModal,
       .dark-mode .toggle-subtasks-btn,
       .dark-mode #pomodoroReset,
-      .dark-mode #pomodoroSkip {
+      .dark-mode #pomodoroSkip,
+      .dark-mode .btn-secondary {
         background: #495057;
         color: #f8f9fa;
         border-color: #343a40;
@@ -738,22 +810,32 @@
       .dark-mode #closeChoiceModal:hover:not(:disabled),
       .dark-mode .toggle-subtasks-btn:hover:not(:disabled),
       .dark-mode #pomodoroReset:hover:not(:disabled),
-      .dark-mode #pomodoroSkip:hover:not(:disabled) {
+      .dark-mode #pomodoroSkip:hover:not(:disabled),
+      .dark-mode .btn-secondary:hover:not(:disabled) {
         background: #3a3f44;
       }
-      .dark-mode #deleteAllButton {
+      .dark-mode #deleteAllButton,
+      .dark-mode .btn-danger {
         background: #c0392b;
         color: #fff;
         border-color: #a52a20;
       }
-      .dark-mode #deleteAllButton:hover:not(:disabled) {
+      .dark-mode #deleteAllButton:hover:not(:disabled),
+      .dark-mode .btn-danger:hover:not(:disabled) {
         background: #a52a20;
       }
       .dark-mode #taskForm,
       .dark-mode #profileControl,
       .dark-mode #pomodoro {
         background: #25282b;
+        border-color: #3a3f44;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      .dark-mode #pomodoroSettings {
+        border-top-color: #44484c;
+      }
+      .dark-mode .pomodoro-progress {
+        background: #3a3f44;
       }
       .dark-mode .subtask-form {
         background: #2c2f33;
@@ -775,7 +857,7 @@
       }
       .dark-mode li button {
         background: #3a3f44;
-        color: #adb5bd;
+        color: #d1d8e0;
         border-color: #495057;
       }
       .dark-mode li button:hover:not(:disabled) {
@@ -820,11 +902,14 @@
       .dark-mode .has-subtasks {
         border-left-color: #007bff;
       }
-      .dark-mode .modal-content {
+      .dark-mode .modal-content,
+      .dark-mode .dialog-box {
         background: #2c2f33;
+        color: #e0e0e0;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
       }
-      .dark-mode .modal-content h2 {
+      .dark-mode .modal-content h2,
+      .dark-mode .dialog-box h3 {
         color: #e0e0e0;
       }
       .dark-mode .modal-content h3 {
@@ -846,16 +931,33 @@
       .dark-mode #lastSaved {
         color: #909090;
       }
-      .dark-mode #buyCoffee,
-      .dark-mode #reportBug,
-      .dark-mode #InstallMobile,
-      .dark-mode #privacyPolicy,
-      .dark-mode #instructionsPage {
-        color: #6cb2eb;
+      .dark-mode .toast {
+        background: #3a3f44;
+        border: 1px solid #55595c;
+      }
+      .dark-mode .toast.toast-error {
+        background: #a52a20;
+        border-color: #c0392b;
+      }
+      .dark-mode .toast.toast-success {
+        background: #1e7e34;
+        border-color: #28a745;
+      }
+
+      @media (max-width: 540px) {
+        .choice-container {
+          flex-direction: column;
+        }
+        .modalChoice {
+          min-height: 72px;
+        }
       }
     </style>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>"
+    />
   </head>
 
   <body>
@@ -875,8 +977,8 @@
       <form id="selectProfileForm" style="display: none">
         <label id="profileLabel" for="profiles">Manage Profile:</label>
         <select id="profiles" aria-label="Profiles">
-          <option value="default">default</option></select
-        >
+          <option value="default">default</option>
+        </select>
         <button id="profileSubmitButton" type="submit">Activate</button>
       </form>
 
@@ -884,14 +986,14 @@
         <label for="profileName">Create a profile:</label>
         <input type="text" id="profileName" />
         <button type="submit">Save</button>
-        <button id="profileCancel">Cancel</button>
+        <button id="profileCancel" type="button">Cancel</button>
       </form>
 
       <form id="editProfileForm" style="display: none">
         <label for="editProfileName">Rename profile:</label>
         <input type="text" id="editProfileName" />
         <button type="submit">Save</button>
-        <button id="editProfileCancel">Cancel</button>
+        <button id="editProfileCancel" type="button">Cancel</button>
       </form>
     </div>
 
@@ -936,10 +1038,10 @@
     </div>
 
     <div style="margin-top: 10px">
-      <button id="exportButton">Save as CSV</button>
+      <button id="exportButton" disabled>Save as CSV</button>
       <button id="importButton">Load from CSV</button>
       <input type="file" id="importFile" accept=".csv" style="display: none" />
-      <button id="resetButton">Reset</button>
+      <button id="resetButton" disabled>Reset</button>
     </div>
 
     <form id="taskForm" aria-label="Add task">
@@ -964,23 +1066,48 @@
     >
       <div class="modal-content">
         <h2 id="modalQuestion">What should you do first?</h2>
-        <h3 id="modalCalculation">Approximately 1 choices remaining.</h3>
-        
+        <h3 id="modalCalculation">Approximately 1 choice remaining.</h3>
+
         <div class="choice-container">
-            <button id="choice1" class="modalChoice" disabled>"Test"</button>
-            <button id="choice2" class="modalChoice" disabled>"Effectiveness Plans"</button>
+          <button id="choice1" class="modalChoice" disabled>"Option 1"</button>
+          <button id="choice2" class="modalChoice" disabled>"Option 2"</button>
         </div>
-        
+
         <div id="exitModal">
-          <button id="closeChoiceModal">Exit</button>
+          <button id="closeChoiceModal" type="button">Exit</button>
         </div>
       </div>
     </div>
 
+    <!-- Reusable In-App Confirmation Modal -->
+    <div
+      id="confirmModal"
+      class="modal modal-centered"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmModalTitle"
+      style="display: none"
+    >
+      <div class="dialog-box">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <p id="confirmModalMessage" class="dialog-message"></p>
+        <div class="dialog-actions">
+          <button id="confirmModalCancel" type="button" class="btn-secondary">
+            Cancel
+          </button>
+          <button id="confirmModalOk" type="button" class="btn-primary">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
     <h2>Task Bucket</h2>
     <ol id="unsortedTasks"></ol>
     <button id="sortButton" disabled>Prioritize Tasks</button>
-    <button id="resortButton">Re‑Prioritize Tasks</button>
+    <button id="resortButton" disabled>Re‑Prioritize Tasks</button>
 
     <h2>Prioritized Tasks</h2>
     <ol id="sortedTasks"></ol>
@@ -991,23 +1118,123 @@
 
     <script>
       const DEFAULT_PROFILE_NAME = "default";
-      // Known keys for robust profile renaming/deleting
       const STORAGE_PREFIXES = [
-        "taskState", 
-        "pomodoroState", 
-        "lastSavedTime", 
+        "taskState",
+        "pomodoroState",
+        "lastSavedTime",
         "lastExportTime",
-        // Legacy keys to ensure cleanup of old versions
-        "tasks", 
-        "sortedTasks", 
-        "deletedTasks"
+        "tasks",
+        "sortedTasks",
+        "deletedTasks",
       ];
-      
+
+      // Crisp cross-platform inline SVG icons (eliminates missing glyph boxes)
+      const ICONS = {
+        subtasks:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>',
+        edit:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg>',
+        trash:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>',
+        restore:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>',
+        resort:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>',
+      };
+
+      // --- Safe storage wrappers ---
+      function safeGetStorage(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          console.error("Error reading localStorage:", e);
+          return null;
+        }
+      }
+      function safeRemoveStorage(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (e) {
+          console.error("Error removing localStorage key:", e);
+        }
+      }
+      function saveToLocalStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {
+          console.error("Error saving to localStorage:", e);
+          showToast(
+            "Unable to save data. Your browser may be in private mode or storage is full.",
+            "error"
+          );
+        }
+      }
+
+      // --- In-app Toast & Confirm Modal ---
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const toast = document.createElement("div");
+        toast.className = "toast" + (type !== "info" ? ` toast-${type}` : "");
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add("show"));
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 220);
+        }, 3000);
+      }
+
+      function showConfirmModal(
+        message,
+        { title = "Confirm Action", confirmText = "Confirm", danger = false } = {}
+      ) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById("confirmModal");
+          const titleEl = document.getElementById("confirmModalTitle");
+          const msgEl = document.getElementById("confirmModalMessage");
+          const cancelBtn = document.getElementById("confirmModalCancel");
+          const okBtn = document.getElementById("confirmModalOk");
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          okBtn.textContent = confirmText;
+          okBtn.className = danger ? "btn-danger" : "btn-primary";
+          modal.style.display = "flex";
+          okBtn.focus();
+
+          function cleanup(result) {
+            modal.style.display = "none";
+            okBtn.removeEventListener("click", onOk);
+            cancelBtn.removeEventListener("click", onCancel);
+            modal.removeEventListener("click", onBackdrop);
+            document.removeEventListener("keydown", onKeydown);
+            resolve(result);
+          }
+          function onOk() {
+            cleanup(true);
+          }
+          function onCancel() {
+            cleanup(false);
+          }
+          function onBackdrop(e) {
+            if (e.target === modal) cleanup(false);
+          }
+          function onKeydown(e) {
+            if (e.key === "Escape") cleanup(false);
+          }
+
+          okBtn.addEventListener("click", onOk);
+          cancelBtn.addEventListener("click", onCancel);
+          modal.addEventListener("click", onBackdrop);
+          document.addEventListener("keydown", onKeydown);
+        });
+      }
+
       let selectedProfile =
-        localStorage.getItem("selectedProfile") || DEFAULT_PROFILE_NAME;
+        safeGetStorage("selectedProfile") || DEFAULT_PROFILE_NAME;
 
       let currentModalResolve = null;
-      // Safety net for sorting interruption
       let activeSortingTask = null;
       let activeSortingSource = null;
 
@@ -1053,21 +1280,15 @@
       }
 
       function generateId() {
-        return (
-          Date.now().toString(36) + Math.random().toString(36).slice(2)
-        );
+        return Date.now().toString(36) + Math.random().toString(36).slice(2);
       }
 
       // Migration: old arrays -> new structured state
       function migrateOldData() {
         try {
-          const oldTasks = localStorage.getItem(getProfileKey("tasks"));
-          const oldSortedTasks = localStorage.getItem(
-            getProfileKey("sortedTasks")
-          );
-          const oldDeletedTasks = localStorage.getItem(
-            getProfileKey("deletedTasks")
-          );
+          const oldTasks = safeGetStorage(getProfileKey("tasks"));
+          const oldSortedTasks = safeGetStorage(getProfileKey("sortedTasks"));
+          const oldDeletedTasks = safeGetStorage(getProfileKey("deletedTasks"));
           if (oldTasks || oldSortedTasks || oldDeletedTasks) {
             const taskState = { unsorted: [], sorted: [], deleted: [] };
             const wrap = (arr = []) =>
@@ -1079,15 +1300,15 @@
               }));
             if (oldTasks) {
               taskState.unsorted = wrap(JSON.parse(oldTasks));
-              localStorage.removeItem(getProfileKey("tasks"));
+              safeRemoveStorage(getProfileKey("tasks"));
             }
             if (oldSortedTasks) {
               taskState.sorted = wrap(JSON.parse(oldSortedTasks));
-              localStorage.removeItem(getProfileKey("sortedTasks"));
+              safeRemoveStorage(getProfileKey("sortedTasks"));
             }
             if (oldDeletedTasks) {
               taskState.deleted = wrap(JSON.parse(oldDeletedTasks));
-              localStorage.removeItem(getProfileKey("deletedTasks"));
+              safeRemoveStorage(getProfileKey("deletedTasks"));
             }
             saveToLocalStorage(
               getProfileKey("taskState"),
@@ -1102,7 +1323,7 @@
       function getTaskState() {
         try {
           migrateOldData();
-          const saved = localStorage.getItem(getProfileKey("taskState"));
+          const saved = safeGetStorage(getProfileKey("taskState"));
           if (saved) {
             const state = JSON.parse(saved);
             const migrateArray = (arr) =>
@@ -1133,46 +1354,62 @@
 
       function saveTaskState() {
         try {
-          const state = { unsorted: tasks, sorted: sortedTasks, deleted: deletedTasks };
+          const state = {
+            unsorted: tasks,
+            sorted: sortedTasks,
+            deleted: deletedTasks,
+          };
           saveToLocalStorage(getProfileKey("taskState"), JSON.stringify(state));
         } catch (e) {
           console.error("Error saving task state:", e);
         }
       }
-      const debouncedSaveTaskState = debounce(() => {
+      let hasPendingTaskSave = false;
+      const _runDebouncedSave = debounce(() => {
+        hasPendingTaskSave = false;
         saveTaskState();
         scheduleAutoSave();
       }, 500);
+      function debouncedSaveTaskState() {
+        hasPendingTaskSave = true;
+        _runDebouncedSave();
+      }
+      function flushPendingTaskSave() {
+        if (!hasPendingTaskSave) return;
+        clearTimeout(saveTimeout);
+        hasPendingTaskSave = false;
+        saveTaskState();
+      }
+      window.addEventListener("beforeunload", flushPendingTaskSave);
+      window.addEventListener("pagehide", flushPendingTaskSave);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) flushPendingTaskSave();
+      });
 
       function getProfiles() {
         try {
-          return localStorage.getItem("profiles")
-            ? JSON.parse(localStorage.getItem("profiles"))
-            : [DEFAULT_PROFILE_NAME];
+          const raw = safeGetStorage("profiles");
+          return raw ? JSON.parse(raw) : [DEFAULT_PROFILE_NAME];
         } catch (e) {
           console.error("Error loading profiles:", e);
           return [DEFAULT_PROFILE_NAME];
-        }
-      }
-      function saveToLocalStorage(key, value) {
-        try {
-          localStorage.setItem(key, value);
-        } catch (e) {
-          console.error("Error saving to localStorage:", e);
-          alert(
-            "Unable to save data. Your browser may be in private mode or storage is full."
-          );
         }
       }
 
       // --- Deadline utilities ---
       const MS_PER_DAY = 24 * 60 * 60 * 1000;
       function endOfDay(d) {
-        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
+        return new Date(
+          d.getFullYear(),
+          d.getMonth(),
+          d.getDate(),
+          23,
+          59,
+          59,
+          999
+        );
       }
       function parseLocalDate(dateString) {
-        // "YYYY-MM-DD" parsed via new Date() is treated as UTC midnight,
-        // which shifts the day in timezones behind UTC. Parse as local.
         const parts = String(dateString).split("-").map(Number);
         if (parts.length === 3 && parts.every((n) => !isNaN(n)))
           return new Date(parts[0], parts[1] - 1, parts[2]);
@@ -1220,21 +1457,32 @@
           if (st === "overdue") return "overdue";
           else if (st === "approaching" && worstStatus !== "overdue")
             worstStatus = "approaching";
-          else if (st === "normal" && worstStatus === "none") worstStatus = "normal";
+          else if (st === "normal" && worstStatus === "none")
+            worstStatus = "normal";
         }
         return worstStatus;
       }
-      function applyDeadlineStyles(el, deadline, isParentTask = false, task = null) {
-        let effectiveStatus = isParentTask && task
-          ? getTaskOverallDeadlineStatus(task)
-          : getDeadlineStatus(deadline);
+      function applyDeadlineStyles(
+        el,
+        deadline,
+        isParentTask = false,
+        task = null
+      ) {
+        let effectiveStatus =
+          isParentTask && task
+            ? getTaskOverallDeadlineStatus(task)
+            : getDeadlineStatus(deadline);
         el.classList.remove("deadline-approaching", "deadline-overdue");
-        if (effectiveStatus === "approaching") el.classList.add("deadline-approaching");
+        if (effectiveStatus === "approaching")
+          el.classList.add("deadline-approaching");
         if (effectiveStatus === "overdue") el.classList.add("deadline-overdue");
       }
       function refreshParentTaskDeadlineStyles(parentTask) {
-        const parentEl = document.querySelector(`[data-task-id="${parentTask.id}"]`);
-        if (parentEl) applyDeadlineStyles(parentEl, parentTask.deadline, true, parentTask);
+        const parentEl = document.querySelector(
+          `[data-task-id="${parentTask.id}"]`
+        );
+        if (parentEl)
+          applyDeadlineStyles(parentEl, parentTask.deadline, true, parentTask);
       }
 
       // --- State ---
@@ -1271,6 +1519,43 @@
       const profileNameInput = document.getElementById("profileName");
       const profileSeparatorBar = document.getElementById("profileSeparator");
 
+      // Centralized, consistent button-state sync across all actions & page reload
+      function updateMainActionButtons() {
+        sortButton.disabled = tasks.length === 0;
+        resortButton.disabled = sortedTasks.length < 2 || tasks.length > 0;
+        exportButton.disabled = sortedTasks.length === 0;
+        deleteAllButton.style.display =
+          deletedTasks.length >= 2 ? "block" : "none";
+        updateResetButton();
+        updateDeletedTasksTitle();
+      }
+
+      function updateSubtaskActionButtons(parentTask, cont) {
+        if (!cont) return;
+        const sortBtn = cont.querySelector(".sort-subtasks-btn");
+        const resortBtn = cont.querySelector(".resort-subtasks-btn");
+        if (sortBtn)
+          sortBtn.disabled = parentTask.subtasks.unsorted.length === 0;
+        if (resortBtn)
+          resortBtn.disabled =
+            parentTask.subtasks.sorted.length < 2 ||
+            parentTask.subtasks.unsorted.length > 0;
+      }
+
+      function renderAllMainLists() {
+        unsortedTasksList.innerHTML = "";
+        tasks.forEach((t) => addTaskToList(t, unsortedTasksList, tasks));
+        sortedTasksList.innerHTML = "";
+        sortedTasks.forEach((t) =>
+          addTaskToList(t, sortedTasksList, sortedTasks)
+        );
+        deletedTasksList.innerHTML = "";
+        deletedTasks.forEach((t) =>
+          addTaskToList(t, deletedTasksList, deletedTasks)
+        );
+        updateMainActionButtons();
+      }
+
       function updateActiveProfileDisplay() {
         const activeProfileEl = document.getElementById("activeProfile");
         activeProfileEl.textContent = selectedProfile
@@ -1278,38 +1563,48 @@
           : "";
       }
 
+      function flashInputError(inputEl, message) {
+        inputEl.classList.add("input-error");
+        inputEl.focus();
+        showToast(message, "error");
+        setTimeout(() => inputEl.classList.remove("input-error"), 1500);
+      }
+
       taskForm.addEventListener("submit", function (event) {
         event.preventDefault();
         const taskText = taskInput.value.trim();
         const deadline = deadlineInput.value || null;
-        if (taskText) {
-          const newTask = {
-            id: generateId(),
-            text: taskText,
-            deadline,
-            subtasks: { unsorted: [], sorted: [], deleted: [] },
-          };
-          tasks.push(newTask);
-          addTaskToList(newTask, unsortedTasksList, tasks);
-          taskInput.value = "";
-          deadlineInput.value = "";
-          taskInput.focus();
-          sortButton.disabled = false;
-          resortButton.disabled = true;
-          showProfiles(false);
-          debouncedSaveTaskState();
-          updateResetButton();
+        if (!taskText) {
+          flashInputError(taskInput, "Please enter a task first.");
+          return;
         }
+        const newTask = {
+          id: generateId(),
+          text: taskText,
+          deadline,
+          subtasks: { unsorted: [], sorted: [], deleted: [] },
+        };
+        tasks.push(newTask);
+        addTaskToList(newTask, unsortedTasksList, tasks);
+        taskInput.value = "";
+        deadlineInput.value = "";
+        taskInput.focus();
+        showProfiles(false);
+        updateMainActionButtons();
+        debouncedSaveTaskState();
       });
-      
+
       createProfileForm.addEventListener("submit", function (e) {
         e.preventDefault();
         const inp = document.getElementById("profileName");
         if (inp.value.trim()) {
-          addProfile(inp.value);
-          inp.value = "";
-          showCreateProfileForm(false);
-          selectProfileForm.style.display = "flex";
+          if (addProfile(inp.value)) {
+            inp.value = "";
+            showCreateProfileForm(false);
+            selectProfileForm.style.display = "flex";
+          }
+        } else {
+          flashInputError(inp, "Profile name cannot be empty.");
         }
       });
 
@@ -1344,20 +1639,25 @@
         const buttons = document.createElement("div");
         buttons.className = "task-buttons";
 
-        const isDeletedSubtaskList = parentTask && array === parentTask.subtasks.deleted;
+        const isDeletedSubtaskList =
+          parentTask && array === parentTask.subtasks.deleted;
 
         if (listElement === deletedTasksList || isDeletedSubtaskList) {
           const delBtn = document.createElement("button");
-          delBtn.innerHTML = "&#128465;";
+          delBtn.type = "button";
+          delBtn.innerHTML = ICONS.trash;
           delBtn.title = "Permanently Delete";
+          delBtn.setAttribute("aria-label", "Permanently Delete");
           delBtn.addEventListener("click", () =>
             deleteTask(task, listItem, array, parentTask)
           );
           buttons.appendChild(delBtn);
-          
+
           const undoBtn = document.createElement("button");
-          undoBtn.innerHTML = "&#8617;";
+          undoBtn.type = "button";
+          undoBtn.innerHTML = ICONS.restore;
           undoBtn.title = "Restore Task";
+          undoBtn.setAttribute("aria-label", "Restore Task");
           undoBtn.addEventListener("click", () =>
             undoTask(task, listItem, array, parentTask)
           );
@@ -1365,8 +1665,10 @@
         } else {
           if (!parentTask) {
             const subtasksBtn = document.createElement("button");
-            subtasksBtn.innerHTML = "&#9776;";
+            subtasksBtn.type = "button";
+            subtasksBtn.innerHTML = ICONS.subtasks;
             subtasksBtn.title = "Manage Subtasks";
+            subtasksBtn.setAttribute("aria-label", "Manage Subtasks");
             subtasksBtn.className = "toggle-subtasks-btn";
             subtasksBtn.setAttribute("aria-expanded", "false");
             subtasksBtn.addEventListener("click", () =>
@@ -1375,28 +1677,34 @@
             buttons.appendChild(subtasksBtn);
           }
           const editBtn = document.createElement("button");
-          editBtn.innerHTML = "&#9998;";
+          editBtn.type = "button";
+          editBtn.innerHTML = ICONS.edit;
           editBtn.title = "Edit Task";
+          editBtn.setAttribute("aria-label", "Edit Task");
           editBtn.addEventListener("click", () =>
             editTask(task, listItem, array, parentTask)
           );
           buttons.appendChild(editBtn);
-          
+
           const delBtn = document.createElement("button");
-          delBtn.innerHTML = "&#128465;";
+          delBtn.type = "button";
+          delBtn.innerHTML = ICONS.trash;
           delBtn.title = "Delete Task";
+          delBtn.setAttribute("aria-label", "Delete Task");
           delBtn.addEventListener("click", () =>
             deleteTask(task, listItem, array, parentTask)
           );
           buttons.appendChild(delBtn);
-          
+
           if (
             listElement === sortedTasksList ||
             (parentTask && array === parentTask.subtasks.sorted)
           ) {
             const reBtn = document.createElement("button");
-            reBtn.innerHTML = "&#8635;";
+            reBtn.type = "button";
+            reBtn.innerHTML = ICONS.resort;
             reBtn.title = "Re-sort this task to bucket";
+            reBtn.setAttribute("aria-label", "Re-sort this task to bucket");
             reBtn.addEventListener("click", () =>
               undoTask(task, listItem, array, parentTask)
             );
@@ -1415,8 +1723,10 @@
         if (container) {
           const hidden = container.style.display === "none";
           container.style.display = hidden ? "block" : "none";
-          if (toggleBtn) toggleBtn.setAttribute("aria-expanded", hidden ? "true" : "false");
-          if (toggleBtn) toggleBtn.title = hidden ? "Hide Subtasks" : "Show Subtasks";
+          if (toggleBtn)
+            toggleBtn.setAttribute("aria-expanded", hidden ? "true" : "false");
+          if (toggleBtn)
+            toggleBtn.title = hidden ? "Hide Subtasks" : "Show Subtasks";
           return;
         }
 
@@ -1463,18 +1773,21 @@
           addTaskToList(st, unsList, task.subtasks.unsorted, task)
         );
         const sortBtn = document.createElement("button");
+        sortBtn.type = "button";
         sortBtn.textContent = "Prioritize Subtasks";
         sortBtn.className = "sort-subtasks-btn";
         sortBtn.disabled = task.subtasks.unsorted.length === 0;
         sortBtn.addEventListener("click", () =>
-          sortSubtasks(task, unsList, sortList, sortBtn, resortBtn)
+          sortSubtasks(task, unsList, sortList, sortBtn, resortBtn, container)
         );
         const resortBtn = document.createElement("button");
+        resortBtn.type = "button";
         resortBtn.textContent = "Re-Prioritize Subtasks";
         resortBtn.className = "resort-subtasks-btn";
-        resortBtn.disabled = task.subtasks.sorted.length === 0;
+        resortBtn.disabled =
+          task.subtasks.sorted.length < 2 || task.subtasks.unsorted.length > 0;
         resortBtn.addEventListener("click", () =>
-          resortSubtasks(task, unsList, sortList, sortBtn, resortBtn)
+          resortSubtasks(task, unsList, sortList, sortBtn, resortBtn, container)
         );
         const sortTitle = document.createElement("h4");
         sortTitle.textContent = "Prioritized Subtasks";
@@ -1484,7 +1797,8 @@
         );
         const delTitle = document.createElement("h4");
         delTitle.textContent = "Recently Deleted Subtasks";
-        delTitle.style.display = task.subtasks.deleted.length > 0 ? "block" : "none";
+        delTitle.style.display =
+          task.subtasks.deleted.length > 0 ? "block" : "none";
         const delList = document.createElement("ol");
         task.subtasks.deleted.forEach((st) =>
           addTaskToList(st, delList, task.subtasks.deleted, task)
@@ -1494,26 +1808,27 @@
           e.preventDefault();
           const txt = textInput.value.trim();
           const dl = dateInput.value || null;
-          if (txt) {
-            const newSt = {
-              id: generateId(),
-              text: txt,
-              deadline: dl,
-              subtasks: { unsorted: [], sorted: [], deleted: [] },
-            };
-            task.subtasks.unsorted.push(newSt);
-            addTaskToList(newSt, unsList, task.subtasks.unsorted, task);
-            textInput.value = "";
-            dateInput.value = "";
-            textInput.focus();
-            sortBtn.disabled = false;
-            resortBtn.disabled = true;
-            debouncedSaveTaskState();
-            updateResetButton();
-            if (!listItem.classList.contains("has-subtasks"))
-              listItem.classList.add("has-subtasks");
-            refreshParentTaskDeadlineStyles(task);
+          if (!txt) {
+            flashInputError(textInput, "Please enter a subtask first.");
+            return;
           }
+          const newSt = {
+            id: generateId(),
+            text: txt,
+            deadline: dl,
+            subtasks: { unsorted: [], sorted: [], deleted: [] },
+          };
+          task.subtasks.unsorted.push(newSt);
+          addTaskToList(newSt, unsList, task.subtasks.unsorted, task);
+          textInput.value = "";
+          dateInput.value = "";
+          textInput.focus();
+          updateSubtaskActionButtons(task, container);
+          debouncedSaveTaskState();
+          updateResetButton();
+          if (!listItem.classList.contains("has-subtasks"))
+            listItem.classList.add("has-subtasks");
+          refreshParentTaskDeadlineStyles(task);
         });
 
         container.appendChild(subForm);
@@ -1539,36 +1854,39 @@
           );
           if (cont) {
             const unsList = cont.querySelector("ol");
-            addTaskToList(task, unsList, parentTask.subtasks.unsorted, parentTask);
-            const sortBtn = cont.querySelector(".sort-subtasks-btn");
-            const resortBtn = cont.querySelector(".resort-subtasks-btn");
-            if (sortBtn) sortBtn.disabled = false;
-            if (resortBtn) resortBtn.disabled = true;
+            addTaskToList(
+              task,
+              unsList,
+              parentTask.subtasks.unsorted,
+              parentTask
+            );
+            updateSubtaskActionButtons(parentTask, cont);
           }
           refreshParentTaskDeadlineStyles(parentTask);
+          updateDeletedTasksTitle(parentTask);
+          updateResetButton();
         } else {
           tasks.push(task);
           addTaskToList(task, unsortedTasksList, tasks);
-          sortButton.disabled = false;
-          resortButton.disabled = true;
-          exportButton.disabled = sortedTasks.length === 0;
+          updateMainActionButtons();
         }
         debouncedSaveTaskState();
-        updateDeletedTasksTitle(parentTask);
-        updateResetButton();
-        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
       }
 
       function editTask(task, taskElement, array, parentTask = null) {
         const overlay = document.createElement("div");
-        overlay.style.cssText =
-          "position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center;";
+        overlay.className = "modal modal-centered";
+        overlay.style.display = "flex";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+
         const box = document.createElement("div");
-        box.style.cssText =
-          "background:#fff; padding:20px; border-radius:8px; max-width:500px; width:90%";
+        box.className = "dialog-box";
+
         const title = document.createElement("h3");
-        title.textContent = "Edit Task";
+        title.textContent = parentTask ? "Edit Subtask" : "Edit Task";
         box.appendChild(title);
+
         const wrap1 = document.createElement("div");
         wrap1.style.marginBottom = "15px";
         const l1 = document.createElement("label");
@@ -1578,9 +1896,9 @@
         t1.type = "text";
         t1.id = "editText";
         t1.value = task.text;
-        t1.style.cssText = "width:100%; padding:8px; margin-top:5px";
         wrap1.appendChild(l1);
         wrap1.appendChild(t1);
+
         const wrap2 = document.createElement("div");
         wrap2.style.marginBottom = "15px";
         const l2 = document.createElement("label");
@@ -1590,22 +1908,24 @@
         t2.type = "date";
         t2.id = "editDeadline";
         t2.value = task.deadline || "";
-        t2.style.cssText = "width:100%; padding:8px; margin-top:5px";
         wrap2.appendChild(l2);
         wrap2.appendChild(t2);
+
         const actions = document.createElement("div");
-        actions.style.textAlign = "right";
+        actions.className = "dialog-actions";
         const cancel = document.createElement("button");
+        cancel.type = "button";
         cancel.id = "editCancel";
+        cancel.className = "btn-secondary";
         cancel.textContent = "Cancel";
-        cancel.style.cssText = "margin-right:10px; padding:8px 15px";
         const save = document.createElement("button");
+        save.type = "button";
         save.id = "editSave";
+        save.className = "btn-primary";
         save.textContent = "Save";
-        save.style.cssText =
-          "padding:8px 15px; background:#3498db; color:#fff; border:none; border-radius:4px";
         actions.appendChild(cancel);
         actions.appendChild(save);
+
         box.appendChild(wrap1);
         box.appendChild(wrap2);
         box.appendChild(actions);
@@ -1615,17 +1935,18 @@
         t1.select();
 
         function close() {
-          document.body.removeChild(overlay);
+          document.removeEventListener("keydown", onKeydown);
+          if (overlay.parentNode) document.body.removeChild(overlay);
         }
-        cancel.addEventListener("click", close);
-        save.addEventListener("click", function () {
+        function handleSave() {
           const newText = t1.value.trim();
           const newDeadline = t2.value || null;
           if (!newText) {
-            alert("Task cannot be empty.");
+            flashInputError(t1, "Task cannot be empty.");
             return;
           }
-          const changed = newText !== task.text || newDeadline !== task.deadline;
+          const changed =
+            newText !== task.text || newDeadline !== task.deadline;
           if (changed) {
             task.text = newText;
             task.deadline = newDeadline;
@@ -1636,7 +1957,9 @@
               if (!dEl) {
                 dEl = document.createElement("div");
                 dEl.className = "task-deadline";
-                taskElement.querySelector(".task-text-container").appendChild(dEl);
+                taskElement
+                  .querySelector(".task-text-container")
+                  .appendChild(dEl);
               }
               dEl.textContent = getDeadlineText(task.deadline);
             } else if (dEl) dEl.remove();
@@ -1645,38 +1968,69 @@
             debouncedSaveTaskState();
           }
           close();
-        });
-        overlay.addEventListener("keydown", (e) => {
+        }
+        function onKeydown(e) {
           if (e.key === "Escape") close();
+        }
+
+        cancel.addEventListener("click", close);
+        save.addEventListener("click", handleSave);
+        t1.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSave();
+          }
         });
-        overlay.tabIndex = -1;
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) close();
+        });
+        document.addEventListener("keydown", onKeydown);
       }
 
-      function deleteTask(task, taskElement, array, parentTask = null) {
-        const hard = array === deletedTasks || (parentTask && array === parentTask.subtasks.deleted);
+      async function deleteTask(task, taskElement, array, parentTask = null) {
+        const hard =
+          array === deletedTasks ||
+          (parentTask && array === parentTask.subtasks.deleted);
         const confirmText = hard
           ? `Are you sure you want to PERMANENTLY delete this task: "${task.text}"?`
           : `Are you sure you want to delete this task: "${task.text}"?`;
-        if (!confirm(confirmText)) return;
+        const ok = await showConfirmModal(confirmText, {
+          title: hard ? "Permanent Delete" : "Delete Task",
+          confirmText: hard ? "Delete Permanently" : "Delete",
+          danger: true,
+        });
+        if (!ok) return;
+
         const idx = array.findIndex((t) => t.id === task.id);
         if (idx > -1) array.splice(idx, 1);
         taskElement.remove();
-        if (!parentTask) {
-          if (array === tasks) sortButton.disabled = tasks.length === 0;
-          if (array === sortedTasks) {
-            exportButton.disabled = sortedTasks.length === 0;
-            resortButton.disabled = sortedTasks.length === 0;
-          }
-        }
-        debouncedSaveTaskState();
-        updateResetButton();
+
         if (hard) {
-          updateDeletedTasksTitle(parentTask);
-          if (parentTask) refreshParentTaskDeadlineStyles(parentTask);
-          deleteAllButton.style.display =
-            deletedTasks.length >= 2 ? "block" : "none";
+          if (parentTask) {
+            updateDeletedTasksTitle(parentTask);
+            refreshParentTaskDeadlineStyles(parentTask);
+            const cont = document.querySelector(
+              `[data-task-id="${parentTask.id}"] .subtasks-container`
+            );
+            updateSubtaskActionButtons(parentTask, cont);
+            const hasSubtasks =
+              parentTask.subtasks.unsorted.length +
+                parentTask.subtasks.sorted.length +
+                parentTask.subtasks.deleted.length >
+              0;
+            const parentEl = document.querySelector(
+              `[data-task-id="${parentTask.id}"]`
+            );
+            if (parentEl && !hasSubtasks)
+              parentEl.classList.remove("has-subtasks");
+            updateResetButton();
+          } else {
+            updateMainActionButtons();
+          }
+          debouncedSaveTaskState();
           return;
         }
+
         if (parentTask) {
           while (parentTask.subtasks.deleted.length >= 10)
             parentTask.subtasks.deleted.shift();
@@ -1691,16 +2045,18 @@
             if (delList) {
               while (delList.children.length >= 10)
                 delList.removeChild(delList.firstChild);
-              addTaskToList(task, delList, parentTask.subtasks.deleted, parentTask);
+              addTaskToList(
+                task,
+                delList,
+                parentTask.subtasks.deleted,
+                parentTask
+              );
             }
-            const sortBtn = cont.querySelector(".sort-subtasks-btn");
-            const resortBtn = cont.querySelector(".resort-subtasks-btn");
-            if (sortBtn)
-              sortBtn.disabled = parentTask.subtasks.unsorted.length === 0;
-            if (resortBtn)
-              resortBtn.disabled = parentTask.subtasks.sorted.length === 0;
+            updateSubtaskActionButtons(parentTask, cont);
           }
           refreshParentTaskDeadlineStyles(parentTask);
+          updateDeletedTasksTitle(parentTask);
+          updateResetButton();
         } else {
           while (deletedTasks.length >= 10) {
             deletedTasks.shift();
@@ -1709,10 +2065,9 @@
           }
           deletedTasks.push(task);
           addTaskToList(task, deletedTasksList, deletedTasks);
+          updateMainActionButtons();
         }
         debouncedSaveTaskState();
-        updateDeletedTasksTitle(parentTask);
-        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
       }
 
       function approxRemainingChoices(unsortedCount, sortedCount) {
@@ -1722,6 +2077,7 @@
         return total;
       }
 
+      // Randomly assign choice1 / choice2 to left or right button to prevent positional bias
       async function askUser(question, choice1, choice2, context) {
         return new Promise((resolve) => {
           currentModalResolve = resolve;
@@ -1730,35 +2086,43 @@
           const calc = document.getElementById("modalCalculation");
           const c1 = document.getElementById("choice1");
           const c2 = document.getElementById("choice2");
+
+          const swapped = Math.random() < 0.5;
           c1.disabled = false;
           c2.disabled = false;
           modal.style.display = "block";
           q.textContent = question;
-          if (context && typeof context.approx === "number")
-            calc.textContent = "Approximately " + context.approx + " choices remaining.";
-          else calc.textContent = "";
-          c1.textContent = choice1;
-          c2.textContent = choice2;
-          
+
+          if (context && typeof context.approx === "number") {
+            const label = context.approx === 1 ? "choice" : "choices";
+            calc.textContent = `Approximately ${context.approx} ${label} remaining.`;
+          } else {
+            calc.textContent = "";
+          }
+
+          c1.textContent = swapped ? choice2 : choice1;
+          c2.textContent = swapped ? choice1 : choice2;
+
           c1.onclick = () => {
             c1.disabled = true;
             c2.disabled = true;
-            resolve(1);
+            currentModalResolve = null;
+            resolve(swapped ? 2 : 1);
           };
           c2.onclick = () => {
             c1.disabled = true;
             c2.disabled = true;
-            resolve(2);
+            currentModalResolve = null;
+            resolve(swapped ? 1 : 2);
           };
         });
       }
 
       async function sortTasks() {
+        sortButton.disabled = true;
         const context = { isSubtask: false };
         while (tasks.length > 0) {
           let task = tasks.shift();
-          
-          // Safety Net: Mark in progress
           activeSortingTask = task;
           activeSortingSource = tasks;
 
@@ -1781,23 +2145,25 @@
               `"${sortedTasks[mid].text}"`,
               { ...context, approx }
             );
+            if (resp === null) {
+              tasks.unshift(task);
+              activeSortingTask = null;
+              activeSortingSource = null;
+              document.getElementById("choiceModal").style.display = "none";
+              renderAllMainLists();
+              saveTaskState();
+              return;
+            }
             if (resp === 1) end = mid;
             else start = mid + 1;
           }
           sortedTasks.splice(start, 0, task);
-          
-          // Safety Net: Clear
           activeSortingTask = null;
           activeSortingSource = null;
-
           debouncedSaveTaskState();
         }
         document.getElementById("choiceModal").style.display = "none";
-        sortedTasksList.innerHTML = "";
-        for (let t of sortedTasks) addTaskToList(t, sortedTasksList, sortedTasks);
-        sortButton.disabled = true;
-        resortButton.disabled = false;
-        exportButton.disabled = false;
+        renderAllMainLists();
         saveTaskState();
         stampLastSaved();
       }
@@ -1807,13 +2173,13 @@
         unsortedList,
         sortedList,
         sortBtn,
-        resortBtn
+        resortBtn,
+        container
       ) {
+        sortBtn.disabled = true;
         const context = { isSubtask: true, parent: parentTask };
         while (parentTask.subtasks.unsorted.length > 0) {
           let st = parentTask.subtasks.unsorted.shift();
-          
-          // Safety Net
           activeSortingTask = st;
           activeSortingSource = parentTask.subtasks.unsorted;
 
@@ -1836,47 +2202,66 @@
               `"${parentTask.subtasks.sorted[mid].text}"`,
               { ...context, approx }
             );
+            if (resp === null) {
+              parentTask.subtasks.unsorted.unshift(st);
+              activeSortingTask = null;
+              activeSortingSource = null;
+              document.getElementById("choiceModal").style.display = "none";
+              unsortedList.innerHTML = "";
+              parentTask.subtasks.unsorted.forEach((s) =>
+                addTaskToList(
+                  s,
+                  unsortedList,
+                  parentTask.subtasks.unsorted,
+                  parentTask
+                )
+              );
+              sortedList.innerHTML = "";
+              parentTask.subtasks.sorted.forEach((s) =>
+                addTaskToList(
+                  s,
+                  sortedList,
+                  parentTask.subtasks.sorted,
+                  parentTask
+                )
+              );
+              updateSubtaskActionButtons(parentTask, container);
+              saveTaskState();
+              return;
+            }
             if (resp === 1) end = mid;
             else start = mid + 1;
           }
           parentTask.subtasks.sorted.splice(start, 0, st);
-          
-          // Safety Net Clear
           activeSortingTask = null;
           activeSortingSource = null;
-
           debouncedSaveTaskState();
         }
         document.getElementById("choiceModal").style.display = "none";
         sortedList.innerHTML = "";
         for (let s of parentTask.subtasks.sorted)
           addTaskToList(s, sortedList, parentTask.subtasks.sorted, parentTask);
-        sortBtn.disabled = true;
-        resortBtn.disabled = false;
+        updateSubtaskActionButtons(parentTask, container);
         refreshParentTaskDeadlineStyles(parentTask);
         saveTaskState();
         stampLastSaved();
       }
 
-      function resetTasks() {
-        if (!confirm("Are you sure you want to reset all tasks?")) return;
+      async function resetTasks() {
+        const ok = await showConfirmModal(
+          "Are you sure you want to reset all tasks in this profile?",
+          { title: "Reset All Tasks", confirmText: "Reset", danger: true }
+        );
+        if (!ok) return;
         tasks.length = 0;
         sortedTasks.length = 0;
         deletedTasks.length = 0;
-        unsortedTasksList.innerHTML = "";
-        sortedTasksList.innerHTML = "";
-        deletedTasksList.innerHTML = "";
-        sortButton.disabled = true;
-        resortButton.disabled = true;
-        exportButton.disabled = true;
-        try {
-          localStorage.removeItem(getProfileKey("taskState"));
-        } catch (e) {
-          console.error("Error removing task state:", e);
-        }
-        updateDeletedTasksTitle();
-        updateResetButton();
-        window.location.reload();
+        safeRemoveStorage(getProfileKey("taskState"));
+        safeRemoveStorage(getProfileKey("lastSavedTime"));
+        safeRemoveStorage(getProfileKey("lastExportTime"));
+        document.getElementById("lastSaved").textContent = "";
+        renderAllMainLists();
+        showToast("All tasks have been reset.", "success");
       }
 
       function exportToCSV() {
@@ -1900,7 +2285,11 @@
           arr.forEach((t) => {
             const txt = t.text.replace(/"/g, '""');
             const dl = t.deadline || "";
-            csv.push(`"${indent}${txt}","${indent ? "Subtask" : "Task"}","${status}","${dl}"`);
+            csv.push(
+              `"${indent}${txt}","${
+                indent ? "Subtask" : "Task"
+              }","${status}","${dl}"`
+            );
             if (t.subtasks) {
               pushTasks(t.subtasks.unsorted, "Unsorted", "  ");
               pushTasks(t.subtasks.sorted, "Prioritized", "  ");
@@ -1923,12 +2312,14 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        const exportTime =
-          `${String(now.getHours()).padStart(2, "0")}:${String(
-            now.getMinutes()
-          ).padStart(2, "0")} on ${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-            now.getDate()
-          ).padStart(2, "0")}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+        const exportTime = `${String(now.getHours()).padStart(2, "0")}:${String(
+          now.getMinutes()
+        ).padStart(2, "0")} on ${String(now.getMonth() + 1).padStart(
+          2,
+          "0"
+        )}-${String(now.getDate()).padStart(2, "0")}-${String(
+          now.getFullYear() % 100
+        ).padStart(2, "0")}`;
         document.getElementById("lastSaved").textContent =
           "Last saved at " + exportTime;
         saveToLocalStorage(getProfileKey("lastExportTime"), exportTime);
@@ -1938,14 +2329,17 @@
         return false;
       }
 
-      importButton.addEventListener("click", () => {
-          if (tasks.length > 0 || sortedTasks.length > 0) {
-              if (!confirm("This will overwrite your current tasks. Are you sure you want to load from CSV?")) {
-                  return;
-              }
-          }
-          importFile.click()
+      importButton.addEventListener("click", async () => {
+        if (tasks.length > 0 || sortedTasks.length > 0) {
+          const ok = await showConfirmModal(
+            "This will overwrite your current tasks. Are you sure you want to load from CSV?",
+            { title: "Overwrite Tasks", confirmText: "Continue", danger: true }
+          );
+          if (!ok) return;
+        }
+        importFile.click();
       });
+
       importFile.addEventListener("change", function () {
         const file = this.files[0];
         if (!file) return;
@@ -1955,7 +2349,7 @@
             const content = e.target.result.replace(/^\uFEFF/, "");
             const rows = parseCSVAdvanced(content);
             if (rows.length <= 1) {
-              alert("No valid tasks found in the CSV file.");
+              showToast("No valid tasks found in the CSV file.", "error");
               return;
             }
             let startIdx = 0;
@@ -1970,15 +2364,20 @@
             for (let i = startIdx; i < rows.length; i++) {
               const row = rows[i];
               if (row.length < 3) continue;
-              // parseCSVAdvanced already strips quoting and unescapes ""
-              const text = row[0];
+              const rawText = row[0];
+              const rowType = (row[1] || "").trim().toLowerCase();
               const status = row[2].trim();
               const deadline = row.length > 3 ? row[3].trim() || null : null;
-              if (text.startsWith("  ")) {
+              const isSubtask =
+                rowType === "subtask" || rawText.startsWith("  ");
+              if (isSubtask) {
                 if (currentParent) {
+                  const subText = rawText.startsWith("  ")
+                    ? rawText.substring(2)
+                    : rawText.trim();
                   const sub = {
                     id: generateId(),
-                    text: text.substring(2),
+                    text: subText,
                     deadline,
                     subtasks: { unsorted: [], sorted: [], deleted: [] },
                   };
@@ -1991,12 +2390,14 @@
               } else {
                 const t = {
                   id: generateId(),
-                  text,
+                  text: rawText.trim(),
                   deadline,
                   subtasks: { unsorted: [], sorted: [], deleted: [] },
                 };
-                if (status.toLowerCase() === "prioritized") imported.sorted.push(t);
-                else if (status.toLowerCase() === "deleted") imported.deleted.push(t);
+                if (status.toLowerCase() === "prioritized")
+                  imported.sorted.push(t);
+                else if (status.toLowerCase() === "deleted")
+                  imported.deleted.push(t);
                 else imported.unsorted.push(t);
                 currentParent = t;
               }
@@ -2007,43 +2408,28 @@
                 imported.deleted.length ===
               0
             ) {
-              alert("No valid tasks found in the CSV file.");
+              showToast("No valid tasks found in the CSV file.", "error");
               return;
             }
             tasks.length = 0;
             sortedTasks.length = 0;
             deletedTasks.length = 0;
-            unsortedTasksList.innerHTML = "";
-            sortedTasksList.innerHTML = "";
-            deletedTasksList.innerHTML = "";
-            imported.unsorted.forEach((t) => {
-              tasks.push(t);
-              addTaskToList(t, unsortedTasksList, tasks);
-            });
-            imported.sorted.forEach((t) => {
-              sortedTasks.push(t);
-              addTaskToList(t, sortedTasksList, sortedTasks);
-            });
-            imported.deleted.forEach((t) => {
-              deletedTasks.push(t);
-              addTaskToList(t, deletedTasksList, deletedTasks);
-            });
-            sortButton.disabled = tasks.length === 0;
-            resortButton.disabled = sortedTasks.length === 0;
-            exportButton.disabled = sortedTasks.length === 0;
+            imported.unsorted.forEach((t) => tasks.push(t));
+            imported.sorted.forEach((t) => sortedTasks.push(t));
+            imported.deleted.forEach((t) => deletedTasks.push(t));
+            renderAllMainLists();
             saveTaskState();
-            updateResetButton();
-            updateDeletedTasksTitle();
-            deleteAllButton.style.display =
-              deletedTasks.length >= 2 ? "block" : "none";
-            alert("Tasks imported successfully!");
+            showToast("Tasks imported successfully!", "success");
           } catch (err) {
             console.error("Error importing CSV:", err);
-            alert("Error reading the CSV file. Please check the file format.");
+            showToast(
+              "Error reading the CSV file. Please check the file format.",
+              "error"
+            );
           }
         };
         reader.onerror = function () {
-          alert("Error reading the file.");
+          showToast("Error reading the file.", "error");
         };
         reader.readAsText(file);
         this.value = "";
@@ -2089,57 +2475,61 @@
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
       }
-      resortButton.addEventListener("click", function () {
-        if (!confirm("Are you sure you want to re-prioritize all tasks?")) return;
+      resortButton.addEventListener("click", async function () {
+        const ok = await showConfirmModal(
+          "Are you sure you want to re-prioritize all tasks?",
+          { title: "Re-Prioritize Tasks", confirmText: "Re-Prioritize" }
+        );
+        if (!ok) return;
         while (sortedTasks.length > 0) tasks.push(sortedTasks.shift());
         shuffleArray(tasks);
-        unsortedTasksList.innerHTML = "";
-        tasks.forEach((t) => addTaskToList(t, unsortedTasksList, tasks));
-        sortedTasksList.innerHTML = "";
-        sortButton.disabled = tasks.length === 0;
-        resortButton.disabled = true;
-        exportButton.disabled = true;
+        renderAllMainLists();
         debouncedSaveTaskState();
       });
 
-      function resortSubtasks(
+      async function resortSubtasks(
         parentTask,
         unsortedList,
         sortedList,
         sortBtn,
-        resortBtn
+        resortBtn,
+        container
       ) {
-        if (!confirm("Are you sure you want to re-prioritize all subtasks?"))
-          return;
+        const ok = await showConfirmModal(
+          "Are you sure you want to re-prioritize all subtasks?",
+          { title: "Re-Prioritize Subtasks", confirmText: "Re-Prioritize" }
+        );
+        if (!ok) return;
         while (parentTask.subtasks.sorted.length > 0)
           parentTask.subtasks.unsorted.push(parentTask.subtasks.sorted.shift());
         shuffleArray(parentTask.subtasks.unsorted);
         unsortedList.innerHTML = "";
         parentTask.subtasks.unsorted.forEach((st) =>
-          addTaskToList(st, unsortedList, parentTask.subtasks.unsorted, parentTask)
+          addTaskToList(
+            st,
+            unsortedList,
+            parentTask.subtasks.unsorted,
+            parentTask
+          )
         );
         sortedList.innerHTML = "";
-        sortBtn.disabled = parentTask.subtasks.unsorted.length === 0;
-        resortBtn.disabled = true;
+        updateSubtaskActionButtons(parentTask, container);
         debouncedSaveTaskState();
         refreshParentTaskDeadlineStyles(parentTask);
       }
 
       exportButton.addEventListener("click", exportToCSV);
       resetButton.addEventListener("click", resetTasks);
-      deleteAllButton.addEventListener("click", function () {
-        if (
-          !confirm(
-            "Are you sure you want to PERMANENTLY delete ALL tasks in the Recently Deleted list?"
-          )
-        )
-          return;
+      deleteAllButton.addEventListener("click", async function () {
+        const ok = await showConfirmModal(
+          "Are you sure you want to PERMANENTLY delete ALL tasks in the Recently Deleted list?",
+          { title: "Delete All", confirmText: "Delete All", danger: true }
+        );
+        if (!ok) return;
         deletedTasks.length = 0;
         deletedTasksList.innerHTML = "";
         debouncedSaveTaskState();
-        updateDeletedTasksTitle();
-        deleteAllButton.style.display = "none";
-        updateResetButton();
+        updateMainActionButtons();
       });
 
       // --- Pomodoro ---
@@ -2189,7 +2579,7 @@
           pomodoroTimerId = null;
         }
         try {
-          const raw = localStorage.getItem(pomodoroKey());
+          const raw = safeGetStorage(pomodoroKey());
           pomodoro = raw
             ? Object.assign(pomodoroDefaultState(), JSON.parse(raw) || {})
             : pomodoroDefaultState();
@@ -2203,7 +2593,6 @@
           const remain = pomodoro.endAt - Date.now();
           pomodoro.remainingMs = Math.max(0, remain);
         } else if (pomodoro.running) {
-          // running without an end time is inconsistent state
           pomodoro.running = false;
         }
         pomodoroRender();
@@ -2224,13 +2613,15 @@
             ? pomodoro.focusMin
             : mode === "short"
             ? pomodoro.shortMin
-            : pomodoro.longMin) * 60 * 1000
+            : pomodoro.longMin) *
+          60 *
+          1000
         );
       }
       function updateProgress() {
         const total = modeMs(pomodoro.mode);
         const done = total - pomodoro.remainingMs;
-        const pct = Math.max(0, Math.min(1, done / total));
+        const pct = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
         pomodoroEls.progress.style.width = (pct * 100).toFixed(2) + "%";
       }
       function pomodoroRender() {
@@ -2241,7 +2632,9 @@
             ? "Short Break"
             : "Long Break";
         pomodoroEls.time.textContent = fmt(pomodoro.remainingMs);
-        pomodoroEls.startPause.textContent = pomodoro.running ? "Pause" : "Start";
+        pomodoroEls.startPause.textContent = pomodoro.running
+          ? "Pause"
+          : "Start";
         pomodoroEls.startPause.setAttribute(
           "aria-pressed",
           pomodoro.running ? "true" : "false"
@@ -2261,14 +2654,13 @@
         updateProgress();
       }
       function pomodoroStart() {
-        // Initialize AudioContext on first interaction
         if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        
         if (pomodoro.running) return;
         pomodoro.running = true;
         if (!pomodoro.endAt) pomodoro.endAt = Date.now() + pomodoro.remainingMs;
+        if (pomodoroTimerId) clearInterval(pomodoroTimerId);
         pomodoroTick();
         pomodoroTimerId = setInterval(pomodoroTick, 250);
         pomodoroRender();
@@ -2294,7 +2686,7 @@
       function pomodoroBeep() {
         try {
           if (!audioCtx) return;
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (audioCtx.state === "suspended") audioCtx.resume();
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.connect(gain);
@@ -2313,17 +2705,20 @@
         if (pomodoro.mode === "focus") {
           pomodoro.completedFocus++;
           pomodoro.mode =
-            pomodoro.completedFocus % pomodoro.cyclesUntilLong === 0 ? "long" : "short";
+            pomodoro.completedFocus % pomodoro.cyclesUntilLong === 0
+              ? "long"
+              : "short";
         } else {
           pomodoro.mode = "focus";
         }
         pomodoro.remainingMs = modeMs(pomodoro.mode);
-        pomodoro.endAt = pomodoro.running ? Date.now() + pomodoro.remainingMs : null;
+        pomodoro.endAt = pomodoro.running
+          ? Date.now() + pomodoro.remainingMs
+          : null;
         pomodoroRender();
         pomodoroSave();
       }
       function pomodoroSkip() {
-        // Init Audio context on skip if not already done (user interaction)
         if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
@@ -2383,10 +2778,8 @@
         loadProfiles();
         loadSelectedProfile();
         updateActiveProfileDisplay();
-        updateDeletedTasksTitle();
-        // Dark mode
         try {
-          const dm = localStorage.getItem("darkMode");
+          const dm = safeGetStorage("darkMode");
           const body = document.body;
           const toggle = document.getElementById("darkModeToggle");
           if (dm === "enabled") {
@@ -2438,7 +2831,10 @@
         showProfilesButton.innerText = enable
           ? "Close Profile Options"
           : "Manage Profile";
-        showProfilesButton.setAttribute("aria-expanded", enable ? "true" : "false");
+        showProfilesButton.setAttribute(
+          "aria-expanded",
+          enable ? "true" : "false"
+        );
         addProfileButton.style.display = enable ? "" : "none";
         editProfileButton.style.display = enable ? "" : "none";
         removeProfileButton.style.display = enable ? "" : "none";
@@ -2456,24 +2852,13 @@
         tasks = s.unsorted;
         sortedTasks = s.sorted;
         deletedTasks = s.deleted;
-        unsortedTasksList.innerHTML = "";
-        tasks.forEach((t) => addTaskToList(t, unsortedTasksList, tasks));
-        sortedTasksList.innerHTML = "";
-        sortedTasks.forEach((t) => addTaskToList(t, sortedTasksList, sortedTasks));
-        deletedTasksList.innerHTML = "";
-        deletedTasks.forEach((t) => addTaskToList(t, deletedTasksList, deletedTasks));
-        sortButton.disabled = tasks.length === 0;
-        resortButton.disabled = sortedTasks.length === 0;
-        exportButton.disabled = sortedTasks.length === 0;
-        updateDeletedTasksTitle();
-        updateResetButton();
-        deleteAllButton.style.display = deletedTasks.length >= 2 ? "block" : "none";
+        renderAllMainLists();
         profilesDropdown.value = selectedProfile;
         updateActiveProfileDisplay();
         try {
           const last =
-            localStorage.getItem(getProfileKey("lastSavedTime")) ||
-            localStorage.getItem(getProfileKey("lastExportTime"));
+            safeGetStorage(getProfileKey("lastSavedTime")) ||
+            safeGetStorage(getProfileKey("lastExportTime"));
           document.getElementById("lastSaved").textContent = last
             ? "Last saved at " + last
             : "";
@@ -2488,11 +2873,7 @@
       });
       function setSelectedProfile(name) {
         selectedProfile = name;
-        try {
-          saveToLocalStorage("selectedProfile", selectedProfile);
-        } catch (e) {
-          console.error("Error saving selected profile:", e);
-        }
+        saveToLocalStorage("selectedProfile", selectedProfile);
         loadSelectedProfile();
         pomodoroLoad(false);
       }
@@ -2500,96 +2881,102 @@
       function addProfile(name) {
         name = name.trim();
         if (!name) {
-          alert("Profile name cannot be empty.");
-          return;
+          showToast("Profile name cannot be empty.", "error");
+          return false;
         }
         if (profiles.includes(name)) {
-          alert(`Profile "${name}" already exists.`);
-          return;
+          showToast(`Profile "${name}" already exists.`, "error");
+          return false;
         }
         profiles.push(name);
         saveToLocalStorage("profiles", JSON.stringify(profiles));
-        const opt = document.createElement("option");
-        opt.text = name;
-        opt.value = name;
-        profilesDropdown.add(opt);
+        loadProfiles();
         profilesDropdown.value = name;
+        showToast(`Profile "${name}" created.`, "success");
+        return true;
       }
-      
+
       function editSelectedProfile(newName) {
         newName = newName.trim();
         if (!newName) {
-          alert("New profile name cannot be empty.");
-          return;
+          showToast("New profile name cannot be empty.", "error");
+          return false;
         }
         const oldName = profilesDropdown.value;
-        if (newName === oldName) return;
+        if (newName === oldName) return true;
         if (profiles.includes(newName)) {
-          alert(`Profile name "${newName}" already exists. Choose a different name.`);
-          return;
+          showToast(
+            `Profile name "${newName}" already exists. Choose a different name.`,
+            "error"
+          );
+          return false;
         }
         const idx = profiles.indexOf(oldName);
         if (idx > -1) {
           try {
-            // FIX: Use explicit prefixes instead of wildcards to avoid collision
-            STORAGE_PREFIXES.forEach(prefix => {
-                const oldKey = prefix + "_" + oldName;
-                const newKey = prefix + "_" + newName;
-                const val = localStorage.getItem(oldKey);
-                if (val !== null) {
-                    localStorage.setItem(newKey, val);
-                    localStorage.removeItem(oldKey);
-                }
+            STORAGE_PREFIXES.forEach((prefix) => {
+              const oldKey = prefix + "_" + oldName;
+              const newKey = prefix + "_" + newName;
+              const val = safeGetStorage(oldKey);
+              if (val !== null) {
+                saveToLocalStorage(newKey, val);
+                safeRemoveStorage(oldKey);
+              }
             });
 
             profiles[idx] = newName;
             saveToLocalStorage("profiles", JSON.stringify(profiles));
-            profilesDropdown.options[idx].text = newName;
-            profilesDropdown.options[idx].value = newName;
+            loadProfiles();
             setSelectedProfile(newName);
-            alert(`Profile renamed successfully to "${newName}".`);
+            showToast(`Profile renamed to "${newName}".`, "success");
+            return true;
           } catch (e) {
             console.error("Error renaming profile:", e);
-            alert("Error renaming profile. Please try again.");
+            showToast("Error renaming profile. Please try again.", "error");
+            return false;
           }
         }
+        return false;
       }
 
       editProfileForm.addEventListener("submit", function (e) {
         e.preventDefault();
         const inp = document.getElementById("editProfileName");
         if (inp.value.trim()) {
-          editSelectedProfile(inp.value);
-          inp.value = "";
-          showEditProfileForm(false);
-          selectProfileForm.style.display = "flex";
+          if (editSelectedProfile(inp.value)) {
+            inp.value = "";
+            showEditProfileForm(false);
+            selectProfileForm.style.display = "flex";
+          }
+        } else {
+          flashInputError(inp, "New profile name cannot be empty.");
         }
       });
 
-      function removeSelectedProfile() {
+      async function removeSelectedProfile() {
         const name = profilesDropdown.value;
         if (name === DEFAULT_PROFILE_NAME) {
-          alert("The default profile cannot be removed.");
+          showToast("The default profile cannot be removed.", "error");
           return;
         }
         if (profiles.length <= 1) {
-          alert(
-            "Cannot remove the last profile. Create another profile first or use the default."
+          showToast(
+            "Cannot remove the last profile. Create another profile first.",
+            "error"
           );
           return;
         }
-        if (
-          !confirm(
-            `Are you sure you want to remove the profile "${name}"? All associated tasks will be lost.`
-          )
-        )
-          return;
-        if (
-          !confirm(
-            `You are about to permanently delete the profile "${name}". This is your last chance to cancel. Are you sure?`
-          )
-        )
-          return;
+        const firstOk = await showConfirmModal(
+          `Are you sure you want to remove the profile "${name}"? All associated tasks will be lost.`,
+          { title: "Remove Profile", confirmText: "Continue", danger: true }
+        );
+        if (!firstOk) return;
+        const secondOk = await showConfirmModal(
+          `You are about to permanently delete the profile "${name}". This cannot be undone.`,
+          { title: "Final Confirmation", confirmText: "Delete Profile", danger: true }
+        );
+        if (!secondOk) return;
+
         const newSel =
           name === selectedProfile
             ? profiles.includes(DEFAULT_PROFILE_NAME)
@@ -2597,20 +2984,18 @@
               : profiles.find((p) => p !== name)
             : selectedProfile;
         deleteProfileData(name);
-        setSelectedProfile(newSel);
         loadProfiles();
-        window.location.reload();
+        setSelectedProfile(newSel);
+        showToast(`Profile "${name}" deleted.`, "success");
       }
-      
+
       function deleteProfileData(name) {
         const idx = profiles.indexOf(name);
         if (idx > -1) {
           profiles.splice(idx, 1);
           saveToLocalStorage("profiles", JSON.stringify(profiles));
-          // FIX: Use explicit prefixes
-          STORAGE_PREFIXES.forEach(prefix => {
-              const key = prefix + "_" + name;
-              localStorage.removeItem(key);
+          STORAGE_PREFIXES.forEach((prefix) => {
+            safeRemoveStorage(prefix + "_" + name);
           });
         }
       }
@@ -2657,12 +3042,14 @@
         resetButton.disabled = !hasAny;
       }
 
-      document.getElementById("profileCancel").addEventListener("click", function (e) {
-        e.preventDefault();
-        showCreateProfileForm(false);
-        showEditProfileForm(false);
-        selectProfileForm.style.display = "flex";
-      });
+      document
+        .getElementById("profileCancel")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          showCreateProfileForm(false);
+          showEditProfileForm(false);
+          selectProfileForm.style.display = "flex";
+        });
       document
         .getElementById("editProfileCancel")
         .addEventListener("click", function (e) {
@@ -2671,21 +3058,22 @@
           selectProfileForm.style.display = "flex";
         });
 
-      const closeChoiceModalButton = document.getElementById("closeChoiceModal");
+      const closeChoiceModalButton =
+        document.getElementById("closeChoiceModal");
       const choiceModalDiv = document.getElementById("choiceModal");
-      
-      closeChoiceModalButton.addEventListener("click", function () {
-        if (confirm("Are you sure you want to stop prioritizing?")) {
-          // RESTORATION LOGIC: Put the task back if it was in limbo
-          if (activeSortingTask && activeSortingSource) {
-            activeSortingSource.unshift(activeSortingTask);
-            console.log("Safe exit: Task restored to bucket.");
-          }
-          
-          saveTaskState();
-          choiceModalDiv.style.display = "none";
+
+      closeChoiceModalButton.addEventListener("click", async function () {
+        const ok = await showConfirmModal(
+          "Are you sure you want to stop prioritizing? Unsorted tasks will stay in your bucket.",
+          { title: "Stop Prioritizing", confirmText: "Stop" }
+        );
+        if (!ok) return;
+        if (currentModalResolve) {
+          const resolveFn = currentModalResolve;
           currentModalResolve = null;
-          window.location.reload();
+          resolveFn(null);
+        } else {
+          choiceModalDiv.style.display = "none";
         }
       });
 
@@ -2693,13 +3081,11 @@
       darkModeToggle.addEventListener("click", function () {
         const body = document.body;
         const enabled = body.classList.toggle("dark-mode");
-        darkModeToggle.textContent = enabled ? "Disable Dark Mode" : "Enable Dark Mode";
+        darkModeToggle.textContent = enabled
+          ? "Disable Dark Mode"
+          : "Enable Dark Mode";
         darkModeToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
-        try {
-          saveToLocalStorage("darkMode", enabled ? "enabled" : "disabled");
-        } catch (e) {
-          console.error("Error saving dark mode preference:", e);
-        }
+        saveToLocalStorage("darkMode", enabled ? "enabled" : "disabled");
       });
     </script>
   </body>
