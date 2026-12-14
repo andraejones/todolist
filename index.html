@@ -1728,7 +1728,7 @@
       }
 
       function recordDeletedProfile(name) {
-        if (!name || name === DEFAULT_PROFILE_NAME) return;
+        if (!name) return;
         const meta = getSyncMeta();
         const now = Date.now();
         meta.deletedProfiles = meta.deletedProfiles.filter((d) => d.name !== name);
@@ -1897,7 +1897,7 @@
       // --- State ---
       const profiles = getProfiles();
       if (!profiles.includes(selectedProfile))
-        selectedProfile = DEFAULT_PROFILE_NAME;
+        selectedProfile = profiles[0] || DEFAULT_PROFILE_NAME;
       const taskState = getTaskState();
       let tasks = taskState.unsorted;
       let sortedTasks = taskState.sorted;
@@ -3389,10 +3389,6 @@
 
       async function removeSelectedProfile() {
         const name = profilesDropdown.value;
-        if (name === DEFAULT_PROFILE_NAME) {
-          showToast("The default profile cannot be removed.", "error");
-          return;
-        }
         if (profiles.length <= 1) {
           showToast(
             "Cannot remove the last profile. Create another profile first.",
@@ -3432,7 +3428,7 @@
           STORAGE_PREFIXES.forEach((prefix) => {
             safeRemoveStorage(prefix + "_" + name);
           });
-          markLocalDataModified(DEFAULT_PROFILE_NAME, true);
+          markLocalDataModified(profiles[0] || null, true);
         }
       }
 
@@ -3866,7 +3862,10 @@
         exportAllData() {
           // Ensure any pending debounced task write is flushed first
           flushPendingTaskSave();
-          const allProfiles = Array.from(new Set([DEFAULT_PROFILE_NAME, ...getProfiles()]));
+          const storedProfiles = getProfiles();
+          const allProfiles = storedProfiles.length
+            ? Array.from(new Set(storedProfiles))
+            : [DEFAULT_PROFILE_NAME];
           const meta = getSyncMeta();
           const profileData = {};
 
@@ -3920,22 +3919,22 @@
             hasPendingTaskSave = false;
 
             const oldProfiles = getProfiles();
-            const incomingProfiles = Array.from(
-              new Set([
-                DEFAULT_PROFILE_NAME,
-                ...(Array.isArray(data.profiles) ? data.profiles : Object.keys(data.profileData)),
-              ])
-            );
+            const rawIncoming = Array.isArray(data.profiles)
+              ? data.profiles
+              : Object.keys(data.profileData);
+            const incomingProfiles = rawIncoming.length
+              ? Array.from(new Set(rawIncoming))
+              : [DEFAULT_PROFILE_NAME];
 
-            // Clean up profiles that were deleted remotely
+            // Clean up profiles that were deleted or renamed remotely
             oldProfiles.forEach((oldP) => {
-              if (!incomingProfiles.includes(oldP) && oldP !== DEFAULT_PROFILE_NAME) {
+              if (!incomingProfiles.includes(oldP)) {
                 STORAGE_PREFIXES.forEach((prefix) => safeRemoveStorage(prefix + "_" + oldP));
               }
             });
 
             profiles.length = 0;
-incomingProfiles.forEach((p) => profiles.push(p));
+            incomingProfiles.forEach((p) => profiles.push(p));
             saveToLocalStorage("profiles", JSON.stringify(profiles));
 
             const newMeta = {
@@ -3992,7 +3991,7 @@ incomingProfiles.forEach((p) => profiles.push(p));
             }
 
             if (!profiles.includes(selectedProfile)) {
-              selectedProfile = DEFAULT_PROFILE_NAME;
+              selectedProfile = profiles[0] || DEFAULT_PROFILE_NAME;
               saveToLocalStorage("selectedProfile", selectedProfile);
             }
 
@@ -4139,7 +4138,6 @@ incomingProfiles.forEach((p) => profiles.push(p));
           const localPD = localData.profileData || {};
           const remotePD = remoteData.profileData || {};
           const candidateProfiles = new Set([
-            DEFAULT_PROFILE_NAME,
             ...(Array.isArray(localData.profiles) ? localData.profiles : []),
             ...(Array.isArray(remoteData.profiles) ? remoteData.profiles : []),
             ...Object.keys(localPD),
@@ -4156,9 +4154,9 @@ incomingProfiles.forEach((p) => profiles.push(p));
             const rTime = rp && rp._lastModified ? new Date(rp._lastModified).getTime() : 0;
             const latestProfileTime = Math.max(lTime, rTime);
 
-            if (pName !== DEFAULT_PROFILE_NAME && deletedProfileMap.has(pName)) {
+            if (deletedProfileMap.has(pName)) {
               const delAt = deletedProfileMap.get(pName);
-              if (delAt >= latestProfileTime) return; // Deleted more recently than any edit
+              if (delAt >= latestProfileTime) return; // Deleted or renamed more recently than any edit
             }
 
             mergedProfiles.push(pName);
@@ -4193,6 +4191,23 @@ incomingProfiles.forEach((p) => profiles.push(p));
               _lastModified: new Date(latestProfileTime || Date.now()).toISOString(),
             };
           });
+
+          if (mergedProfiles.length === 0) {
+            mergedProfiles.push(DEFAULT_PROFILE_NAME);
+            mergedProfileData[DEFAULT_PROFILE_NAME] = {
+              taskState: { unsorted: [], sorted: [], deleted: [] },
+              pomodoroSettings: {
+                focusMin: 25,
+                shortMin: 5,
+                longMin: 15,
+                cyclesUntilLong: 4,
+                autoAdvance: false,
+                _lastModified: new Date().toISOString(),
+              },
+              lastSavedTime: null,
+              _lastModified: new Date().toISOString(),
+            };
+          }
 
           return {
             appVersion: "2.0.0",
