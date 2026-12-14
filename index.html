@@ -3934,7 +3934,8 @@
               }
             });
 
-            profiles = incomingProfiles;
+            profiles.length = 0;
+incomingProfiles.forEach((p) => profiles.push(p));
             saveToLocalStorage("profiles", JSON.stringify(profiles));
 
             const newMeta = {
