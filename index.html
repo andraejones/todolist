@@ -7,1170 +7,12 @@
       name="description"
       content="My A.D.D. To‑Do List is your tool for enhanced productivity, promoting the philosophy of conquering one task at a time."
     />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <style>
-      /* Reset and Base */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-          "Segoe UI Symbol";
-        font-size: 16px;
-        line-height: 1.6;
-        background-color: #f4f7f6;
-        color: #333;
-        padding: 20px;
-        transition: background-color 0.3s, color 0.3s;
-      }
-
-      /* Typography */
-      h1,
-      h2,
-      h3 {
-        color: #2c3e50;
-        margin-bottom: 0.75em;
-        line-height: 1.3;
-      }
-      h1 {
-        font-size: 2.2em;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 1em;
-      }
-      h2 {
-        font-size: 1.6em;
-        font-weight: 600;
-        letter-spacing: -0.2px;
-        border-bottom: 1px solid #e0e0e0;
-        padding-bottom: 0.3em;
-        margin-top: 1.5em;
-      }
-      h3 {
-        font-size: 1.3em;
-        font-weight: 600;
-        letter-spacing: -0.2px;
-        margin-top: 1em;
-      }
-
-      /* Auto-hide headers if the list below is empty */
-      h2:has(+ ol:empty) {
-        display: none;
-      }
-      ol:empty {
-        display: none;
-      }
-
-      p {
-        margin-bottom: 1em;
-      }
-
-      /* Buttons */
-      button,
-      .modalChoice {
-        padding: 10px 15px;
-        border-radius: 6px;
-        border: 1px solid transparent;
-        font-size: 0.95em;
-        cursor: pointer;
-        margin: 5px;
-        transition: background-color 0.2s ease, color 0.2s ease,
-          border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
-        -webkit-appearance: none;
-        appearance: none;
-        font-weight: 500;
-        line-height: 1.2;
-      }
-      button:hover,
-      .modalChoice:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      }
-      button:active,
-      .modalChoice:active {
-        transform: translateY(0px);
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
-      }
-      button:disabled,
-      button[disabled] {
-        background-color: #cccccc !important;
-        color: #666 !important;
-        border-color: #bbb !important;
-        cursor: not-allowed;
-        box-shadow: none !important;
-        transform: none !important;
-      }
-
-      /* Primary Action Buttons */
-      #taskForm button[type="submit"],
-      .subtask-form button[type="submit"],
-      #sortButton,
-      #resortButton,
-      .sort-subtasks-btn,
-      .resort-subtasks-btn,
-      #profileSubmitButton,
-      #createProfileForm button[type="submit"],
-      #editProfileForm button[type="submit"],
-      #pomodoroStartPause,
-      .btn-primary {
-        background-color: #3498db;
-        color: #fff;
-        border-color: #2980b9;
-      }
-      #taskForm button[type="submit"]:hover:not(:disabled),
-      .subtask-form button[type="submit"]:hover:not(:disabled),
-      #sortButton:hover:not(:disabled),
-      #resortButton:hover:not(:disabled),
-      .sort-subtasks-btn:hover:not(:disabled),
-      .resort-subtasks-btn:hover:not(:disabled),
-      #profileSubmitButton:hover:not(:disabled),
-      #createProfileForm button[type="submit"]:hover:not(:disabled),
-      #editProfileForm button[type="submit"]:hover:not(:disabled),
-      #pomodoroStartPause:hover:not(:disabled),
-      .btn-primary:hover:not(:disabled) {
-        background-color: #2980b9;
-      }
-
-      /* Secondary/Utility Buttons */
-      #darkModeToggle,
-      #showProfilesButton,
-      #addProfileButton,
-      #editProfileButton,
-      #removeProfileButton,
-      #exportButton,
-      #importButton,
-      #resetButton,
-      #profileCancel,
-      #editProfileCancel,
-      #closeChoiceModal,
-      .toggle-subtasks-btn,
-      #pomodoroReset,
-      #pomodoroSkip,
-      .btn-secondary {
-        background-color: #e9ecef;
-        color: #343a40;
-        border-color: #ced4da;
-      }
-      #darkModeToggle:hover:not(:disabled),
-      #showProfilesButton:hover:not(:disabled),
-      #addProfileButton:hover:not(:disabled),
-      #editProfileButton:hover:not(:disabled),
-      #removeProfileButton:hover:not(:disabled),
-      #exportButton:hover:not(:disabled),
-      #importButton:hover:not(:disabled),
-      #resetButton:hover:not(:disabled),
-      #profileCancel:hover:not(:disabled),
-      #editProfileCancel:hover:not(:disabled),
-      #closeChoiceModal:hover:not(:disabled),
-      .toggle-subtasks-btn:hover:not(:disabled),
-      #pomodoroReset:hover:not(:disabled),
-      #pomodoroSkip:hover:not(:disabled),
-      .btn-secondary:hover:not(:disabled) {
-        background-color: #d3d9df;
-      }
-
-      /* Destructive */
-      #deleteAllButton,
-      .btn-danger {
-        background-color: #e74c3c;
-        color: #fff;
-        border-color: #c0392b;
-      }
-      #deleteAllButton {
-        margin-top: 10px;
-      }
-      #deleteAllButton:hover:not(:disabled),
-      .btn-danger:hover:not(:disabled) {
-        background-color: #c0392b;
-      }
-
-      /* Inputs & Forms */
-      form {
-        margin-bottom: 20px;
-      }
-      #taskForm,
-      #profileControl {
-        margin-top: 20px;
-      }
-      #profileControl {
-        margin-bottom: 10px;
-        padding: 15px;
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      }
-      #profileControl form {
-        padding: 0;
-        box-shadow: none;
-        border: none;
-        background-color: transparent;
-      }
-      label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: 500;
-        color: #495057;
-      }
-      input[type="text"],
-      input[type="date"],
-      select,
-      input[type="number"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 10px;
-        border: 1px solid #ced4da;
-        border-radius: 4px;
-        font-size: 1em;
-        background: #fff;
-        color: #495057;
-        transition: border-color 0.2s, box-shadow 0.2s;
-      }
-      input[type="text"]:focus,
-      input[type="date"]:focus,
-      select:focus,
-      input[type="number"]:focus {
-        border-color: #3498db;
-        outline: none;
-        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
-      }
-      .input-error {
-        border-color: #e74c3c !important;
-        box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.2) !important;
-      }
-
-      #taskForm,
-      .subtask-form {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        background: #fff;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        flex-wrap: wrap;
-      }
-      .subtask-form {
-        padding: 15px;
-        margin: 10px 0;
-        background: #f8f9fa;
-      }
-      #taskForm .form-group,
-      .subtask-form .form-group {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-        min-width: 200px;
-      }
-      .subtask-form .form-group {
-        min-width: 150px;
-      }
-
-      #taskForm label,
-      .subtask-form label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-      #taskForm input[type="text"],
-      .subtask-form input[type="text"],
-      #taskForm input[type="date"],
-      .subtask-form input[type="date"] {
-        margin-bottom: 0;
-      }
-      #taskForm button,
-      .subtask-form button {
-        margin: 0;
-        flex-shrink: 0;
-        align-self: flex-end;
-      }
-
-      #selectProfileForm,
-      #createProfileForm,
-      #editProfileForm {
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        padding: 10px;
-        border: 1px solid #e0e0e0;
-        border-radius: 6px;
-        margin-bottom: 10px;
-      }
-      #selectProfileForm:last-child,
-      #createProfileForm:last-child,
-      #editProfileForm:last-child {
-        margin-bottom: 0;
-      }
-      #selectProfileForm label,
-      #createProfileForm label,
-      #editProfileForm label {
-        margin-bottom: 0;
-        margin-right: 5px;
-        flex-shrink: 0;
-      }
-      #selectProfileForm input[type="text"],
-      #createProfileForm input[type="text"],
-      #editProfileForm input[type="text"],
-      #selectProfileForm select {
-        flex-grow: 1;
-        margin-bottom: 0;
-        min-width: 150px;
-      }
-      #selectProfileForm button,
-      #createProfileForm button,
-      #editProfileForm button {
-        margin: 0;
-        flex-shrink: 0;
-      }
-
-      /* Lists */
-      ol {
-        list-style-type: decimal;
-        list-style-position: outside;
-        padding-left: 25px;
-        margin-bottom: 20px;
-      }
-      li {
-        background: #fff;
-        padding: 12px 15px;
-        margin-bottom: 8px;
-        border-radius: 6px;
-        border: 1px solid #e0e0e0;
-        transition: background-color 0.2s;
-        word-break: break-word;
-      }
-      li:hover {
-        background: #f9f9f9;
-      }
-
-      /* Deadline status colors */
-      .deadline-approaching {
-        background-color: #fff3cd !important;
-        border-color: #ffeaa7 !important;
-      }
-      .deadline-overdue {
-        background-color: #f5c6cb !important;
-        border-color: #f1aeb5 !important;
-        color: #721c24 !important;
-      }
-      .deadline-approaching:hover {
-        background-color: #ffecb3 !important;
-      }
-      .deadline-overdue:hover {
-        background-color: #f1b0b7 !important;
-      }
-
-      .task-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .task-text-container {
-        flex: 1;
-        min-width: 200px;
-      }
-      .task-text {
-        font-weight: 500;
-        margin-bottom: 5px;
-      }
-      .task-deadline {
-        font-size: 0.85em;
-        color: #6c757d;
-        margin: 0;
-      }
-      .deadline-approaching .task-deadline {
-        color: #856404;
-        font-weight: 500;
-      }
-      .deadline-overdue .task-deadline {
-        color: #721c24;
-        font-weight: 600;
-      }
-      .task-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        flex-shrink: 0;
-      }
-
-      /* Icon Buttons */
-      li button {
-        background: #f8f9fa;
-        color: #3d7096;
-        border: 1px solid #dee2e6;
-        padding: 6px 10px;
-        font-size: 1em;
-        min-width: 38px;
-        min-height: 34px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        margin: 0;
-        flex-shrink: 0;
-        line-height: 1;
-      }
-      li button svg {
-        width: 16px;
-        height: 16px;
-        display: block;
-        pointer-events: none;
-      }
-      li button:hover:not(:disabled) {
-        background: #e2e6ea;
-        border-color: #dae0e5;
-      }
-
-      /* Subtasks */
-      .subtasks-container {
-        margin-top: 15px;
-        padding: 15px;
-        background: #f8f9fa;
-        border-radius: 6px;
-        border: 1px solid #dee2e6;
-      }
-      .subtasks-container h4 {
-        font-size: 1.1em;
-        margin-bottom: 10px;
-        color: #495057;
-      }
-      .subtasks-container ol {
-        margin-bottom: 10px;
-      }
-      .subtasks-container li {
-        background: #f1f3f5;
-        border-color: #ced4da;
-        font-size: 0.95em;
-      }
-      .subtasks-container li:hover {
-        background: #e9ecef;
-      }
-      .has-subtasks {
-        border-left: 4px solid #3498db;
-      }
-      .subtasks-empty {
-        color: #6c757d;
-        font-style: italic;
-        padding: 10px;
-      }
-
-      /* Modals */
-      .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        inset: 0;
-        overflow: auto;
-        background-color: rgba(0, 0, 0, 0.6);
-        padding: 20px;
-      }
-      .modal-centered {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .modal-content {
-        background: #fff;
-        margin: 5% auto;
-        padding: 25px;
-        border: none;
-        border-radius: 8px;
-        width: 95%;
-        max-width: 600px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .modal-content h2 {
-        font-size: 1.5em;
-        color: #333;
-        margin-top: 0;
-        border-bottom: none;
-      }
-      .modal-content h3 {
-        font-size: 1.1em;
-        color: #555;
-        margin-bottom: 25px;
-      }
-      .dialog-box {
-        background: #fff;
-        color: #333;
-        padding: 22px;
-        border-radius: 8px;
-        max-width: 480px;
-        width: 95%;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-      }
-      .dialog-box h3 {
-        margin-top: 0;
-        margin-bottom: 12px;
-      }
-      .dialog-message {
-        margin-bottom: 18px;
-        line-height: 1.5;
-      }
-      .dialog-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .dialog-actions button {
-        margin: 0;
-      }
-
-      /* Side-by-side choice container */
-      .choice-container {
-        display: flex;
-        flex-direction: row;
-        gap: 15px;
-        width: 100%;
-        justify-content: center;
-        margin-bottom: 20px;
-      }
-
-      .modalChoice {
-        margin-top: 10px;
-        padding: 12px 15px;
-        font-size: 1.05em;
-        color: #fff;
-        background: #3498db;
-        border-color: #2980b9;
-        flex: 1;
-        min-height: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        white-space: normal;
-        word-break: break-word;
-      }
-      .modalChoice:hover:not(:disabled) {
-        background: #2980b9;
-      }
-      #exitModal {
-        margin-top: 5px;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-      }
-
-      /* Toast notifications */
-      #toastContainer {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 2000;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        max-width: 340px;
-        pointer-events: none;
-      }
-      .toast {
-        background: #2c3e50;
-        color: #fff;
-        padding: 11px 16px;
-        border-radius: 6px;
-        font-size: 0.92em;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        opacity: 0;
-        transform: translateY(8px);
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        pointer-events: auto;
-      }
-      .toast.show {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .toast.toast-error {
-        background: #c0392b;
-      }
-      .toast.toast-success {
-        background: #218838;
-      }
-
-      /* Specific Elements */
-      #lastSaved {
-        font-size: 0.9em;
-        color: #6c757d;
-        margin: 5px 0 15px;
-        text-align: left;
-      }
-      #lastSaved:empty {
-        margin: 0;
-        height: 0;
-        overflow: hidden;
-      }
-      #activeProfile {
-        font-weight: bold;
-        color: #28a745;
-        margin-bottom: 15px;
-        padding: 10px 15px;
-        background: #e6f7ec;
-        border-left: 4px solid #28a745;
-        border-radius: 4px;
-      }
-      #activeProfile:empty {
-        margin-bottom: 0;
-        padding: 0;
-        height: 0;
-        border: none;
-        overflow: hidden;
-      }
-      #profileSeparator {
-        margin: 0 5px;
-        color: #adb5bd;
-      }
-
-      /* Pomodoro */
-      #pomodoro {
-        margin-top: 10px;
-        padding: 16px;
-        background: #fff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      #pomodoroHeader {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-      }
-      #pomodoroMode {
-        font-weight: 600;
-        font-size: 1.1em;
-      }
-      #pomodoroTime {
-        font-size: 4em;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 1px;
-        color: #3498db;
-        line-height: 1;
-        margin: 10px 0;
-      }
-      #pomodoroControls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: center;
-      }
-      #pomodoroSettings {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 10px;
-        align-items: end;
-        border-top: 1px solid #e0e0e0;
-        padding-top: 15px;
-        margin-top: 5px;
-      }
-      .pomodoro-setting {
-        display: flex;
-        flex-direction: column;
-      }
-      .pomodoro-progress {
-        height: 8px;
-        background: #e9ecef;
-        border-radius: 4px;
-        overflow: hidden;
-      }
-      .pomodoro-progress > div {
-        height: 100%;
-        width: 0;
-        background: #28a745;
-        transition: width 0.25s linear;
-      }
-
-      /* Dark Mode */
-      .dark-mode {
-        color-scheme: dark;
-        background-color: #1e1e1e;
-        color: #e0e0e0;
-      }
-      .dark-mode h1,
-      .dark-mode h2,
-      .dark-mode h3,
-      .dark-mode h4 {
-        color: #c5cae9;
-      }
-      .dark-mode h2 {
-        border-bottom-color: #444;
-      }
-      .dark-mode button,
-      .dark-mode select,
-      .dark-mode input[type="text"],
-      .dark-mode input[type="date"],
-      .dark-mode input[type="number"] {
-        background: #33373a;
-        color: #e0e0e0;
-        border-color: #55595c;
-      }
-      .dark-mode input[type="text"],
-      .dark-mode input[type="date"],
-      .dark-mode input[type="number"] {
-        background: #2a2a2a;
-      }
-      .dark-mode input[type="date"] {
-        color-scheme: dark;
-      }
-      .dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
-        filter: invert(0.85);
-        cursor: pointer;
-      }
-      .dark-mode input[type="text"]:focus,
-      .dark-mode input[type="date"]:focus,
-      .dark-mode select:focus,
-      .dark-mode input[type="number"]:focus {
-        border-color: #5fa8d3;
-        box-shadow: 0 0 0 0.2rem rgba(95, 168, 211, 0.25);
-      }
-
-      .dark-mode #pomodoroTime {
-        color: #6cb2eb;
-      }
-
-      .dark-mode #taskForm button[type="submit"],
-      .dark-mode .subtask-form button[type="submit"],
-      .dark-mode #sortButton,
-      .dark-mode #resortButton,
-      .dark-mode .sort-subtasks-btn,
-      .dark-mode .resort-subtasks-btn,
-      .dark-mode #profileSubmitButton,
-      .dark-mode #createProfileForm button[type="submit"],
-      .dark-mode #editProfileForm button[type="submit"],
-      .dark-mode #pomodoroStartPause,
-      .dark-mode .btn-primary {
-        background: #007bff;
-        color: #fff;
-        border-color: #0056b3;
-      }
-      .dark-mode #taskForm button[type="submit"]:hover:not(:disabled),
-      .dark-mode .subtask-form button[type="submit"]:hover:not(:disabled),
-      .dark-mode #sortButton:hover:not(:disabled),
-      .dark-mode #resortButton:hover:not(:disabled),
-      .dark-mode .sort-subtasks-btn:hover:not(:disabled),
-      .dark-mode .resort-subtasks-btn:hover:not(:disabled),
-      .dark-mode #profileSubmitButton:hover:not(:disabled),
-      .dark-mode #createProfileForm button[type="submit"]:hover:not(:disabled),
-      .dark-mode #editProfileForm button[type="submit"]:hover:not(:disabled),
-      .dark-mode #pomodoroStartPause:hover:not(:disabled),
-      .dark-mode .btn-primary:hover:not(:disabled) {
-        background: #0056b3;
-      }
-      .dark-mode #darkModeToggle,
-      .dark-mode #showProfilesButton,
-      .dark-mode #addProfileButton,
-      .dark-mode #editProfileButton,
-      .dark-mode #removeProfileButton,
-      .dark-mode #exportButton,
-      .dark-mode #importButton,
-      .dark-mode #resetButton,
-      .dark-mode #profileCancel,
-      .dark-mode #editProfileCancel,
-      .dark-mode #closeChoiceModal,
-      .dark-mode .toggle-subtasks-btn,
-      .dark-mode #pomodoroReset,
-      .dark-mode #pomodoroSkip,
-      .dark-mode .btn-secondary {
-        background: #495057;
-        color: #f8f9fa;
-        border-color: #343a40;
-      }
-      .dark-mode #darkModeToggle:hover:not(:disabled),
-      .dark-mode #showProfilesButton:hover:not(:disabled),
-      .dark-mode #addProfileButton:hover:not(:disabled),
-      .dark-mode #editProfileButton:hover:not(:disabled),
-      .dark-mode #removeProfileButton:hover:not(:disabled),
-      .dark-mode #exportButton:hover:not(:disabled),
-      .dark-mode #importButton:hover:not(:disabled),
-      .dark-mode #resetButton:hover:not(:disabled),
-      .dark-mode #profileCancel:hover:not(:disabled),
-      .dark-mode #editProfileCancel:hover:not(:disabled),
-      .dark-mode #closeChoiceModal:hover:not(:disabled),
-      .dark-mode .toggle-subtasks-btn:hover:not(:disabled),
-      .dark-mode #pomodoroReset:hover:not(:disabled),
-      .dark-mode #pomodoroSkip:hover:not(:disabled),
-      .dark-mode .btn-secondary:hover:not(:disabled) {
-        background: #3a3f44;
-      }
-      .dark-mode #deleteAllButton,
-      .dark-mode .btn-danger {
-        background: #c0392b;
-        color: #fff;
-        border-color: #a52a20;
-      }
-      .dark-mode #deleteAllButton:hover:not(:disabled),
-      .dark-mode .btn-danger:hover:not(:disabled) {
-        background: #a52a20;
-      }
-      .dark-mode #taskForm,
-      .dark-mode #profileControl,
-      .dark-mode #pomodoro {
-        background: #25282b;
-        border-color: #3a3f44;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      }
-      .dark-mode #pomodoroSettings {
-        border-top-color: #44484c;
-      }
-      .dark-mode .pomodoro-progress {
-        background: #3a3f44;
-      }
-      .dark-mode .subtask-form {
-        background: #2c2f33;
-      }
-      .dark-mode #selectProfileForm,
-      .dark-mode #createProfileForm,
-      .dark-mode #editProfileForm {
-        border-color: #44484c;
-      }
-      .dark-mode label {
-        color: #adb5bd;
-      }
-      .dark-mode li {
-        background: #2c2f33;
-        border-color: #44484c;
-      }
-      .dark-mode li:hover {
-        background: #35393d;
-      }
-      .dark-mode li button {
-        background: #3a3f44;
-        color: #d1d8e0;
-        border-color: #495057;
-      }
-      .dark-mode li button:hover:not(:disabled) {
-        background: #495057;
-      }
-      .dark-mode .deadline-approaching {
-        background: #3d3419 !important;
-        border-color: #594d26 !important;
-        color: #fff3cd !important;
-      }
-      .dark-mode .deadline-overdue {
-        background: #4d1f23 !important;
-        border-color: #721c24 !important;
-        color: #f5c6cb !important;
-      }
-      .dark-mode .deadline-approaching:hover {
-        background: #4a3f1f !important;
-      }
-      .dark-mode .deadline-overdue:hover {
-        background: #5a2529 !important;
-      }
-      .dark-mode .deadline-approaching .task-deadline {
-        color: #fff3cd !important;
-      }
-      .dark-mode .deadline-overdue .task-deadline {
-        color: #f5c6cb !important;
-      }
-      .dark-mode .subtasks-container {
-        background: #25282b;
-        border-color: #44484c;
-      }
-      .dark-mode .subtasks-container h4 {
-        color: #adb5bd;
-      }
-      .dark-mode .subtasks-container li {
-        background: #35393d;
-        border-color: #495057;
-      }
-      .dark-mode .subtasks-container li:hover {
-        background: #3a3f44;
-      }
-      .dark-mode .has-subtasks {
-        border-left-color: #007bff;
-      }
-      .dark-mode .modal-content,
-      .dark-mode .dialog-box {
-        background: #2c2f33;
-        color: #e0e0e0;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-      }
-      .dark-mode .modal-content h2,
-      .dark-mode .dialog-box h3 {
-        color: #e0e0e0;
-      }
-      .dark-mode .modal-content h3 {
-        color: #b0b0b0;
-      }
-      .dark-mode .modalChoice {
-        background: #007bff;
-        border-color: #0056b3;
-        color: #fff;
-      }
-      .dark-mode .modalChoice:hover:not(:disabled) {
-        background: #0056b3;
-      }
-      .dark-mode #activeProfile {
-        color: #69f0ae;
-        background: #1e3c2f;
-        border-left-color: #69f0ae;
-      }
-      .dark-mode #lastSaved {
-        color: #909090;
-      }
-      .dark-mode .toast {
-        background: #3a3f44;
-        border: 1px solid #55595c;
-      }
-      .dark-mode .toast.toast-error {
-        background: #a52a20;
-        border-color: #c0392b;
-      }
-      .dark-mode .toast.toast-success {
-        background: #1e7e34;
-        border-color: #28a745;
-      }
-
-
-      /* --- Cloud Sync UI --- */
-      #cloudSyncButton {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background: #6c757d;
-        color: #fff;
-        border-color: #5a6268;
-      }
-      #cloudSyncButton:hover:not(:disabled) {
-        background: #5a6268;
-      }
-      .cloud-sync-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #ced4da;
-        display: inline-block;
-        flex-shrink: 0;
-        transition: background-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      .cloud-sync-dot.synced {
-        background: #28a745;
-        box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.28);
-      }
-      .cloud-sync-dot.syncing,
-      .cloud-sync-dot.pending {
-        background: #f0ad4e;
-        box-shadow: 0 0 0 2px rgba(240, 173, 78, 0.3);
-        animation: cloudPulse 1.2s ease-in-out infinite;
-      }
-      .cloud-sync-dot.update-available {
-        background: #17a2b8;
-        box-shadow: 0 0 0 2px rgba(23, 162, 184, 0.35);
-        animation: cloudPulse 1.4s ease-in-out infinite;
-      }
-      .cloud-sync-dot.error {
-        background: #e74c3c;
-        box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.3);
-      }
-      @keyframes cloudPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.45; }
-      }
-      #cloudPendingBadge {
-        display: none;
-        padding: 6px 10px;
-        font-size: 0.85em;
-        border-radius: 6px;
-        background: #fff3cd;
-        color: #856404;
-        border: 1px solid #ffeeba;
-        cursor: pointer;
-        vertical-align: middle;
-      }
-      #cloudPendingBadge.visible {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-      .cloud-modal-box {
-        max-width: 460px;
-        width: 92%;
-        text-align: left;
-      }
-      .cloud-modal-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .cloud-modal-header h3 {
-        margin: 0;
-      }
-      .cloud-close-btn {
-        background: transparent !important;
-        border: none !important;
-        color: inherit !important;
-        font-size: 1.5em;
-        line-height: 1;
-        padding: 4px 8px;
-        margin: 0;
-        box-shadow: none !important;
-      }
-      .cloud-field {
-        margin-bottom: 14px;
-      }
-      .cloud-field label {
-        display: block;
-        font-weight: 600;
-        font-size: 0.9em;
-        margin-bottom: 4px;
-      }
-      .cloud-input-row {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-      }
-      .cloud-input-row input {
-        flex: 1;
-        min-width: 0;
-        width: 100%;
-        padding: 9px 10px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 0.95em;
-      }
-      .cloud-field input[type="text"],
-      .cloud-field input[type="password"] {
-        width: 100%;
-        padding: 9px 10px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 0.95em;
-      }
-      .cloud-help {
-        font-size: 0.8em;
-        color: #6c757d;
-        margin-top: 4px;
-        line-height: 1.4;
-      }
-      .cloud-checkbox-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        margin: 14px 0;
-        font-size: 0.92em;
-      }
-      .cloud-checkbox-row input[type="checkbox"] {
-        margin-top: 3px;
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-      }
-      .cloud-status-card {
-        background: #f8f9fa;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 14px;
-        font-size: 0.9em;
-      }
-      .cloud-status-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 6px;
-        flex-wrap: wrap;
-      }
-      .cloud-status-row:last-child {
-        margin-bottom: 0;
-      }
-      .cloud-gist-id-code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.85em;
-        background: #e9ecef;
-        padding: 2px 6px;
-        border-radius: 4px;
-        word-break: break-all;
-      }
-      .cloud-actions-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .cloud-actions-grid button {
-        margin: 0;
-        flex: 1 1 auto;
-      }
-      .cloud-link {
-        color: #007bff;
-        text-decoration: none;
-        font-size: 0.85em;
-      }
-      .cloud-link:hover {
-        text-decoration: underline;
-      }
-      .dark-mode #cloudSyncButton {
-        background: #495057;
-        color: #f8f9fa;
-        border-color: #343a40;
-      }
-      .dark-mode #cloudSyncButton:hover:not(:disabled) {
-        background: #3a3f44;
-      }
-      .dark-mode #cloudPendingBadge {
-        background: #3d3419;
-        color: #fff3cd;
-        border-color: #594d26;
-      }
-      .dark-mode .cloud-field input[type="text"],
-      .dark-mode .cloud-field input[type="password"] {
-        background: #1f2225;
-        color: #e0e0e0;
-        border-color: #495057;
-      }
-      .dark-mode .cloud-help {
-        color: #adb5bd;
-      }
-      .dark-mode .cloud-status-card {
-        background: #222529;
-        border-color: #44484c;
-      }
-      .dark-mode .cloud-gist-id-code {
-        background: #35393d;
-        color: #e0e0e0;
-      }
-      .dark-mode .cloud-link {
-        color: #6cb2eb;
-      }
-
-      @media (max-width: 540px) {
-        .choice-container {
-          flex-direction: column;
-        }
-        .modalChoice {
-          min-height: 72px;
-        }
-      }
-    </style>
-
+    <link rel="stylesheet" href="app.css" />
     <!-- PWA -->
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#2c7bbf" />
+    <meta name="theme-color" content="#f6f8f7" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -1181,107 +23,210 @@
   </head>
 
   <body>
-    <h1>Capture &amp; Prioritize.</h1>
-    <h2>The secret to productivity is conquering one task at a time.</h2>
+    <header>
+      <strong
+        ><span class="mark"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg></span
+        >To-Do</strong
+      >
+      <button
+        id="cloudSyncButton"
+        type="button"
+        aria-haspopup="dialog"
+        title="Sync your profiles and tasks across devices with GitHub Gist"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M7 19a5 5 0 1 1-.5-10A6 6 0 0 1 18 10a4.5 4.5 0 1 1 0 9Z" /></svg
+        ><span id="cloudSyncDot" class="cloud-sync-dot" aria-hidden="true"></span>
+        <span id="cloudSyncLabel">Cloud Sync</span>
+      </button>
+      <button
+        id="cloudPendingBadge"
+        type="button"
+        title="Cloud sync pending — click to sync now"
+        aria-label="Cloud sync pending, click to sync now"
+      >
+        Sync now
+      </button>
+      <button id="avatar" aria-label="Profile settings" data-page="settings">D</button>
+    </header>
+    <main>
+      <section id="settings" hidden>
+        <h1>Settings</h1>
+        <div class="panel">
+          <h3 id="activeProfile" aria-live="polite"></h3>
+          <button id="showProfilesButton" aria-expanded="false">Manage Profile</button>
+          <span id="profileSeparator" style="display: none"> |</span>
+          <button id="addProfileButton" style="display: none">Add Profile</button>
+          <button id="editProfileButton" style="display: none">Edit Profile Name</button>
+          <button id="removeProfileButton" style="display: none">Remove Profile</button>
 
-    <button id="darkModeToggle" aria-pressed="false" aria-label="Toggle dark mode">
-      Enable Dark Mode
-    </button>
-    <button id="showProfilesButton" aria-expanded="false">Manage Profile</button>
-    <button id="cloudSyncButton" type="button" aria-haspopup="dialog" title="Sync your profiles and tasks across devices with GitHub Gist">
-      <span id="cloudSyncDot" class="cloud-sync-dot" aria-hidden="true"></span>
-      <span id="cloudSyncLabel">Cloud Sync</span>
-    </button>
-    <button id="cloudPendingBadge" type="button" title="Cloud sync pending — click to sync now" aria-label="Cloud sync pending, click to sync now">
-      &#8987; Syncing soon
-    </button>
-    <span id="profileSeparator" style="display: none"> |</span>
-    <button id="addProfileButton" style="display: none">Add Profile</button>
-    <button id="editProfileButton" style="display: none">Edit Profile Name</button>
-    <button id="removeProfileButton" style="display: none">Remove Profile</button>
+          <div id="profileControl" style="display: none">
+            <form id="selectProfileForm" style="display: none">
+              <label id="profileLabel" for="profiles">Manage Profile:</label>
+              <select id="profiles" aria-label="Profiles">
+                <option value="default">default</option>
+              </select>
+              <button id="profileSubmitButton" type="submit">Activate</button>
+            </form>
 
-    <div id="profileControl" style="display: none">
-      <form id="selectProfileForm" style="display: none">
-        <label id="profileLabel" for="profiles">Manage Profile:</label>
-        <select id="profiles" aria-label="Profiles">
-          <option value="default">default</option>
-        </select>
-        <button id="profileSubmitButton" type="submit">Activate</button>
-      </form>
+            <form id="createProfileForm" style="display: none">
+              <label for="profileName">Create a profile:</label>
+              <input type="text" id="profileName" />
+              <button type="submit">Save</button>
+              <button id="profileCancel" type="button">Cancel</button>
+            </form>
 
-      <form id="createProfileForm" style="display: none">
-        <label for="profileName">Create a profile:</label>
-        <input type="text" id="profileName" />
-        <button type="submit">Save</button>
-        <button id="profileCancel" type="button">Cancel</button>
-      </form>
-
-      <form id="editProfileForm" style="display: none">
-        <label for="editProfileName">Rename profile:</label>
-        <input type="text" id="editProfileName" />
-        <button type="submit">Save</button>
-        <button id="editProfileCancel" type="button">Cancel</button>
-      </form>
-    </div>
-
-    <h3 id="activeProfile" aria-live="polite">Active Profile: default</h3>
-    <p id="lastSaved" aria-live="polite"></p>
-
-    <h2>Pomodoro</h2>
-    <div id="pomodoro" role="group" aria-labelledby="pomodoroMode">
-      <div id="pomodoroHeader">
-        <div id="pomodoroMode">Mode: <span id="pomodoroModeLabel">Focus</span></div>
-        <div id="pomodoroTime" aria-live="polite">25:00</div>
-      </div>
-      <div class="pomodoro-progress" aria-hidden="true">
-        <div id="pomodoroProgress" style="width: 0%"></div>
-      </div>
-      <div id="pomodoroControls">
-        <button id="pomodoroStartPause" aria-pressed="false">Start</button>
-        <button id="pomodoroReset">Reset</button>
-        <button id="pomodoroSkip" title="Skip to next session">Skip</button>
-        <label style="display: flex; align-items: center; gap: 6px; margin-left: 8px">
-          <input id="pomodoroAuto" type="checkbox" /> Auto-advance
-        </label>
-      </div>
-      <div id="pomodoroSettings">
-        <div class="pomodoro-setting">
-          <label for="pomodoroFocus">Focus (min)</label>
-          <input id="pomodoroFocus" type="number" min="1" value="25" />
+            <form id="editProfileForm" style="display: none">
+              <label for="editProfileName">Rename profile:</label>
+              <input type="text" id="editProfileName" />
+              <button type="submit">Save</button>
+              <button id="editProfileCancel" type="button">Cancel</button>
+            </form>
+          </div>
         </div>
-        <div class="pomodoro-setting">
-          <label for="pomodoroShort">Short Break (min)</label>
-          <input id="pomodoroShort" type="number" min="1" value="5" />
+        <div class="panel">
+          <h3>Appearance</h3>
+          <button id="darkModeToggle" aria-pressed="false" aria-label="Toggle dark mode">
+            Enable Dark Mode
+          </button>
         </div>
-        <div class="pomodoro-setting">
-          <label for="pomodoroLong">Long Break (min)</label>
-          <input id="pomodoroLong" type="number" min="1" value="15" />
+        <div class="panel">
+          <h3>Task data</h3>
+          <button id="exportButton" disabled>Save as CSV</button>
+          <button id="importButton">Load from CSV</button>
+          <input type="file" id="importFile" accept=".csv" hidden />
+          <button id="resetButton" disabled>Reset tasks</button>
+          <p id="lastSaved" aria-live="polite"></p>
         </div>
-        <div class="pomodoro-setting">
-          <label for="pomodoroCycles">Cycles until long break</label>
-          <input id="pomodoroCycles" type="number" min="1" value="4" />
+      </section>
+      <section id="focus" hidden>
+        <h1>Focus timer</h1>
+        <div class="panel" id="pomodoro" role="group" aria-labelledby="pomodoroMode">
+          <div id="pomodoroHeader">
+            <div id="pomodoroMode">Mode: <span id="pomodoroModeLabel">Focus</span></div>
+            <div id="pomodoroTime" aria-live="polite">25:00</div>
+          </div>
+          <div class="pomodoro-progress" aria-hidden="true">
+            <div id="pomodoroProgress" style="width: 0%"></div>
+          </div>
+          <div id="pomodoroControls">
+            <button id="pomodoroStartPause" aria-pressed="false">Start</button>
+            <button id="pomodoroReset">Reset</button>
+            <button id="pomodoroSkip" title="Skip to next session">Skip</button>
+            <label style="display: flex; align-items: center; gap: 6px; margin-left: 8px">
+              <input id="pomodoroAuto" type="checkbox" /> Auto-advance
+            </label>
+          </div>
+          <div id="pomodoroSettings">
+            <div class="pomodoro-setting">
+              <label for="pomodoroFocus">Focus (min)</label>
+              <input id="pomodoroFocus" type="number" min="1" value="25" />
+            </div>
+            <div class="pomodoro-setting">
+              <label for="pomodoroShort">Short Break (min)</label>
+              <input id="pomodoroShort" type="number" min="1" value="5" />
+            </div>
+            <div class="pomodoro-setting">
+              <label for="pomodoroLong">Long Break (min)</label>
+              <input id="pomodoroLong" type="number" min="1" value="15" />
+            </div>
+            <div class="pomodoro-setting">
+              <label for="pomodoroCycles">Cycles until long break</label>
+              <input id="pomodoroCycles" type="number" min="1" value="4" />
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-
-    <div style="margin-top: 10px">
-      <button id="exportButton" disabled>Save as CSV</button>
-      <button id="importButton">Load from CSV</button>
-      <input type="file" id="importFile" accept=".csv" style="display: none" />
-      <button id="resetButton" disabled>Reset</button>
-    </div>
-
-    <form id="taskForm" aria-label="Add task">
-      <div class="form-group">
-        <label for="taskInput">Enter task:</label>
-        <input type="text" id="taskInput" placeholder="Enter task..." />
-      </div>
-      <div class="form-group">
-        <label for="deadlineInput">Deadline (optional):</label>
-        <input type="date" id="deadlineInput" />
-      </div>
-      <button type="submit">Add task</button>
-    </form>
+      </section>
+      <section id="tasks">
+        <div class="hero">
+          <time id="today"></time>
+          <h1>My tasks</h1>
+          <p id="summary" aria-live="polite"></p>
+        </div>
+        <form id="taskForm" aria-label="Add task">
+          <input
+            type="text"
+            id="taskInput"
+            aria-label="Task name"
+            placeholder="Add a task…"
+            autocomplete="off"
+            enterkeyhint="done"
+          />
+          <button
+            id="dateToggle"
+            type="button"
+            aria-label="Set deadline"
+            aria-expanded="false"
+            aria-controls="dateRow"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"
+              />
+            </svg>
+          </button>
+          <button type="submit" aria-label="Add task">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <label id="dateRow" hidden>Deadline <input type="date" id="deadlineInput" /></label>
+        </form>
+        <div id="filters" role="group" aria-label="Task lists">
+          <button data-list="inbox" aria-pressed="true">Inbox <span></span></button>
+          <button data-list="priority" aria-pressed="false">Prioritized <span></span></button>
+          <button data-list="trash" aria-pressed="false">Deleted <span></span></button>
+        </div>
+        <div id="inbox"><ol id="unsortedTasks"></ol></div>
+        <div id="priority" hidden><ol id="sortedTasks"></ol></div>
+        <div id="trash" hidden>
+          <h2 id="deletedTasksTitle" hidden></h2>
+          <ol id="deletedTasks"></ol>
+          <button id="deleteAllButton" style="display: none">Delete All</button>
+        </div>
+        <div id="empty">
+          <svg aria-hidden="true" viewBox="0 0 160 114">
+            <ellipse cx="80" cy="98" rx="54" ry="6" fill="#9ccdc3" opacity=".35" />
+            <circle cx="80" cy="55" r="49" fill="#e1f1ec" />
+            <g stroke="#27786c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path fill="#8bcbbb" d="M35 72l14-28h62l14 28z" />
+              <g transform="rotate(9 80 50)">
+                <rect x="53" y="18" width="54" height="60" rx="6" fill="#fffefa" />
+                <path d="M65 35h29M65 45h22M65 55h12" />
+              </g>
+              <path fill="#60b5a1" d="M35 66h26q4 0 6 7t13 7 13-7 6-7h26v23q0 7-7 7H42q-7 0-7-7z" />
+              <path d="M30 24v12m-6-6h12m96 14v8m-4-4h8" stroke="#dda14b" />
+              <path d="M40 18l4 5m73 3 5-6M19 63l5 1" stroke="#69b4a4" />
+            </g>
+          </svg>
+          <h2></h2>
+          <p></p>
+        </div>
+        <button id="sortButton" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6" /></svg>Prioritize
+          tasks
+        </button>
+        <button id="resortButton" disabled>Re-prioritize tasks</button>
+      </section>
+    </main>
+    <nav aria-label="Main">
+      <button data-page="tasks" aria-current="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 6l2 2 3-4M4 15l2 2 3-4M12 6h8m-8 9h8" /></svg
+        >Tasks
+      </button>
+      <button data-page="focus">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 2h4m-2 3V2m0 12 3-4m3-3 2-2" /></svg
+        >Focus
+      </button>
+      <button data-page="settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M5 4v9m0 4v3m7-16v3m0 4v9m7-16v9m0 4v3M3 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7-6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0"
+          /></svg
+        >Settings
+      </button>
+    </nav>
 
     <div
       id="choiceModal"
@@ -1319,16 +264,11 @@
         <h3 id="confirmModalTitle">Confirm Action</h3>
         <p id="confirmModalMessage" class="dialog-message"></p>
         <div class="dialog-actions">
-          <button id="confirmModalCancel" type="button" class="btn-secondary">
-            Cancel
-          </button>
-          <button id="confirmModalOk" type="button" class="btn-primary">
-            Confirm
-          </button>
+          <button id="confirmModalCancel" type="button" class="btn-secondary">Cancel</button>
+          <button id="confirmModalOk" type="button" class="btn-primary">Confirm</button>
         </div>
       </div>
     </div>
-
 
     <!-- GitHub Gist Cloud Sync Modal -->
     <div
@@ -1342,34 +282,55 @@
       <div class="dialog-box cloud-modal-box">
         <div class="cloud-modal-header">
           <h3 id="cloudSyncModalTitle">GitHub Gist Cloud Sync</h3>
-          <button id="cloudSyncClose" type="button" class="cloud-close-btn" aria-label="Close">&times;</button>
+          <button id="cloudSyncClose" type="button" class="cloud-close-btn" aria-label="Close">
+            &times;
+          </button>
         </div>
 
         <!-- Setup / Login View -->
         <div id="cloudLoginView">
           <p class="dialog-message" style="margin-bottom: 14px">
-            Sign in with a GitHub Personal Access Token (with <strong>gist</strong> scope) to sync all profiles, tasks, subtasks, and Pomodoro settings across your devices.
+            Sign in with a GitHub Personal Access Token (with <strong>gist</strong> scope) to sync all
+            profiles, tasks, subtasks, and Pomodoro settings across your devices.
           </p>
           <div class="cloud-field">
             <label for="cloudGithubToken">GitHub Personal Access Token</label>
             <div class="cloud-input-row">
               <input type="password" id="cloudGithubToken" placeholder="ghp_..." autocomplete="off" />
-              <button id="cloudToggleToken" type="button" class="btn-secondary" style="margin: 0; padding: 8px 10px" aria-label="Toggle token visibility">Show</button>
+              <button
+                id="cloudToggleToken"
+                type="button"
+                class="btn-secondary"
+                style="margin: 0; padding: 8px 10px"
+                aria-label="Toggle token visibility"
+              >
+                Show
+              </button>
             </div>
             <div class="cloud-help">
-              Create a classic token at GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens with the <strong>gist</strong> scope. You can reuse the same token from Cashflow.
+              Create a classic token at GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal
+              access tokens with the <strong>gist</strong> scope.
             </div>
           </div>
           <div class="cloud-field">
             <label for="cloudGistId">Gist ID (optional on first device)</label>
-            <input type="text" id="cloudGistId" placeholder="Leave empty to create a new private Gist" autocomplete="off" />
+            <input
+              type="text"
+              id="cloudGistId"
+              placeholder="Leave empty to create a new private Gist"
+              autocomplete="off"
+            />
             <div class="cloud-help">
-              Leave blank on your first device to auto-create a private Gist. On your other devices, paste the Gist ID shown after connecting.
+              Leave blank on your first device to auto-create a private Gist. On your other devices,
+              paste the Gist ID shown after connecting.
             </div>
           </div>
           <label class="cloud-checkbox-row" for="cloudAutoSyncSetup">
             <input type="checkbox" id="cloudAutoSyncSetup" checked />
-            <span>Enable automatic cloud sync (saves changes within about a second and checks for updates every 15 seconds while visible)</span>
+            <span
+              >Enable automatic cloud sync (saves changes within about a second and checks for updates
+              every 15 seconds while visible)</span
+            >
           </label>
           <div class="dialog-actions">
             <button id="cloudLoginCancel" type="button" class="btn-secondary">Cancel</button>
@@ -1396,8 +357,22 @@
               <span id="cloudConnectedGistId" class="cloud-gist-id-code"></span>
             </div>
             <div class="cloud-status-row" style="margin-top: 8px">
-              <button id="cloudCopyGistId" type="button" class="btn-secondary" style="margin: 0; padding: 6px 10px; font-size: 0.85em">Copy Gist ID</button>
-              <a id="cloudGistLink" class="cloud-link" href="https://gist.github.com" target="_blank" rel="noopener noreferrer">Open Gist on GitHub &nearr;</a>
+              <button
+                id="cloudCopyGistId"
+                type="button"
+                class="btn-secondary"
+                style="margin: 0; padding: 6px 10px; font-size: 0.85em"
+              >
+                Copy Gist ID
+              </button>
+              <a
+                id="cloudGistLink"
+                class="cloud-link"
+                href="https://gist.github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Gist on GitHub &nearr;</a
+              >
             </div>
           </div>
 
@@ -1420,18 +395,6 @@
     </div>
 
     <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
-
-    <h2>Task Bucket</h2>
-    <ol id="unsortedTasks"></ol>
-    <button id="sortButton" disabled>Prioritize Tasks</button>
-    <button id="resortButton" disabled>Re‑Prioritize Tasks</button>
-
-    <h2>Prioritized Tasks</h2>
-    <ol id="sortedTasks"></ol>
-
-    <h2 id="deletedTasksTitle" style="display: none"></h2>
-    <ol id="deletedTasks"></ol>
-    <button id="deleteAllButton" style="display: none">Delete All</button>
 
     <script>
       const DEFAULT_PROFILE_NAME = "default";
@@ -1919,11 +882,93 @@
       const profileNameInput = document.getElementById("profileName");
       const profileSeparatorBar = document.getElementById("profileSeparator");
 
+      // Keep keyboard navigation behind open sheets inactive, including
+      // when the exit confirmation is stacked on a priority comparison.
+      const sheetObserver = new MutationObserver(() => {
+        const open = Array.from(document.querySelectorAll(".modal"))
+          .filter(sheet => sheet.style.display !== "none");
+        const top = open.find(sheet => sheet.id === "confirmModal") || open.at(-1);
+        for (const el of document.querySelectorAll("header,main,nav,.modal")) {
+          el.inert = !!top && el !== top;
+        }
+      });
+      sheetObserver.observe(document.body, { childList: true });
+      document.querySelectorAll(".modal").forEach(sheet =>
+        sheetObserver.observe(sheet, { attributes: true, attributeFilter: ["style"] })
+      );
+
+      let currentList = !tasks.length && sortedTasks.length ? "priority" : "inbox";
+      const dateToggle = document.getElementById("dateToggle");
+      function setDateOpen(open) {
+        document.getElementById("dateRow").hidden = !open;
+        dateToggle.setAttribute("aria-expanded", String(open));
+      }
+      dateToggle.addEventListener("click", () => {
+        setDateOpen(document.getElementById("dateRow").hidden);
+      });
+      deadlineInput.addEventListener("input", () => {
+        dateToggle.classList.toggle("has-date", !!deadlineInput.value);
+      });
+
+      function refreshDate() {
+        document.getElementById("today").textContent = new Date().toLocaleDateString(
+          "en-US", { weekday: "long", month: "long", day: "numeric" }
+        );
+      }
+      refreshDate();
+      document.addEventListener("visibilitychange", refreshDate);
+      document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+          const page = button.dataset.page;
+          for (const section of document.querySelectorAll("main > section")) {
+            section.hidden = section.id !== page;
+          }
+          for (const tab of document.querySelectorAll("nav button")) {
+            if (tab.dataset.page === page) tab.setAttribute("aria-current", "page");
+            else tab.removeAttribute("aria-current");
+          }
+          window.scrollTo(0, 0);
+        });
+      });
+
+      function refreshLists() {
+        const counts = { inbox: tasks.length, priority: sortedTasks.length, trash: deletedTasks.length };
+        const count = counts.inbox + counts.priority;
+        document.getElementById("summary").textContent =
+          count + (count === 1 ? " task" : " tasks") + "  ·  " + counts.priority + " prioritized";
+        for (const tab of document.querySelectorAll("[data-list]")) {
+          const name = tab.dataset.list;
+          document.getElementById(name).hidden = currentList !== name;
+          tab.setAttribute("aria-pressed", String(currentList === name));
+          tab.querySelector("span").textContent = counts[name];
+        }
+        const empty = document.getElementById("empty");
+        empty.hidden = counts[currentList] > 0;
+        const messages = {
+          inbox: count ? ["Inbox clear", "Your ranked tasks are in Prioritized."] :
+            ["Your inbox is empty", "Add a task above to get started."],
+          priority: ["No priorities yet", "Prioritize tasks from your inbox to see them here."],
+          trash: ["Nothing deleted", "Your last 10 deleted tasks will appear here."],
+        };
+        const [title, hint] = messages[currentList];
+        empty.querySelector("h2").textContent = title;
+        empty.querySelector("p").textContent = hint;
+        sortButton.hidden = currentList === "trash" || !tasks.length;
+        resortButton.hidden = currentList !== "priority" || !!tasks.length || sortedTasks.length < 2;
+      }
+      document.querySelectorAll("[data-list]").forEach(tab => {
+        tab.addEventListener("click", () => {
+          currentList = tab.dataset.list;
+          refreshLists();
+        });
+      });
+
       // Centralized, consistent button-state sync across all actions & page reload
       function updateMainActionButtons() {
+        refreshLists();
         sortButton.disabled = tasks.length === 0;
         resortButton.disabled = sortedTasks.length < 2 || tasks.length > 0;
-        exportButton.disabled = sortedTasks.length === 0;
+        exportButton.disabled = !tasks.length && !sortedTasks.length && !deletedTasks.length;
         deleteAllButton.style.display =
           deletedTasks.length >= 2 ? "block" : "none";
         updateResetButton();
@@ -1957,6 +1002,7 @@
       }
 
       function updateActiveProfileDisplay() {
+        document.getElementById("avatar").textContent = selectedProfile.slice(0,1).toUpperCase();
         const activeProfileEl = document.getElementById("activeProfile");
         activeProfileEl.textContent = selectedProfile
           ? `Active Profile: ${selectedProfile}`
@@ -1985,10 +1031,13 @@
           _lastModified: new Date().toISOString(),
           subtasks: { unsorted: [], sorted: [], deleted: [] },
         };
+        currentList = "inbox";
         tasks.push(newTask);
         addTaskToList(newTask, unsortedTasksList, tasks);
         taskInput.value = "";
         deadlineInput.value = "";
+        setDateOpen(false);
+        dateToggle.classList.remove("has-date");
         taskInput.focus();
         showProfiles(false);
         updateMainActionButtons();
@@ -2269,6 +1318,7 @@
           updateDeletedTasksTitle(parentTask);
           updateResetButton();
         } else {
+          currentList = "inbox";
           tasks.push(task);
           addTaskToList(task, unsortedTasksList, tasks);
           updateMainActionButtons();
@@ -2498,6 +1548,9 @@
           c1.disabled = false;
           c2.disabled = false;
           modal.style.display = "block";
+          requestAnimationFrame(() => {
+            if (!modal.inert && modal.style.display !== "none") c1.focus({ preventScroll: true });
+          });
           q.textContent = question;
 
           if (context && typeof context.approx === "number") {
@@ -2568,7 +1621,9 @@
           debouncedSaveTaskState();
         }
         document.getElementById("choiceModal").style.display = "none";
+        currentList = "priority";
         renderAllMainLists();
+        window.scrollTo(0, 0);
         saveTaskState();
       }
 
@@ -2890,6 +1945,7 @@
         if (!ok) return;
         while (sortedTasks.length > 0) tasks.push(sortedTasks.shift());
         tasks.forEach((item) => touchTask(item));
+        currentList = "inbox";
         shuffleArray(tasks);
         renderAllMainLists();
         debouncedSaveTaskState();
@@ -3037,6 +2093,7 @@
         pomodoroEls.progress.style.width = (pct * 100).toFixed(2) + "%";
       }
       function pomodoroRender() {
+        document.querySelector('nav [data-page="focus"]').classList.toggle("running", pomodoro.running);
         pomodoroEls.modeLabel.textContent =
           pomodoro.mode === "focus"
             ? "Focus"
@@ -3199,6 +2256,7 @@
           const body = document.body;
           const toggle = document.getElementById("darkModeToggle");
           if (dm === "enabled") {
+            document.querySelector('meta[name="theme-color"]').content = "#101d1e";
             body.classList.add("dark-mode");
             toggle.textContent = "Disable Dark Mode";
             toggle.setAttribute("aria-pressed", "true");
@@ -3289,6 +2347,7 @@
       });
       function setSelectedProfile(name) {
         flushPendingTaskSave();
+        currentList = "inbox";
         selectedProfile = name;
         saveToLocalStorage("selectedProfile", selectedProfile);
         loadSelectedProfile();
@@ -3503,6 +2562,7 @@
       darkModeToggle.addEventListener("click", function () {
         const body = document.body;
         const enabled = body.classList.toggle("dark-mode");
+        document.querySelector('meta[name="theme-color"]').content = enabled ? "#101d1e" : "#f6f8f7";
         darkModeToggle.textContent = enabled
           ? "Disable Dark Mode"
           : "Enable Dark Mode";

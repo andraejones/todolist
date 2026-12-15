@@ -1,9 +1,11 @@
 // Service worker: offline support for My ADD To-Do List.
 // Bump CACHE_VERSION when shipping changes to force old caches to clear.
-const CACHE_VERSION = "todo-v1";
+const CACHE_VERSION = "todo-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./app.css",
+  "./landscape.svg",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
