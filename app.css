@@ -227,10 +227,102 @@ header:has(#cloudPendingBadge.visible) #cloudSyncLabel {
   display: none;
 }
 .hero {
-  background: #d8efeb url(landscape.svg) right center / 100% 100% no-repeat;
+  --mist: #d8efeb;
+  --sky: #c6e9e6;
+  --horizon: #fff1cf;
+  --sun: #ffce76;
+  --far: #9dcfca;
+  --ridge: #6ab5b2;
+  --snow: #f4f6e5;
+  --shade: #539e9d;
+  --hills: #388785;
+  --water: #a3d8c8;
+  --glint: #e8efd0;
+  --grass: #4d9c83;
+  --trees: #237269;
+  --bank: #22695e;
+  --near: #144b48;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mist);
   color: #103c3b;
   padding: 24px 20px;
   border-radius: 23px;
+}
+.scenery {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 600px);
+  height: 100%;
+  z-index: -1;
+}
+.hero .sun {
+  transform: translate(424px, 59px);
+}
+.hero[data-period="afternoon"] {
+  --mist: #daf1fa;
+  --sky: #7ecafa;
+  --horizon: #e5faf5;
+  --sun: #fff5ad;
+  --far: #8bc4d6;
+  --ridge: #549cb8;
+  --shade: #367b99;
+  --water: #62c6d8;
+  --grass: #82b865;
+  --bank: #306b55;
+}
+.hero[data-period="afternoon"] .sun {
+  transform: translate(409px, 37px);
+}
+.hero[data-period="evening"] {
+  --mist: #ffe5d6;
+  --sky: #b69aca;
+  --horizon: #ffb381;
+  --sun: #ffedac;
+  --far: #cd8590;
+  --ridge: #a36785;
+  --snow: #ffdfcc;
+  --shade: #88567a;
+  --hills: #785574;
+  --water: #eb9b89;
+  --glint: #ffda99;
+  --grass: #ac6570;
+  --trees: #69405e;
+  --bank: #573f61;
+  --near: #342b4c;
+  color: #492941;
+}
+.hero[data-period="evening"] .sun {
+  transform: translate(412px, 76px);
+}
+.hero[data-period="night"] {
+  --mist: #182641;
+  --sky: #192750;
+  --horizon: #716fb4;
+  --sun: #ffdc93;
+  --far: #535e9e;
+  --ridge: #36487f;
+  --snow: #b0c2ed;
+  --shade: #253a70;
+  --hills: #26365c;
+  --water: #536da3;
+  --glint: #a9bce4;
+  --grass: #374c72;
+  --trees: #1a2a50;
+  --bank: #132143;
+  --near: #0b1531;
+  color: #f3f5ff;
+}
+.hero:is([data-period="evening"], [data-period="night"]) :is(time, p) {
+  color: inherit;
+}
+.hero:not([data-period="night"]) .moonlight,
+.hero[data-period="night"] .daylight,
+.hero:not([data-scene="mountains"]) .mountains,
+.hero:not([data-scene="coast"]) .coast,
+.hero:not([data-scene="meadow"]) .meadow {
+  display: none;
 }
 .hero time {
   font-size: 13px;
@@ -762,7 +854,6 @@ body:has(.modal:not([style*="display: none"])) {
     min-height: 94px;
   }
   .hero {
-    background-size: 600px 100%;
     padding: 38px;
   }
   .hero h1 {
