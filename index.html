@@ -1058,6 +1058,28 @@
         }
       });
 
+      // Shows a short, tappable preview of a task's notes under its text.
+      function renderTaskNotes(task, textWrap, onOpen) {
+        let el = textWrap.querySelector(":scope > .task-notes");
+        const notes = (task.notes || "").trim();
+        if (!notes) {
+          if (el) el.remove();
+          return;
+        }
+        if (!el) {
+          el = document.createElement(onOpen ? "button" : "div");
+          el.className = "task-notes";
+          if (onOpen) {
+            el.type = "button";
+            el.title = "View or edit notes";
+            el.addEventListener("click", onOpen);
+          }
+          textWrap.appendChild(el);
+        }
+        el.textContent = notes;
+        el.setAttribute("aria-label", "Notes: " + notes);
+      }
+
       function addTaskToList(task, listElement, array, parentTask = null) {
         const listItem = document.createElement("li");
         listItem.dataset.taskId = task.id;
@@ -1091,8 +1113,15 @@
 
         const isDeletedSubtaskList =
           parentTask && array === parentTask.subtasks.deleted;
+        const isDeletedView =
+          listElement === deletedTasksList || isDeletedSubtaskList;
+        renderTaskNotes(
+          task,
+          textWrap,
+          isDeletedView ? null : () => editTask(task, listItem, array, parentTask, true)
+        );
 
-        if (listElement === deletedTasksList || isDeletedSubtaskList) {
+        if (isDeletedView) {
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.innerHTML = ICONS.trash;
@@ -1326,7 +1355,7 @@
         debouncedSaveTaskState();
       }
 
-      function editTask(task, taskElement, array, parentTask = null) {
+      function editTask(task, taskElement, array, parentTask = null, focusNotes = false) {
         const overlay = document.createElement("div");
         overlay.className = "modal modal-centered";
         overlay.style.display = "flex";
@@ -1364,6 +1393,20 @@
         wrap2.appendChild(l2);
         wrap2.appendChild(t2);
 
+        const wrap3 = document.createElement("div");
+        wrap3.style.marginBottom = "15px";
+        const l3 = document.createElement("label");
+        l3.textContent = "Notes:";
+        l3.setAttribute("for", "editNotes");
+        const t3 = document.createElement("textarea");
+        t3.id = "editNotes";
+        t3.className = "notes-input";
+        t3.rows = 5;
+        t3.placeholder = "Add details, links, or reminders…";
+        t3.value = task.notes || "";
+        wrap3.appendChild(l3);
+        wrap3.appendChild(t3);
+
         const actions = document.createElement("div");
         actions.className = "dialog-actions";
         const cancel = document.createElement("button");
@@ -1381,11 +1424,17 @@
 
         box.appendChild(wrap1);
         box.appendChild(wrap2);
+        box.appendChild(wrap3);
         box.appendChild(actions);
         overlay.appendChild(box);
         document.body.appendChild(overlay);
-        t1.focus();
-        t1.select();
+        if (focusNotes) {
+          t3.focus();
+          t3.setSelectionRange(t3.value.length, t3.value.length);
+        } else {
+          t1.focus();
+          t1.select();
+        }
 
         function close() {
           document.removeEventListener("keydown", onKeydown);
@@ -1394,15 +1443,19 @@
         function handleSave() {
           const newText = t1.value.trim();
           const newDeadline = t2.value || null;
+          const newNotes = t3.value.replace(/\s+$/, "");
           if (!newText) {
             flashInputError(t1, "Task cannot be empty.");
             return;
           }
           const changed =
-            newText !== task.text || newDeadline !== task.deadline;
+            newText !== task.text ||
+            newDeadline !== task.deadline ||
+            newNotes !== (task.notes || "");
           if (changed) {
             task.text = newText;
             task.deadline = newDeadline;
+            task.notes = newNotes;
             touchTask(task, parentTask);
             const textEl = taskElement.querySelector(".task-text");
             if (textEl) textEl.textContent = newText;
@@ -1417,6 +1470,11 @@
               }
               dEl.textContent = getDeadlineText(task.deadline);
             } else if (dEl) dEl.remove();
+            renderTaskNotes(
+              task,
+              taskElement.querySelector(".task-text-container"),
+              () => editTask(task, taskElement, array, parentTask, true)
+            );
             applyDeadlineStyles(taskElement, task.deadline, !parentTask, task);
             if (parentTask) refreshParentTaskDeadlineStyles(parentTask);
             debouncedSaveTaskState();
@@ -1741,15 +1799,16 @@
           String(now.getSeconds()).padStart(2, "0");
         const filename = `${selectedProfile} Prioritized Tasks ${ts}.csv`;
         const csv = [];
-        csv.push('"Task","Type","Status","Deadline"');
+        csv.push('"Task","Type","Status","Deadline","Notes"');
         function pushTasks(arr, status, indent = "") {
           arr.forEach((t) => {
             const txt = t.text.replace(/"/g, '""');
             const dl = t.deadline || "";
+            const notes = (t.notes || "").replace(/"/g, '""');
             csv.push(
               `"${indent}${txt}","${
                 indent ? "Subtask" : "Task"
-              }","${status}","${dl}"`
+              }","${status}","${dl}","${notes}"`
             );
             if (t.subtasks) {
               pushTasks(t.subtasks.unsorted, "Unsorted", "  ");
@@ -1829,6 +1888,7 @@
               const rowType = (row[1] || "").trim().toLowerCase();
               const status = row[2].trim();
               const deadline = row.length > 3 ? row[3].trim() || null : null;
+              const notes = row.length > 4 ? row[4].replace(/\s+$/, "") : "";
               const isSubtask =
                 rowType === "subtask" || rawText.startsWith("  ");
               if (isSubtask) {
@@ -1840,6 +1900,7 @@
                     id: generateId(),
                     text: subText,
                     deadline,
+                    notes,
                     subtasks: { unsorted: [], sorted: [], deleted: [] },
                   };
                   if (status.toLowerCase() === "prioritized")
@@ -1853,6 +1914,7 @@
                   id: generateId(),
                   text: rawText.trim(),
                   deadline,
+                  notes,
                   subtasks: { unsorted: [], sorted: [], deleted: [] },
                 };
                 if (status.toLowerCase() === "prioritized")
@@ -2853,6 +2915,7 @@
                     id: t.id || generateId(),
                     text: t.text || "",
                     deadline: t.deadline || null,
+                    notes: t.notes || "",
                     _lastModified: t._lastModified || new Date(0).toISOString(),
                     subtasks: {
                       unsorted: [],
@@ -2866,6 +2929,7 @@
                         id: s.id || generateId(),
                         text: s.text || "",
                         deadline: s.deadline || null,
+                        notes: s.notes || "",
                         _lastModified: s._lastModified || copy._lastModified,
                         subtasks: { unsorted: [], sorted: [], deleted: [] },
                       }));
